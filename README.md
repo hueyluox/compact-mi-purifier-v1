@@ -28,9 +28,13 @@
 
 ## 结构与换芯
 
-| 15 件模块化爆炸图 | 20° 螺旋卡口换芯与硬件互锁 |
-| :---: | :---: |
-| ![15 件爆炸装配](renders/anim_exploded_assembly.gif) | ![10 秒 20° 卡口换芯](renders/anim_bayonet_swap.gif) |
+**15 件模块化爆炸图**
+
+![15 件爆炸装配](renders/anim_exploded_assembly.gif)
+
+**20° 螺旋卡口换芯与硬件互锁**
+
+![10 秒 20° 卡口换芯](renders/anim_bayonet_swap.gif)
 
 整机重量由 3 根 M6 不锈钢通丝杆承担，滤芯不承重；换滤芯时双手逆时针拧转机头 20° 即可整头提起，底部钢网和机头刚性锁在一起，抬起时不会露出叶轮。
 
