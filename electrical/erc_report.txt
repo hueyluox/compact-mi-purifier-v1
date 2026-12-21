@@ -1,0 +1,5 @@
+ERC report (2026-12-20T17:06:29+0000, Encoding UTF8)
+
+***** Sheet /
+
+ ** ERC messages: 0  Errors 0  Warnings 0

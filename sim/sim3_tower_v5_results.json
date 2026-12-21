@@ -1,0 +1,1370 @@
+{
+  "schema_version": "5.2.0",
+  "params_sha256": "f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce",
+  "solver": "3D 12-DOF Euler-Bernoulli Beam FEM + 6-DOF Rigid Head (SciPy eigh, exact kinematic condensation)",
+  "rod_material": {
+    "material": "304 Stainless Steel M6 Threaded Rod",
+    "E_gpa": 193.0,
+    "nu": 0.29,
+    "rho_g_cm3": 7.93,
+    "d_eff_mm": 5.06,
+    "rod_pcd_radius_mm": 113.0,
+    "n_elem_per_rod": 8
+  },
+  "benchmark_vs_calculix_v3": {
+    "max_abs_err_all_modes_pct": 1.02,
+    "max_abs_err_t3_t4_sway_pct": 0.11,
+    "pass_le_1p5pct": true,
+    "pass_t3_t4_sway_le_0p25pct": true,
+    "clamp_grip_note": "Matched-grip benchmark reproduces sim3_modal_campbell.py L738-741 (bot z<=1.2mm, top 4.0mm clamped / 1.5mm pinned); v5.2 matrix uses full unreduced L_free conservatively.",
+    "cases": {
+      "T2_bare_clamped_L279": {
+        "ccx_c3d10_freqs_hz": [
+          9.92,
+          9.93,
+          14.8
+        ],
+        "beam_fem_matched_grip_freqs_hz": [
+          9.83,
+          9.83,
+          14.66
+        ],
+        "rel_err_matched_grip_pct": [
+          -0.91,
+          -1.01,
+          -0.95
+        ],
+        "beam_fem_raw_length_freqs_hz": [
+          9.56,
+          9.56,
+          14.32
+        ],
+        "rel_err_raw_length_pct": [
+          -3.63,
+          -3.73,
+          -3.24
+        ],
+        "pass_le_1p5pct": true
+      },
+      "T2b_bare_clamped_L301": {
+        "ccx_c3d10_freqs_hz": [
+          8.82,
+          8.84,
+          13.46
+        ],
+        "beam_fem_matched_grip_freqs_hz": [
+          8.75,
+          8.75,
+          13.33
+        ],
+        "rel_err_matched_grip_pct": [
+          -0.79,
+          -1.02,
+          -0.97
+        ],
+        "beam_fem_raw_length_freqs_hz": [
+          8.52,
+          8.52,
+          13.06
+        ],
+        "rel_err_raw_length_pct": [
+          -3.4,
+          -3.62,
+          -2.97
+        ],
+        "pass_le_1p5pct": true
+      },
+      "T3_filter_soft_sponge": {
+        "ccx_c3d10_freqs_hz": [
+          6.2,
+          14.23,
+          14.24
+        ],
+        "beam_fem_matched_grip_freqs_hz": [
+          6.19,
+          14.23,
+          14.23
+        ],
+        "rel_err_matched_grip_pct": [
+          -0.16,
+          0.0,
+          -0.07
+        ],
+        "beam_fem_raw_length_freqs_hz": [
+          6.1,
+          14.2,
+          14.2
+        ],
+        "rel_err_raw_length_pct": [
+          -1.61,
+          -0.21,
+          -0.28
+        ],
+        "pass_le_1p5pct": true
+      },
+      "T4_filter_firm_seated": {
+        "ccx_c3d10_freqs_hz": [
+          14.8,
+          28.38,
+          28.39
+        ],
+        "beam_fem_matched_grip_freqs_hz": [
+          14.66,
+          28.36,
+          28.36
+        ],
+        "rel_err_matched_grip_pct": [
+          -0.95,
+          -0.07,
+          -0.11
+        ],
+        "beam_fem_raw_length_freqs_hz": [
+          14.32,
+          28.26,
+          28.26
+        ],
+        "rel_err_raw_length_pct": [
+          -3.24,
+          -0.42,
+          -0.46
+        ],
+        "pass_le_1p5pct": true
+      }
+    }
+  },
+  "v5_2_stl_head_inertia": {
+    "stl_source_dir": "stl/h293",
+    "stl_pod_layout_mode": "v5_2_two_piece_P05a_P05b_P05c",
+    "nominal_sliced": {
+      "stl_pod_layout_mode": "v5_2_two_piece_P05a_P05b_P05c",
+      "z_p05_top_used_mm": 256.0,
+      "z_knob_top_used_mm": 275.0,
+      "z_p10_bot_used_mm": 222.6,
+      "rho_petg_eff_g_cm3": 1.055,
+      "petg_head_volume_cm3": 2401.86,
+      "petg_head_mass_kg": 2.534,
+      "fan_mass_kg": 0.85,
+      "elec_and_hardware_mass_kg": 0.3,
+      "total_head_mass_kg": 3.684,
+      "cg_xyz_asm_mm": [
+        -0.42,
+        0.06,
+        87.4
+      ],
+      "cg_z_asm_mm": 87.4,
+      "cg_above_seal_mm": 101.9,
+      "Ixx_kgm2": 0.03753,
+      "Iyy_kgm2": 0.03766,
+      "Izz_kgm2": 0.02787,
+      "part_breakdown": {
+        "P02_seal_bellmouth.stl": {
+          "qty": 1,
+          "volume_cm3": 525.54,
+          "mass_kg": 0.5544,
+          "cg_xyz_asm_mm": [
+            0.18,
+            -0.02,
+            -6.78
+          ],
+          "cg_z_asm_mm": -6.8
+        },
+        "P02b_mesh_retainer.stl": {
+          "qty": 1,
+          "volume_cm3": 1.92,
+          "mass_kg": 0.002,
+          "cg_xyz_asm_mm": [
+            -0.0,
+            0.0,
+            -13.8
+          ],
+          "cg_z_asm_mm": -13.8
+        },
+        "P03_housing_vanes.stl": {
+          "qty": 1,
+          "volume_cm3": 645.93,
+          "mass_kg": 0.6815,
+          "cg_xyz_asm_mm": [
+            -0.88,
+            0.18,
+            69.53
+          ],
+          "cg_z_asm_mm": 69.5
+        },
+        "P04_grille_fairing_hub.stl": {
+          "qty": 1,
+          "volume_cm3": 968.86,
+          "mass_kg": 1.0221,
+          "cg_xyz_asm_mm": [
+            -0.62,
+            0.08,
+            157.45
+          ],
+          "cg_z_asm_mm": 157.5
+        },
+        "P05a_pod_base.stl": {
+          "qty": 1,
+          "volume_cm3": 97.89,
+          "mass_kg": 0.1033,
+          "cg_xyz_asm_mm": [
+            0.23,
+            -0.0,
+            211.51
+          ],
+          "cg_z_asm_mm": 211.5
+        },
+        "P05b_pod_lid.stl": {
+          "qty": 1,
+          "volume_cm3": 37.92,
+          "mass_kg": 0.04,
+          "cg_xyz_asm_mm": [
+            0.01,
+            0.0,
+            254.28
+          ],
+          "cg_z_asm_mm": 254.3
+        },
+        "P05c_knob_D6.stl": {
+          "qty": 1,
+          "volume_cm3": 8.37,
+          "mass_kg": 0.0088,
+          "cg_xyz_asm_mm": [
+            0.02,
+            0.0,
+            267.57
+          ],
+          "cg_z_asm_mm": 267.6
+        },
+        "P08_interlock_bracket.stl": {
+          "qty": 1,
+          "volume_cm3": 2.1,
+          "mass_kg": 0.0022,
+          "cg_xyz_asm_mm": [
+            -109.71,
+            1.89,
+            -18.92
+          ],
+          "cg_z_asm_mm": -18.9
+        },
+        "P09_wire_cover.stl": {
+          "qty": 1,
+          "volume_cm3": 1.52,
+          "mass_kg": 0.0016,
+          "cg_xyz_asm_mm": [
+            -121.6,
+            18.17,
+            92.8
+          ],
+          "cg_z_asm_mm": 92.8
+        },
+        "P10_module_tray.stl": {
+          "qty": 1,
+          "volume_cm3": 17.4,
+          "mass_kg": 0.0184,
+          "cg_xyz_asm_mm": [
+            0.0,
+            0.0,
+            223.61
+          ],
+          "cg_z_asm_mm": 223.6
+        },
+        "P06_bayonet_lug.stl": {
+          "qty": 3,
+          "volume_cm3": 94.39,
+          "mass_kg": 0.0996,
+          "cg_xyz_asm_mm": [
+            0.0,
+            0.0,
+            -26.5
+          ],
+          "cg_z_asm_mm": -26.5
+        }
+      }
+    },
+    "solid_petg_upper_bound": {
+      "stl_pod_layout_mode": "v5_2_two_piece_P05a_P05b_P05c",
+      "z_p05_top_used_mm": 256.0,
+      "z_knob_top_used_mm": 275.0,
+      "z_p10_bot_used_mm": 222.6,
+      "rho_petg_eff_g_cm3": 1.27,
+      "petg_head_volume_cm3": 2401.86,
+      "petg_head_mass_kg": 3.05,
+      "fan_mass_kg": 0.85,
+      "elec_and_hardware_mass_kg": 0.3,
+      "total_head_mass_kg": 4.2,
+      "cg_xyz_asm_mm": [
+        -0.45,
+        0.07,
+        88.32
+      ],
+      "cg_z_asm_mm": 88.32,
+      "cg_above_seal_mm": 102.82,
+      "Ixx_kgm2": 0.04355,
+      "Iyy_kgm2": 0.04371,
+      "Izz_kgm2": 0.03282,
+      "part_breakdown": {
+        "P02_seal_bellmouth.stl": {
+          "qty": 1,
+          "volume_cm3": 525.54,
+          "mass_kg": 0.6674,
+          "cg_xyz_asm_mm": [
+            0.18,
+            -0.02,
+            -6.78
+          ],
+          "cg_z_asm_mm": -6.8
+        },
+        "P02b_mesh_retainer.stl": {
+          "qty": 1,
+          "volume_cm3": 1.92,
+          "mass_kg": 0.0024,
+          "cg_xyz_asm_mm": [
+            -0.0,
+            0.0,
+            -13.8
+          ],
+          "cg_z_asm_mm": -13.8
+        },
+        "P03_housing_vanes.stl": {
+          "qty": 1,
+          "volume_cm3": 645.93,
+          "mass_kg": 0.8203,
+          "cg_xyz_asm_mm": [
+            -0.88,
+            0.18,
+            69.53
+          ],
+          "cg_z_asm_mm": 69.5
+        },
+        "P04_grille_fairing_hub.stl": {
+          "qty": 1,
+          "volume_cm3": 968.86,
+          "mass_kg": 1.2305,
+          "cg_xyz_asm_mm": [
+            -0.62,
+            0.08,
+            157.45
+          ],
+          "cg_z_asm_mm": 157.5
+        },
+        "P05a_pod_base.stl": {
+          "qty": 1,
+          "volume_cm3": 97.89,
+          "mass_kg": 0.1243,
+          "cg_xyz_asm_mm": [
+            0.23,
+            -0.0,
+            211.51
+          ],
+          "cg_z_asm_mm": 211.5
+        },
+        "P05b_pod_lid.stl": {
+          "qty": 1,
+          "volume_cm3": 37.92,
+          "mass_kg": 0.0482,
+          "cg_xyz_asm_mm": [
+            0.01,
+            0.0,
+            254.28
+          ],
+          "cg_z_asm_mm": 254.3
+        },
+        "P05c_knob_D6.stl": {
+          "qty": 1,
+          "volume_cm3": 8.37,
+          "mass_kg": 0.0106,
+          "cg_xyz_asm_mm": [
+            0.02,
+            0.0,
+            267.57
+          ],
+          "cg_z_asm_mm": 267.6
+        },
+        "P08_interlock_bracket.stl": {
+          "qty": 1,
+          "volume_cm3": 2.1,
+          "mass_kg": 0.0027,
+          "cg_xyz_asm_mm": [
+            -109.71,
+            1.89,
+            -18.92
+          ],
+          "cg_z_asm_mm": -18.9
+        },
+        "P09_wire_cover.stl": {
+          "qty": 1,
+          "volume_cm3": 1.52,
+          "mass_kg": 0.0019,
+          "cg_xyz_asm_mm": [
+            -121.6,
+            18.17,
+            92.8
+          ],
+          "cg_z_asm_mm": 92.8
+        },
+        "P10_module_tray.stl": {
+          "qty": 1,
+          "volume_cm3": 17.4,
+          "mass_kg": 0.0221,
+          "cg_xyz_asm_mm": [
+            0.0,
+            0.0,
+            223.61
+          ],
+          "cg_z_asm_mm": 223.6
+        },
+        "P06_bayonet_lug.stl": {
+          "qty": 3,
+          "volume_cm3": 94.39,
+          "mass_kg": 0.1199,
+          "cg_xyz_asm_mm": [
+            0.0,
+            0.0,
+            -26.5
+          ],
+          "cg_z_asm_mm": -26.5
+        }
+      }
+    }
+  },
+  "v5_2_tower_modal_matrix": [
+    {
+      "case_id": "h293_nominal_3p68kg_T2_bare_clamped",
+      "filter_height": "h293",
+      "mass_case": "nominal_3p68kg",
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 256.42,
+      "rod_eff_len_mm": 256.42,
+      "head_mass_kg": 3.684,
+      "cg_above_seal_mm": 101.9,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        9.48,
+        9.48,
+        14.17,
+        335.72,
+        335.73,
+        338.0
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 9.48,
+          "equiv_1x_rpm": 568.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 9.48,
+          "equiv_1x_rpm": 568.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 14.17,
+          "equiv_1x_rpm": 850.4,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 335.72,
+          "equiv_1x_rpm": 20143.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 335.73,
+          "equiv_1x_rpm": 20143.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 338.0,
+          "equiv_1x_rpm": 20279.9,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 9.48,
+      "sway_f1_rpm": 568.7,
+      "sway_pm15_rpm": [
+        483.4,
+        654.0
+      ],
+      "yaw_f1_hz": 14.17,
+      "yaw_f1_rpm": 850.4,
+      "yaw_pm15_rpm": [
+        722.9,
+        978.0
+      ]
+    },
+    {
+      "case_id": "h293_nominal_3p68kg_T3_filter_soft_sponge",
+      "filter_height": "h293",
+      "mass_case": "nominal_3p68kg",
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 256.42,
+      "rod_eff_len_mm": 256.42,
+      "head_mass_kg": 3.684,
+      "cg_above_seal_mm": 101.9,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        6.16,
+        12.61,
+        12.61,
+        232.92,
+        232.92,
+        232.92
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 6.16,
+          "equiv_1x_rpm": 369.7,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 12.61,
+          "equiv_1x_rpm": 756.4,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 12.61,
+          "equiv_1x_rpm": 756.4,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 232.92,
+          "equiv_1x_rpm": 13975.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 232.92,
+          "equiv_1x_rpm": 13975.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 232.92,
+          "equiv_1x_rpm": 13975.0,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 12.61,
+      "sway_f1_rpm": 756.4,
+      "sway_pm15_rpm": [
+        642.9,
+        869.9
+      ],
+      "yaw_f1_hz": 6.16,
+      "yaw_f1_rpm": 369.7,
+      "yaw_pm15_rpm": [
+        314.3,
+        425.2
+      ]
+    },
+    {
+      "case_id": "h293_nominal_3p68kg_T4_filter_firm_seated",
+      "filter_height": "h293",
+      "mass_case": "nominal_3p68kg",
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 256.42,
+      "rod_eff_len_mm": 256.42,
+      "head_mass_kg": 3.684,
+      "cg_above_seal_mm": 101.9,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        14.17,
+        25.11,
+        25.11,
+        335.73,
+        335.75,
+        338.0
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 14.17,
+          "equiv_1x_rpm": 850.4,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 25.11,
+          "equiv_1x_rpm": 1506.6,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 25.11,
+          "equiv_1x_rpm": 1506.6,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 335.73,
+          "equiv_1x_rpm": 20143.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 335.75,
+          "equiv_1x_rpm": 20144.8,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 338.0,
+          "equiv_1x_rpm": 20279.9,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 25.11,
+      "sway_f1_rpm": 1506.6,
+      "sway_pm15_rpm": [
+        1280.6,
+        1732.6
+      ],
+      "yaw_f1_hz": 14.17,
+      "yaw_f1_rpm": 850.4,
+      "yaw_pm15_rpm": [
+        722.9,
+        978.0
+      ]
+    },
+    {
+      "case_id": "h293_solid_4p20kg_T2_bare_clamped",
+      "filter_height": "h293",
+      "mass_case": "solid_4p20kg",
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 256.42,
+      "rod_eff_len_mm": 256.42,
+      "head_mass_kg": 4.2,
+      "cg_above_seal_mm": 102.8,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        8.88,
+        8.88,
+        13.08,
+        334.68,
+        334.71,
+        338.0
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 8.88,
+          "equiv_1x_rpm": 533.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 8.88,
+          "equiv_1x_rpm": 533.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 13.08,
+          "equiv_1x_rpm": 784.9,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 334.68,
+          "equiv_1x_rpm": 20080.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 334.71,
+          "equiv_1x_rpm": 20082.6,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 338.0,
+          "equiv_1x_rpm": 20279.9,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 8.88,
+      "sway_f1_rpm": 533.1,
+      "sway_pm15_rpm": [
+        453.1,
+        613.0
+      ],
+      "yaw_f1_hz": 13.08,
+      "yaw_f1_rpm": 784.9,
+      "yaw_pm15_rpm": [
+        667.2,
+        902.6
+      ]
+    },
+    {
+      "case_id": "h293_solid_4p20kg_T3_filter_soft_sponge",
+      "filter_height": "h293",
+      "mass_case": "solid_4p20kg",
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 256.42,
+      "rod_eff_len_mm": 256.42,
+      "head_mass_kg": 4.2,
+      "cg_above_seal_mm": 102.8,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        5.68,
+        11.81,
+        11.81,
+        232.92,
+        232.92,
+        232.92
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 5.68,
+          "equiv_1x_rpm": 341.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 11.81,
+          "equiv_1x_rpm": 708.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 11.81,
+          "equiv_1x_rpm": 708.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 232.92,
+          "equiv_1x_rpm": 13975.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 232.92,
+          "equiv_1x_rpm": 13975.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 232.92,
+          "equiv_1x_rpm": 13975.0,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 11.81,
+      "sway_f1_rpm": 708.7,
+      "sway_pm15_rpm": [
+        602.4,
+        815.1
+      ],
+      "yaw_f1_hz": 5.68,
+      "yaw_f1_rpm": 341.0,
+      "yaw_pm15_rpm": [
+        289.9,
+        392.2
+      ]
+    },
+    {
+      "case_id": "h293_solid_4p20kg_T4_filter_firm_seated",
+      "filter_height": "h293",
+      "mass_case": "solid_4p20kg",
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 256.42,
+      "rod_eff_len_mm": 256.42,
+      "head_mass_kg": 4.2,
+      "cg_above_seal_mm": 102.8,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        13.08,
+        23.53,
+        23.53,
+        334.71,
+        334.74,
+        338.0
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 13.08,
+          "equiv_1x_rpm": 784.9,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 23.53,
+          "equiv_1x_rpm": 1412.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 23.53,
+          "equiv_1x_rpm": 1412.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 334.71,
+          "equiv_1x_rpm": 20082.7,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 334.74,
+          "equiv_1x_rpm": 20084.4,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 338.0,
+          "equiv_1x_rpm": 20279.9,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 23.53,
+      "sway_f1_rpm": 1412.1,
+      "sway_pm15_rpm": [
+        1200.2,
+        1623.9
+      ],
+      "yaw_f1_hz": 13.08,
+      "yaw_f1_rpm": 784.9,
+      "yaw_pm15_rpm": [
+        667.2,
+        902.6
+      ]
+    },
+    {
+      "case_id": "h310_nominal_3p68kg_T2_bare_clamped",
+      "filter_height": "h310",
+      "mass_case": "nominal_3p68kg",
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 273.42,
+      "rod_eff_len_mm": 273.42,
+      "head_mass_kg": 3.684,
+      "cg_above_seal_mm": 101.9,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        8.61,
+        8.61,
+        13.08,
+        296.05,
+        296.06,
+        297.28
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 8.61,
+          "equiv_1x_rpm": 516.4,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 8.61,
+          "equiv_1x_rpm": 516.4,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 13.08,
+          "equiv_1x_rpm": 784.9,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 296.05,
+          "equiv_1x_rpm": 17763.1,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 296.06,
+          "equiv_1x_rpm": 17763.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 297.28,
+          "equiv_1x_rpm": 17836.5,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 8.61,
+      "sway_f1_rpm": 516.4,
+      "sway_pm15_rpm": [
+        438.9,
+        593.8
+      ],
+      "yaw_f1_hz": 13.08,
+      "yaw_f1_rpm": 784.9,
+      "yaw_pm15_rpm": [
+        667.2,
+        902.7
+      ]
+    },
+    {
+      "case_id": "h310_nominal_3p68kg_T3_filter_soft_sponge",
+      "filter_height": "h310",
+      "mass_case": "nominal_3p68kg",
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 273.42,
+      "rod_eff_len_mm": 273.42,
+      "head_mass_kg": 3.684,
+      "cg_above_seal_mm": 101.9,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        5.59,
+        12.45,
+        12.45,
+        204.85,
+        204.85,
+        204.85
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 5.59,
+          "equiv_1x_rpm": 335.6,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 12.45,
+          "equiv_1x_rpm": 746.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 12.45,
+          "equiv_1x_rpm": 746.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 204.85,
+          "equiv_1x_rpm": 12291.2,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 204.85,
+          "equiv_1x_rpm": 12291.2,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 204.85,
+          "equiv_1x_rpm": 12291.2,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 12.45,
+      "sway_f1_rpm": 746.7,
+      "sway_pm15_rpm": [
+        634.7,
+        858.7
+      ],
+      "yaw_f1_hz": 5.59,
+      "yaw_f1_rpm": 335.6,
+      "yaw_pm15_rpm": [
+        285.3,
+        386.0
+      ]
+    },
+    {
+      "case_id": "h310_nominal_3p68kg_T4_filter_firm_seated",
+      "filter_height": "h310",
+      "mass_case": "nominal_3p68kg",
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 273.42,
+      "rod_eff_len_mm": 273.42,
+      "head_mass_kg": 3.684,
+      "cg_above_seal_mm": 101.9,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        13.08,
+        24.79,
+        24.79,
+        296.06,
+        296.06,
+        297.28
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 13.08,
+          "equiv_1x_rpm": 784.9,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 24.79,
+          "equiv_1x_rpm": 1487.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 24.79,
+          "equiv_1x_rpm": 1487.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 296.06,
+          "equiv_1x_rpm": 17763.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 296.06,
+          "equiv_1x_rpm": 17763.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 297.28,
+          "equiv_1x_rpm": 17836.5,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 24.79,
+      "sway_f1_rpm": 1487.1,
+      "sway_pm15_rpm": [
+        1264.0,
+        1710.2
+      ],
+      "yaw_f1_hz": 13.08,
+      "yaw_f1_rpm": 784.9,
+      "yaw_pm15_rpm": [
+        667.2,
+        902.7
+      ]
+    },
+    {
+      "case_id": "h310_solid_4p20kg_T2_bare_clamped",
+      "filter_height": "h310",
+      "mass_case": "solid_4p20kg",
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 273.42,
+      "rod_eff_len_mm": 273.42,
+      "head_mass_kg": 4.2,
+      "cg_above_seal_mm": 102.8,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        8.07,
+        8.07,
+        12.07,
+        295.55,
+        295.56,
+        297.28
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 8.07,
+          "equiv_1x_rpm": 484.0,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 8.07,
+          "equiv_1x_rpm": 484.0,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 12.07,
+          "equiv_1x_rpm": 724.5,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 295.55,
+          "equiv_1x_rpm": 17733.1,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 295.56,
+          "equiv_1x_rpm": 17733.8,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 297.28,
+          "equiv_1x_rpm": 17836.5,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 8.07,
+      "sway_f1_rpm": 484.0,
+      "sway_pm15_rpm": [
+        411.4,
+        556.6
+      ],
+      "yaw_f1_hz": 12.07,
+      "yaw_f1_rpm": 724.5,
+      "yaw_pm15_rpm": [
+        615.8,
+        833.2
+      ]
+    },
+    {
+      "case_id": "h310_solid_4p20kg_T3_filter_soft_sponge",
+      "filter_height": "h310",
+      "mass_case": "solid_4p20kg",
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 273.42,
+      "rod_eff_len_mm": 273.42,
+      "head_mass_kg": 4.2,
+      "cg_above_seal_mm": 102.8,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        5.16,
+        11.66,
+        11.66,
+        204.85,
+        204.85,
+        204.85
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 5.16,
+          "equiv_1x_rpm": 309.6,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 11.66,
+          "equiv_1x_rpm": 699.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 11.66,
+          "equiv_1x_rpm": 699.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 204.85,
+          "equiv_1x_rpm": 12291.2,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 204.85,
+          "equiv_1x_rpm": 12291.2,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 204.85,
+          "equiv_1x_rpm": 12291.2,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 11.66,
+      "sway_f1_rpm": 699.7,
+      "sway_pm15_rpm": [
+        594.7,
+        804.7
+      ],
+      "yaw_f1_hz": 5.16,
+      "yaw_f1_rpm": 309.6,
+      "yaw_pm15_rpm": [
+        263.2,
+        356.1
+      ]
+    },
+    {
+      "case_id": "h310_solid_4p20kg_T4_filter_firm_seated",
+      "filter_height": "h310",
+      "mass_case": "solid_4p20kg",
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 273.42,
+      "rod_eff_len_mm": 273.42,
+      "head_mass_kg": 4.2,
+      "cg_above_seal_mm": 102.8,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        12.07,
+        23.23,
+        23.23,
+        295.56,
+        295.57,
+        297.28
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 12.07,
+          "equiv_1x_rpm": 724.5,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 23.23,
+          "equiv_1x_rpm": 1393.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 23.23,
+          "equiv_1x_rpm": 1393.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 295.56,
+          "equiv_1x_rpm": 17733.8,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 295.57,
+          "equiv_1x_rpm": 17734.4,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 297.28,
+          "equiv_1x_rpm": 17836.5,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 23.23,
+      "sway_f1_rpm": 1393.8,
+      "sway_pm15_rpm": [
+        1184.8,
+        1602.9
+      ],
+      "yaw_f1_hz": 12.07,
+      "yaw_f1_rpm": 724.5,
+      "yaw_pm15_rpm": [
+        615.8,
+        833.2
+      ]
+    }
+  ],
+  "dual_avoid_bands_verification": {
+    "t2_bare_sway_range_rpm": [
+      484.0,
+      568.7
+    ],
+    "t3_soft_sway_range_rpm": [
+      699.7,
+      756.4
+    ],
+    "t4_firm_yaw_range_rpm": [
+      724.5,
+      850.4
+    ],
+    "t4_firm_sway_range_rpm": [
+      1393.8,
+      1506.6
+    ],
+    "t4_firm_sway_pm15_envelope_rpm": [
+      1184.7,
+      1732.6
+    ],
+    "locked_band1_rpm": [
+      590.0,
+      980.0
+    ],
+    "locked_band2_rpm": [
+      1180.0,
+      1760.0
+    ],
+    "band1_covers_core_peaks": true,
+    "band2_covers_t4_sway_pm15": true,
+    "corridor_between_bands_rpm": [
+      980.0,
+      1180.0
+    ]
+  },
+  "firmware_5_speed_clearance_check": {
+    "safe_rpm_cap": 3350.0,
+    "all_5_speeds_clear_and_below_cap": true,
+    "modes": {
+      "sleep": {
+        "pwm_pct": 28,
+        "rpm": 1092.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap_3350": false,
+        "nearest_band_margin_rpm": 88.0,
+        "pass": true
+      },
+      "low": {
+        "pwm_pct": 48,
+        "rpm": 1872.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap_3350": false,
+        "nearest_band_margin_rpm": 112.0,
+        "pass": true
+      },
+      "mid": {
+        "pwm_pct": 62,
+        "rpm": 2418.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap_3350": false,
+        "nearest_band_margin_rpm": 658.0,
+        "pass": true
+      },
+      "high": {
+        "pwm_pct": 76,
+        "rpm": 2964.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap_3350": false,
+        "nearest_band_margin_rpm": 1204.0,
+        "pass": true
+      },
+      "boost": {
+        "pwm_pct": 85,
+        "rpm": 3315.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap_3350": false,
+        "nearest_band_margin_rpm": 1555.0,
+        "pass": true
+      }
+    }
+  }
+}

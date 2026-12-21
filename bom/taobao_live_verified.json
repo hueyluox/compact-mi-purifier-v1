@@ -1,0 +1,503 @@
+{
+  "verified_at": "2026-12-21T09:46:00+08:00",
+  "source": "Android Taobao App live inspection via ADB (device 192.168.31.204:37559)",
+  "pricing_methodology": {
+    "red_packet_adjustment": "所有单价均已剔除账号内一次性双旦 ¥5 平台红包（淘宝列表页会对每个小件重复扣减该 ¥5 红包导致假低价），统一以真实常规实付价（优惠前价减去无门槛店铺/官方立减）为准。",
+    "shots_dir": "bom/taobao_shots"
+  },
+  "fan_candidates": [
+    {
+      "id": "fan_chuangze_flh175_a2",
+      "recommendation": "RECOMMENDED_BEST_FIT",
+      "shop": "创泽电气（淘宝五星好店）",
+      "title": "DC后倾式离心风机 直流外转子涡轮离心风机 DC24/48V 支持PWM调速",
+      "sku": "FLH175P-DC24V A2",
+      "price_cny": 235.0,
+      "shipping_cny": 0.0,
+      "total_cny": 235.0,
+      "sales_note": "已售42，退货宝7天无理由，预售7天内发货",
+      "specs": {
+        "voltage_v": 24,
+        "current_a": 3.0,
+        "power_w": 72.0,
+        "rpm": 3900,
+        "max_airflow_m3h": 695,
+        "max_static_pressure_pa": 645,
+        "pressure_at_500m3h_pa": 300,
+        "noise_dba": 74,
+        "outer_dia_mm": 176,
+        "total_height_mm": 68.5,
+        "lip_id_mm": 132.5,
+        "pcd_mm": 58,
+        "mount_holes": "4-M4",
+        "wiring": "4线 0-10V/PWM + FG，内置软启动/反接/过流/堵转保护，免维护滚珠轴承"
+      },
+      "meets_hard_gate": true,
+      "gate_verdict": "PASS — 原厂P-Q曲线白纸黑字 300 Pa @ 500 m³/h（≥260 Pa）且 72 W（≤80 W），4-M4 Ø58mm 与总高 68.5mm 与19069完全一致，Ø176mm可直接装入原190腔体且扩散空间更大。",
+      "shots": [
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)",
+        "bom/taobao_shots/fan_chuangze_flh175_a2_spec.png"
+      ]
+    },
+    {
+      "id": "fan_taiju_sw190_4050",
+      "recommendation": "HIGH_POWER_190MM_OPTION",
+      "shop": "taiju旗舰店（天猫7年老店）",
+      "title": "TAIJU DC后向离心风机 190 24V/48V PWM调速",
+      "sku": "SW190HD2-4050 (24V)",
+      "price_cny": 335.0,
+      "shipping_cny": 0.0,
+      "total_cny": 335.0,
+      "sales_note": "现货预计后天送达，包邮，退货运费险",
+      "specs": {
+        "voltage_v": 24,
+        "current_a": 6.3,
+        "power_w": 151.0,
+        "rpm": 4050,
+        "max_airflow_m3h": 800,
+        "max_static_pressure_pa": 882,
+        "pressure_at_500m3h_pa": 390,
+        "noise_dba": 74,
+        "outer_dia_mm": 190,
+        "total_height_mm": 68.5,
+        "lip_id_mm": 134,
+        "pcd_mm": 58,
+        "mount_holes": "4-M4",
+        "wiring": "4线（红+24V、蓝GND、黄0-10V/PWM、白FG）"
+      },
+      "meets_hard_gate": true,
+      "gate_verdict": "CONDITIONAL PASS — 原厂曲线 390 Pa @ 500 m³/h 余量极大，但满载 6.3A/151W 超明纬 120W 电源；必须软件/硬件限速 ≤80% PWM（折合 ~260Pa / ~80W）或电源升级明纬 GST160A24（¥229.62）。",
+      "shots": [
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)"
+      ]
+    },
+    {
+      "id": "fan_taiju_sw220_2700",
+      "recommendation": "BONUS_QUIET_220MM_OPTION",
+      "shop": "taiju旗舰店（天猫7年老店）",
+      "title": "TAIJU DC后向离心风机 220 24V PWM调速",
+      "sku": "SW220HD2-2700 (24V)",
+      "price_cny": 285.0,
+      "shipping_cny": 0.0,
+      "total_cny": 285.0,
+      "sales_note": "现货包邮，退货运费险",
+      "specs": {
+        "voltage_v": 24,
+        "current_a": 3.0,
+        "power_w": 72.0,
+        "rpm": 2700,
+        "max_airflow_m3h": 940,
+        "max_static_pressure_pa": 470,
+        "pressure_at_500m3h_pa": 280,
+        "noise_dba": 69,
+        "outer_dia_mm": 220,
+        "total_height_mm": 71.0,
+        "lip_id_mm": 154,
+        "pcd_mm": 58,
+        "mount_holes": "4-M4",
+        "wiring": "4线（红+24V、蓝GND、黄0-10V/PWM、白FG）"
+      },
+      "meets_hard_gate": true,
+      "gate_verdict": "PASS (需改CAD外径至220mm) — 全网实测最安静低功耗的天然达标机：280 Pa @ 500 m³/h、72W (≤80W)、仅 2700 RPM (69 dBA)，孔距同样 4-M4 Ø58mm。",
+      "shots": [
+        "(private_phone_screenshot_redacted)"
+      ]
+    },
+    {
+      "id": "fan_yezhifeng_190_3000_4200",
+      "recommendation": "BUDGET_190_WARN",
+      "shop": "苏州晔之风机电股份（6年老店）",
+      "title": "原装正品直流风机190离心风机耐高温散热风扇静音离心风扇",
+      "sku": "24v-3000转 (HF24V19045A1) / 24v-4200转",
+      "price_cny": 211.68,
+      "price_alt_4200rpm_cny": 254.8,
+      "shipping_cny": 22.0,
+      "total_cny": 233.68,
+      "total_alt_4200rpm_cny": 276.8,
+      "sales_note": "预售7天内发货，快递¥22，已售2",
+      "specs": {
+        "voltage_v": 24,
+        "current_a": 2.5,
+        "power_w": 60.0,
+        "rpm": 2950,
+        "max_airflow_m3h": 620,
+        "max_static_pressure_pa": 473,
+        "pressure_at_500m3h_pa": 115,
+        "noise_dba": 67,
+        "outer_dia_mm": 190,
+        "total_height_mm": 68.0,
+        "lip_id_mm": 133,
+        "pcd_mm": 58,
+        "mount_holes": "4-M4",
+        "wiring": "4线（红Vm 24V、蓝GND、黄0-10V/PWM、白FG）"
+      },
+      "meets_hard_gate": false,
+      "gate_verdict": "FAIL (3000转档实测仅~115Pa@500m³/h，不达标)；其 4200转档 ¥276.8 含邮可过风压门槛，但需下单前向卖家索取 4200转规格书核实电流功率是否超 80W/5A。",
+      "shots": [
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)"
+      ]
+    },
+    {
+      "id": "fan_chuangze_flh190_a1_a3",
+      "recommendation": "BUDGET_190_WARN",
+      "shop": "创泽电气（淘宝五星好店）",
+      "title": "DC后倾式离心风机 FLH190P-DC24V A1 / A2 / A3",
+      "sku": "FLH190P-DC24V A1 (¥190) / A2 (¥345) / A3 (¥346)",
+      "price_cny": 190.0,
+      "price_a3_cny": 346.0,
+      "shipping_cny": 0.0,
+      "total_cny": 190.0,
+      "sales_note": "包邮，已售42，退货宝",
+      "specs": {
+        "voltage_v": 24,
+        "power_w": 57.0,
+        "rpm": 2950,
+        "max_airflow_m3h": 621,
+        "max_static_pressure_pa": 403,
+        "pressure_at_500m3h_pa": 115,
+        "outer_dia_mm": 190,
+        "total_height_mm": 68.5,
+        "lip_id_mm": 131,
+        "pcd_mm": 58,
+        "mount_holes": "4-M4"
+      },
+      "meets_hard_gate": false,
+      "gate_verdict": "A1(¥190包邮)为淘宝最便宜正规190风机，但2950RPM在500m³/h仅~115Pa不达标；高转版A3(¥346)需向客服核对额定电流是否超5A。",
+      "shots": [
+        "(private_phone_screenshot_redacted)"
+      ]
+    },
+    {
+      "id": "fan_demma_190_ap_bp",
+      "recommendation": "NOT_RECOMMENDED_OVERPRICED_LOW_PQ",
+      "shop": "河南德玛科技有限公司（10年老店）",
+      "title": "德玛后倾式涡流离心风机 FLW.D6G-190.62AP / BP DC24V",
+      "sku": "FLW.D6G-190.62AP (¥286.04) / FLW.D6G-190.62BP (¥339.84)",
+      "price_cny": 286.04,
+      "price_bp_cny": 339.84,
+      "shipping_cny": 0.0,
+      "total_cny": 286.04,
+      "sales_note": "包邮，预售7天内发货，5人付款",
+      "specs": {
+        "voltage_v": 24,
+        "current_a": "2.3A(AP) / 3.5A(BP)",
+        "power_w": "51W(AP) / 84W(BP)",
+        "rpm": "2950(AP) / 3250(BP)",
+        "max_airflow_m3h": "620(AP) / 560(BP)",
+        "outer_dia_mm": 190,
+        "total_height_mm": 68.0,
+        "pcd_mm": 58,
+        "mount_holes": "4-M4 Depth 7mm"
+      },
+      "meets_hard_gate": false,
+      "gate_verdict": "FAIL — AP(2950RPM)与BP(3250RPM, 560m³/h满载，与台巨SW190-3250同档仅~145Pa@500m³/h)均无法达标260Pa@500m³/h，但实拍尺寸图标注 4-M4 盲孔有效深度 7mm 对装配极具参考价值。",
+      "shots": [
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)",
+        "(private_phone_screenshot_redacted)"
+      ]
+    },
+    {
+      "id": "fan_taiju_sw190_3250",
+      "recommendation": "NOT_RECOMMENDED_LOW_PQ",
+      "shop": "taiju旗舰店（天猫7年老店）",
+      "title": "TAIJU DC后向离心风机 SW190HD2-2950 / SW190HD2-3250 24V",
+      "sku": "SW190HD2-2950 (¥230) / SW190HD2-3250 (¥330)",
+      "price_cny": 330.0,
+      "shipping_cny": 0.0,
+      "total_cny": 330.0,
+      "specs": {
+        "voltage_v": 24,
+        "current_a": 3.6,
+        "power_w": 86.0,
+        "rpm": 3250,
+        "max_airflow_m3h": 560,
+        "max_static_pressure_pa": 627,
+        "pressure_at_500m3h_pa": 145
+      },
+      "meets_hard_gate": false,
+      "gate_verdict": "FAIL — 原厂曲线清晰显示 3250RPM 版在 500 m³/h 下仅 ~145 Pa 且功耗 86W。",
+      "shots": [
+        "(private_phone_screenshot_redacted)"
+      ]
+    },
+    {
+      "id": "fan_ebmpapst_rer190",
+      "recommendation": "BRAND_DISASSEMBLED_OPTION",
+      "shop": "散热设备专售（17人付款）/ 上海捷源科技销售部（11年老店）/ 璋利丰散热风扇（12年老店）",
+      "title": "德国 ebm-papst RER190-39/14/2TDL0U 24V 58W 4线离心风机（KUKA机柜备件/拆机）",
+      "sku": "单离心风机 24V 58W 4线",
+      "price_cny": 245.0,
+      "price_range_cny": [240.0, 348.3],
+      "shipping_cny": 0.0,
+      "total_cny": 245.0,
+      "specs": {
+        "voltage_v": 24,
+        "power_w": 58.0,
+        "outer_dia_mm": 190,
+        "total_height_mm": 69.0,
+        "pcd_mm": 58,
+        "wiring": "4线（红蓝黄白 PWM+FG）"
+      },
+      "meets_hard_gate": false,
+      "gate_verdict": "待实测/偏中低风压 — 德国原厂品质与静音极佳，但58W功率决定了其满载风压约在 3300RPM/620m³/h 档（500m³/h约160-190Pa，适合接受380-420实测CADR且追求极低噪音和德系寿命的取向）。",
+      "shots": [
+        "(private_phone_screenshot_redacted)"
+      ]
+    }
+  ],
+  "power_supply": {
+    "item": "明纬 24V 5A 桌面电源适配器 MEAN WELL GST120A24-P1M",
+    "recommended_shop": "百炫家居专营店（天猫，南京百炫，明纬授权经销商，开关电源店铺榜TOP1）",
+    "sku": "GST120A24-P1M | 24V含AC国标电源线",
+    "regular_price_cny": 194.97,
+    "pre_discount_cny": 203.0,
+    "shipping_cny": 0.0,
+    "shipping_note": "顺丰包邮，预计后天送达，含国标IEC320-C14品字AC电源线",
+    "bom_baseline_cny": 167.0,
+    "delta_vs_bom_cny": 27.97,
+    "alt_shops": [
+      {"shop": "台湾明纬常州冉纬", "price_cny": 196.91, "note": "顺丰包邮，全网1000+人付款"},
+      {"shop": "明纬科瑞专卖店（杭州科瑞）", "price_cny": 198.0, "note": "全网600+人付款，已售1000+"}
+    ],
+    "upgrade_option_160w": {
+      "sku": "GST160A24（同店百炫家居专营店）",
+      "price_cny": 229.62,
+      "note": "含国标AC线顺丰包邮，若选SW190HD2-4050高转风机强烈推荐此档"
+    },
+    "shots": [
+      "(private_phone_screenshot_redacted)"
+    ]
+  },
+  "control_paths": {
+    "path2_solderless_modules": {
+      "description": "淘宝3模块免焊方案（配合ESP32，免打板免焊贴片）",
+      "modules": [
+        {
+          "name": "XL7015 5-80V 宽压降压 5V 模块",
+          "shop": "telesky旗舰店（天猫）/ 深圳市优信电子",
+          "regular_price_cny": 6.60,
+          "alt_price_cny": 5.80,
+          "shipping_cny": 0.0,
+          "note": "telesky 优惠前¥7.5 - 官方立减¥0.9 = ¥6.60 免运费（列表¥1.6为重复扣减¥5红包价）；优信电子¥5.80"
+        },
+        {
+          "name": "3.3V转5V 高速光耦隔离板（6N137 / 1MHz，稳过25kHz PWM）",
+          "shop": "厚德电子（10年老店，400+人付款）",
+          "regular_price_cny": 12.0,
+          "alt_with_din_rail_cny": 14.0,
+          "shipping_cny": 5.0,
+          "note": "1路 3.3-5V输入 / 3.3-15V低电平NPN输出，最高频率1MHz；裸板¥12，带导轨底座¥14"
+        },
+        {
+          "name": "24V 大电流 MOS 电子开关模块",
+          "shop": "telesky旗舰店（低边带端子）/ 进兴电子（高边P-MOS 10A 24V）",
+          "regular_price_cny": 9.48,
+          "alt_high_side_pmos_cny": 3.90,
+          "shipping_cny": 0.0,
+          "note": "telesky 带端子400W大功率双MOS模块常规实价约¥9.48免运费（同款天士凯¥11.85；Mini版¥3.29）；若需高边断正极可选进兴电子 3V-24V 10A P沟道MOS开关板 ¥3.90（需约¥5邮费）"
+        }
+      ],
+      "core_3_modules_subtotal_cny": 33.08,
+      "with_esp32_ui_no_pm25_cny": 85.15,
+      "with_esp32_ui_and_pms5003_cny": 145.15
+    },
+    "path3_minimal_knob": {
+      "description": "极简旋钮直驱（零代码零焊接，通电即吹）",
+      "modules": [
+        {
+          "name": "CNY-FA5-PRO DC 8-24V 5A 4线暴力风扇 22kHz 高频 PWM 旋钮调速器（带开关）",
+          "shop": "菡诚旗舰店（天猫，已售74，超2万收藏）",
+          "regular_price_cny": 9.70,
+          "pre_discount_cny": 11.50,
+          "shipping_cny": 0.0,
+          "note": "22kHz高频PWM无啸叫，0-100%无级调速带物理开关，带大电流接线端子；列表¥4.7系叠加一次性¥5平台红包",
+          "shots": [
+            "(private_phone_screenshot_redacted)",
+            "(private_phone_screenshot_redacted)"
+          ]
+        }
+      ],
+      "ctrl_subtotal_with_kw11_cny": 12.03
+    }
+  },
+  "general_parts": [
+    {
+      "name": "GX16-2 航空插头（母头带电线端 + 公座机壳端）",
+      "shop": "浙企旗舰店（天猫已售6万+）/ 慈溪市迅连通连接器厂（7年老店）",
+      "regular_price_cny": 2.18,
+      "shipping_cny": 2.0,
+      "total_cny": 4.18,
+      "bom_baseline_cny": 4.5,
+      "note": "浙企¥2.18+¥2快递=¥4.18；迅连通¥2.00整套；宏祥电子¥1.35"
+    },
+    {
+      "name": "DC5525 5A 母座线（18AWG / 0.5-0.75平全铜）",
+      "shop": "现密斯旗舰店（天猫，3000+人付款）/ 深圳市安航达电子（已售9万+）",
+      "regular_price_cny": 3.33,
+      "shipping_cny": 0.0,
+      "total_cny": 3.33,
+      "bom_baseline_cny": 4.0,
+      "note": "现密斯0.5平5A 0.3米母头线¥3.33包邮（首单¥3.13）；安航达0.75平18AWG 20cm母头线¥1.60（加邮）"
+    },
+    {
+      "name": "INA226 双向电流功率模块（原装焊 R010 10mΩ + 接线端子！）",
+      "shop": "深圳市智胜电子工厂店（已售100+）/ telesky旗舰店",
+      "regular_price_cny": 14.0,
+      "first_order_cny": 11.0,
+      "shipping_cny": 0.0,
+      "total_cny": 14.0,
+      "bom_baseline_cny": 7.75,
+      "note": "强烈推荐智胜电子红板焊接版（优惠前¥14/首单¥11）：出厂直焊 R010 (10mΩ) 与绿蓝大电流接线端子，直接省去买立创电阻并手工拆换R100！普通R100蓝板 telesky 常规实价约¥6.97",
+      "shots": [
+        "bom/taobao_shots/mod_ina226_r010.png"
+      ]
+    },
+    {
+      "name": "ESP32-WROOM-32 DevKitC 38Pin 开发板（Type-C CP2102）",
+      "shop": "深圳市优信电子科技有限公司（全网4万+人付款）",
+      "regular_price_cny": 23.19,
+      "shipping_cny": 0.0,
+      "total_cny": 23.19,
+      "bom_baseline_cny": 24.0,
+      "note": "源头优选开发板回购榜第6名；益佳视影科技¥18（11人付款）"
+    },
+    {
+      "name": "WS2812B 12位 RGB LED 灯环（5050 5V）",
+      "shop": "塔克创新品牌店（9年老店，300+人付款）/ XGBTEL天猫店",
+      "regular_price_cny": 9.80,
+      "alt_price_cny": 8.10,
+      "shipping_cny": 0.0,
+      "total_cny": 9.80,
+      "bom_baseline_cny": 8.0,
+      "note": "塔克创新12灯珠含30cm硅胶杜邦线¥9.80；XGBTEL带3P线包邮¥8.10（拍12灯款核对OD≈37mm）"
+    },
+    {
+      "name": "EC11 旋转编码器（20定位 15/20mm梅花/半轴 带按压开关）",
+      "shop": "zave旗舰店（天猫，已售2万+，Oscar已加购店铺）",
+      "regular_price_cny": 2.75,
+      "shipping_cny": 0.0,
+      "total_cny": 2.75,
+      "bom_baseline_cny": 2.5,
+      "note": "优惠前¥3.12 - 12% = ¥2.75；risym旗舰店首单¥1.51"
+    },
+    {
+      "name": "KW11-3Z 滚轮微动开关（3脚 5A 250V）",
+      "shop": "ZMZG（7年老店，全网6万+人付款）",
+      "regular_price_cny": 2.33,
+      "first_order_cny": 1.33,
+      "shipping_cny": 0.0,
+      "total_cny": 2.33,
+      "bom_baseline_cny": 1.2,
+      "note": "包邮，建议一次买2-5只（约¥2-3包邮）1用1备"
+    },
+    {
+      "name": "JST 防呆端子套件（XH2.54 + PH2.0 盒装 + VH3.96 2P/3P）",
+      "shop": "深圳市多利富电子商行（14年老店）+ wxrkdz旗舰店（天猫）",
+      "regular_price_cny": 12.30,
+      "shipping_cny": 2.0,
+      "total_cny": 14.30,
+      "bom_baseline_cny": 18.0,
+      "note": "多利富/壹优创 XH2.54+PH2.0 2P-5P混装盒¥6.50 + wxrkdz VH3.96 2P/3P各20套¥5.80（若需带压线钳全套盒约¥48）"
+    },
+    {
+      "name": "18AWG + 24AWG 特软硅胶线（红黑+4色散剪）",
+      "shop": "胜牌电线企业店（5年老店，全店售3000+件）",
+      "regular_price_cny": 16.0,
+      "shipping_cny": 0.0,
+      "total_cny": 16.0,
+      "bom_baseline_cny": 14.0,
+      "note": "散剪¥4.4/份（按规格2-5米），18AWG红黑各2m + 24AWG 4色各2m合单约¥15-20"
+    },
+    {
+      "name": "M6×400mm 304不锈钢全牙螺杆(×3) + 法兰/防松螺母垫片",
+      "shop": "力烁旗舰店（天猫，7000+人付款）/ 固万基官方旗舰店（天猫，2万+人付款）",
+      "regular_price_cny": 16.0,
+      "shipping_cny": 0.0,
+      "total_cny": 16.0,
+      "bom_baseline_cny": 18.0,
+      "note": "力烁 M6×400单支¥2.47（3支¥7.41），同店/固万基配齐M6法兰螺母×9、尼龙防松螺母×6、平垫约¥14-18包邮"
+    },
+    {
+      "name": "M3×5.7×4.2 热熔螺母(100粒) + M3/M4 不锈钢螺丝",
+      "shop": "固万基官方旗舰店（1万+人付款）/ 深圳市永康达（全网8万+人付款）",
+      "regular_price_cny": 15.0,
+      "shipping_cny": 0.0,
+      "total_cny": 15.0,
+      "bom_baseline_cny": 15.0,
+      "note": "永康达/恒鑫泰 100粒装热熔螺母¥6.8-7.8包邮；在固万基一并配齐M3×10/16与M4×12螺丝总计约¥15包邮"
+    },
+    {
+      "name": "Ø1.5mm 实心硅胶密封条",
+      "shop": "米乐奇特种胶带（全店售3万+件）/ WZ威众旗舰店",
+      "regular_price_cny": 5.59,
+      "shipping_cny": 0.0,
+      "total_cny": 5.59,
+      "bom_baseline_cny": 6.0,
+      "note": "米乐奇实心硅胶条¥5.59（首单¥4.59）；威众纯实心圆条¥2.6起（注意勿误买发泡条）"
+    },
+    {
+      "name": "【可选】攀藤 PMS5003 G5 激光 PM2.5 传感器（带排线+转接板）",
+      "shop": "华强北电子元器件（14年老店，已售300+）/ 深圳市双隆电子（13年老店）",
+      "regular_price_cny": 60.0,
+      "shipping_cny": 0.0,
+      "total_cny": 60.0,
+      "bom_baseline_cny": 62.0,
+      "note": "免运费，预计后天送达，多家10年+老店统一实价¥60包邮"
+    },
+    {
+      "name": "【参考】PETG 1kg 3D打印耗材（整机需~1.15kg，折1.2kg计）",
+      "shop": "JAYO旗舰店（4000+人付款）/ ELEGOO爱乐酷旗舰店 / 极光尔沃旗舰店",
+      "unit_price_per_kg_cny": 27.8,
+      "cost_1_2kg_prorated_cny": 33.36,
+      "cost_2_spools_cash_cny": 55.6,
+      "shipping_cny": 0.0,
+      "bom_baseline_cny": 54.0,
+      "note": "JAYO哑光PETG-HF ¥27.8/kg包邮（首单¥21.07）；极光尔沃¥21.17/kg；ELEGOO ¥28.93/kg，比原BOM预算¥45/kg大幅降价"
+    },
+    {
+      "name": "【参考】小米抗菌版紫色滤芯（原厂 vs 副厂）",
+      "shop": "苏宁易购官方旗舰店（原装）/ 百亿甄选体验店（副厂）",
+      "original_single_cny": 139.5,
+      "third_party_single_cny": 41.9,
+      "shipping_cny": 0.0,
+      "note": "苏宁易购小米原装2只装¥279包邮（单只¥139.5）；副厂紫芯¥41.9包邮（绿尘/杰利普约¥83-88）"
+    }
+  ],
+  "build_totals_summary_cny": {
+    "recommended_fan": "创泽电气 FLH175P-DC24V A2（¥235包邮，实测300Pa@500m³/h & 72W直接达标，免改壳）",
+    "note_petg_cashflow": "下表PETG按1.2kg折算¥33.36，若新购2卷实付需加¥22.24现金流（余0.85kg）；脚垫按¥3硅胶垫计。",
+    "combos": [
+      {
+        "combo": "路子3 极简旋钮 + 副厂紫芯",
+        "total_cny": 580.36
+      },
+      {
+        "combo": "路子3 极简旋钮 + 原厂紫芯",
+        "total_cny": 677.96
+      },
+      {
+        "combo": "路子2 淘宝3模块免焊ESP32（无PM2.5）+ 副厂紫芯",
+        "total_cny": 667.78
+      },
+      {
+        "combo": "路子2 淘宝3模块免焊ESP32（含PMS5003）+ 副厂紫芯",
+        "total_cny": 727.78
+      },
+      {
+        "combo": "路子2 淘宝3模块免焊ESP32（含PMS5003）+ 原厂紫芯",
+        "total_cny": 825.38
+      },
+      {
+        "combo": "路子1 嘉立创SMT完整主板（含PMS5003）+ 原厂紫芯",
+        "total_cny": 907.60
+      }
+    ]
+  }
+}

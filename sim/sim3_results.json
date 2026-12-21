@@ -1,0 +1,1639 @@
+{
+  "params_sha256": "08892e2d32987feae57595a40980233a5360a22be755b5d29ef9ea1e5d398bea",
+  "solver": "Gmsh 4.12 OpenCASCADE (C3D10) + CalculiX ccx 2.21 (*FREQUENCY)",
+  "motor_lumped_model": {
+    "mass_kg": 0.9,
+    "cg_offset_below_flange_mm": 35.0,
+    "I_zz_kg_m2": 0.0024336,
+    "I_xx_I_yy_kg_m2": 0.001574,
+    "coupling": "8-point symmetric MASS rigid body tied to motor flange PCD 58"
+  },
+  "p04_iterations": [
+    {
+      "id": "iter0_initial",
+      "short_label": "Initial params\n(s2/h4/r3/st0)",
+      "label": "spoke=2.0, hub=4.0, ribs=3, struts=0",
+      "geometry": {
+        "grille_spoke_w": 2.0,
+        "hub_wall": 4.0,
+        "fairing_wall": 2.4,
+        "fairing_internal_ribs": 3,
+        "fairing_diffuser_struts": 0,
+        "rib_thickness_mm": 3.0,
+        "has_outer_skirt": false,
+        "fairing_h": 50.0
+      },
+      "petg_worst": {
+        "job": "petg_worst",
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "n_nodes": 52809,
+        "n_tets": 25544,
+        "elapsed_s": 26.59,
+        "freqs_hz": [
+          65.81,
+          68.58,
+          88.23,
+          161.4,
+          337.01,
+          373.92
+        ],
+        "f1_hz": 65.81
+      },
+      "petg_nominal": {
+        "job": "petg_nom",
+        "E_gpa": 1.8,
+        "rho_g_cm3": 1.15,
+        "n_nodes": 52809,
+        "n_tets": 25544,
+        "elapsed_s": 27.35,
+        "freqs_hz": [
+          69.96,
+          72.91,
+          94.65,
+          173.13,
+          375.64,
+          416.45
+        ],
+        "f1_hz": 69.96
+      },
+      "petg_stiff": {
+        "job": "petg_stiff",
+        "E_gpa": 2.0,
+        "rho_g_cm3": 1.0,
+        "n_nodes": 52809,
+        "n_tets": 25544,
+        "elapsed_s": 25.01,
+        "freqs_hz": [
+          73.95,
+          77.06,
+          101.23,
+          185.15,
+          424.6,
+          469.91
+        ],
+        "f1_hz": 73.95
+      },
+      "criteria": {
+        "f_rot_max_hz": 46.67,
+        "f1_required_min_hz": 116.67,
+        "f1_worst_petg_hz": 65.81,
+        "f1_nominal_petg_hz": 69.96,
+        "f1_stiff_petg_hz": 73.95,
+        "f1_safety_factor_vs_frot": 1.41,
+        "pass_f1_ge_2p5_frot": false,
+        "pass_no_bpf_conflict_high_boost": false,
+        "pass_no_bpf_conflict_all_5_modes": false,
+        "f1_above_full_range_bpf_plus15pct": false,
+        "operating_point_checks": {
+          "sleep": {
+            "pwm_pct": 28,
+            "rpm": 784.0,
+            "f_rot_hz": 13.07,
+            "bpf_7_hz": 91.47,
+            "bpf2_7_hz": 182.93,
+            "conflicts": [
+              "M3(94.7Hz) vs BPF(91.5Hz +-15%)",
+              "M4(173.1Hz) vs 2xBPF(182.9Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "low": {
+            "pwm_pct": 47,
+            "rpm": 1316.0,
+            "f_rot_hz": 21.93,
+            "bpf_7_hz": 153.53,
+            "bpf2_7_hz": 307.07,
+            "conflicts": [
+              "M4(173.1Hz) vs BPF(153.5Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "mid": {
+            "pwm_pct": 66,
+            "rpm": 1848.0,
+            "f_rot_hz": 30.8,
+            "bpf_7_hz": 215.6,
+            "bpf2_7_hz": 431.2,
+            "conflicts": [
+              "M5(375.6Hz) vs 2xBPF(431.2Hz +-15%)",
+              "M6(416.4Hz) vs 2xBPF(431.2Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "high": {
+            "pwm_pct": 85,
+            "rpm": 2380.0,
+            "f_rot_hz": 39.67,
+            "bpf_7_hz": 277.67,
+            "bpf2_7_hz": 555.33,
+            "conflicts": [],
+            "pass": true
+          },
+          "boost": {
+            "pwm_pct": 100,
+            "rpm": 2800.0,
+            "f_rot_hz": 46.67,
+            "bpf_7_hz": 326.67,
+            "bpf2_7_hz": 653.33,
+            "conflicts": [
+              "M5(375.6Hz) vs BPF(326.7Hz +-15%)"
+            ],
+            "pass": false
+          }
+        }
+      }
+    },
+    {
+      "id": "iter1_spokes",
+      "short_label": "Step1 Spokes+\n(s3/h4/r3/st0)",
+      "label": "spoke=3.0, hub=4.0, ribs=3, struts=0",
+      "geometry": {
+        "grille_spoke_w": 3.0,
+        "hub_wall": 4.0,
+        "fairing_wall": 2.4,
+        "fairing_internal_ribs": 3,
+        "fairing_diffuser_struts": 0,
+        "rib_thickness_mm": 3.0,
+        "has_outer_skirt": true,
+        "fairing_h": 50.0
+      },
+      "petg_worst": {
+        "job": "petg_worst",
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "n_nodes": 63335,
+        "n_tets": 30755,
+        "elapsed_s": 25.78,
+        "freqs_hz": [
+          56.01,
+          57.28,
+          88.89,
+          106.93,
+          293.31,
+          293.47
+        ],
+        "f1_hz": 56.01
+      },
+      "petg_nominal": {
+        "job": "petg_nom",
+        "E_gpa": 1.8,
+        "rho_g_cm3": 1.15,
+        "n_nodes": 63335,
+        "n_tets": 30755,
+        "elapsed_s": 25.91,
+        "freqs_hz": [
+          59.58,
+          60.93,
+          95.46,
+          114.87,
+          321.22,
+          321.44
+        ],
+        "f1_hz": 59.58
+      },
+      "petg_stiff": {
+        "job": "petg_stiff",
+        "E_gpa": 2.0,
+        "rho_g_cm3": 1.0,
+        "n_nodes": 63335,
+        "n_tets": 30755,
+        "elapsed_s": 25.73,
+        "freqs_hz": [
+          63.02,
+          64.45,
+          102.23,
+          123.09,
+          353.29,
+          353.63
+        ],
+        "f1_hz": 63.02
+      },
+      "criteria": {
+        "f_rot_max_hz": 46.67,
+        "f1_required_min_hz": 116.67,
+        "f1_worst_petg_hz": 56.01,
+        "f1_nominal_petg_hz": 59.58,
+        "f1_stiff_petg_hz": 63.02,
+        "f1_safety_factor_vs_frot": 1.2,
+        "pass_f1_ge_2p5_frot": false,
+        "pass_no_bpf_conflict_high_boost": false,
+        "pass_no_bpf_conflict_all_5_modes": false,
+        "f1_above_full_range_bpf_plus15pct": false,
+        "operating_point_checks": {
+          "sleep": {
+            "pwm_pct": 28,
+            "rpm": 784.0,
+            "f_rot_hz": 13.07,
+            "bpf_7_hz": 91.47,
+            "bpf2_7_hz": 182.93,
+            "conflicts": [
+              "M3(95.5Hz) vs BPF(91.5Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "low": {
+            "pwm_pct": 47,
+            "rpm": 1316.0,
+            "f_rot_hz": 21.93,
+            "bpf_7_hz": 153.53,
+            "bpf2_7_hz": 307.07,
+            "conflicts": [
+              "M5(321.2Hz) vs 2xBPF(307.1Hz +-15%)",
+              "M6(321.4Hz) vs 2xBPF(307.1Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "mid": {
+            "pwm_pct": 66,
+            "rpm": 1848.0,
+            "f_rot_hz": 30.8,
+            "bpf_7_hz": 215.6,
+            "bpf2_7_hz": 431.2,
+            "conflicts": [],
+            "pass": true
+          },
+          "high": {
+            "pwm_pct": 85,
+            "rpm": 2380.0,
+            "f_rot_hz": 39.67,
+            "bpf_7_hz": 277.67,
+            "bpf2_7_hz": 555.33,
+            "conflicts": [],
+            "pass": true
+          },
+          "boost": {
+            "pwm_pct": 100,
+            "rpm": 2800.0,
+            "f_rot_hz": 46.67,
+            "bpf_7_hz": 326.67,
+            "bpf2_7_hz": 653.33,
+            "conflicts": [
+              "M5(321.2Hz) vs BPF(326.7Hz +-15%)",
+              "M6(321.4Hz) vs BPF(326.7Hz +-15%)"
+            ],
+            "pass": false
+          }
+        }
+      }
+    },
+    {
+      "id": "iter2_hub",
+      "short_label": "Step2 Hub+\n(s3/h5.5/r3/st0)",
+      "label": "spoke=3.0, hub=5.5, ribs=3, struts=0",
+      "geometry": {
+        "grille_spoke_w": 3.0,
+        "hub_wall": 5.5,
+        "fairing_wall": 2.4,
+        "fairing_internal_ribs": 3,
+        "fairing_diffuser_struts": 0,
+        "rib_thickness_mm": 3.0,
+        "has_outer_skirt": true,
+        "fairing_h": 50.0
+      },
+      "petg_worst": {
+        "job": "petg_worst",
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "n_nodes": 63366,
+        "n_tets": 30822,
+        "elapsed_s": 27.52,
+        "freqs_hz": [
+          56.99,
+          58.37,
+          89.5,
+          106.79,
+          293.65,
+          293.77
+        ],
+        "f1_hz": 56.99
+      },
+      "petg_nominal": {
+        "job": "petg_nom",
+        "E_gpa": 1.8,
+        "rho_g_cm3": 1.15,
+        "n_nodes": 63366,
+        "n_tets": 30822,
+        "elapsed_s": 34.26,
+        "freqs_hz": [
+          60.63,
+          62.11,
+          96.19,
+          114.83,
+          322.23,
+          322.4
+        ],
+        "f1_hz": 60.63
+      },
+      "petg_stiff": {
+        "job": "petg_stiff",
+        "E_gpa": 2.0,
+        "rho_g_cm3": 1.0,
+        "n_nodes": 63366,
+        "n_tets": 30822,
+        "elapsed_s": 34.41,
+        "freqs_hz": [
+          64.17,
+          65.73,
+          103.12,
+          123.19,
+          355.5,
+          355.78
+        ],
+        "f1_hz": 64.17
+      },
+      "criteria": {
+        "f_rot_max_hz": 46.67,
+        "f1_required_min_hz": 116.67,
+        "f1_worst_petg_hz": 56.99,
+        "f1_nominal_petg_hz": 60.63,
+        "f1_stiff_petg_hz": 64.17,
+        "f1_safety_factor_vs_frot": 1.22,
+        "pass_f1_ge_2p5_frot": false,
+        "pass_no_bpf_conflict_high_boost": false,
+        "pass_no_bpf_conflict_all_5_modes": false,
+        "f1_above_full_range_bpf_plus15pct": false,
+        "operating_point_checks": {
+          "sleep": {
+            "pwm_pct": 28,
+            "rpm": 784.0,
+            "f_rot_hz": 13.07,
+            "bpf_7_hz": 91.47,
+            "bpf2_7_hz": 182.93,
+            "conflicts": [
+              "M3(96.2Hz) vs BPF(91.5Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "low": {
+            "pwm_pct": 47,
+            "rpm": 1316.0,
+            "f_rot_hz": 21.93,
+            "bpf_7_hz": 153.53,
+            "bpf2_7_hz": 307.07,
+            "conflicts": [
+              "M5(322.2Hz) vs 2xBPF(307.1Hz +-15%)",
+              "M6(322.4Hz) vs 2xBPF(307.1Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "mid": {
+            "pwm_pct": 66,
+            "rpm": 1848.0,
+            "f_rot_hz": 30.8,
+            "bpf_7_hz": 215.6,
+            "bpf2_7_hz": 431.2,
+            "conflicts": [],
+            "pass": true
+          },
+          "high": {
+            "pwm_pct": 85,
+            "rpm": 2380.0,
+            "f_rot_hz": 39.67,
+            "bpf_7_hz": 277.67,
+            "bpf2_7_hz": 555.33,
+            "conflicts": [],
+            "pass": true
+          },
+          "boost": {
+            "pwm_pct": 100,
+            "rpm": 2800.0,
+            "f_rot_hz": 46.67,
+            "bpf_7_hz": 326.67,
+            "bpf2_7_hz": 653.33,
+            "conflicts": [
+              "M5(322.2Hz) vs BPF(326.7Hz +-15%)",
+              "M6(322.4Hz) vs BPF(326.7Hz +-15%)"
+            ],
+            "pass": false
+          }
+        }
+      }
+    },
+    {
+      "id": "iter3_truss3",
+      "short_label": "Step3a 3-Truss\n(s3/h5.5/r3+3st)",
+      "label": "spoke=3.0, hub=5.5, 3 ribs + 3 diffuser struts",
+      "geometry": {
+        "grille_spoke_w": 3.0,
+        "hub_wall": 5.5,
+        "fairing_wall": 2.8,
+        "fairing_internal_ribs": 3,
+        "fairing_diffuser_struts": 3,
+        "rib_thickness_mm": 3.0,
+        "has_outer_skirt": true,
+        "fairing_h": 50.0
+      },
+      "petg_worst": {
+        "job": "petg_worst",
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "n_nodes": 65184,
+        "n_tets": 31902,
+        "elapsed_s": 38.11,
+        "freqs_hz": [
+          115.77,
+          116.25,
+          121.05,
+          217.65,
+          364.2,
+          382.75
+        ],
+        "f1_hz": 115.77
+      },
+      "petg_nominal": {
+        "job": "petg_nom",
+        "E_gpa": 1.8,
+        "rho_g_cm3": 1.15,
+        "n_nodes": 65184,
+        "n_tets": 31902,
+        "elapsed_s": 40.53,
+        "freqs_hz": [
+          123.16,
+          123.67,
+          130.04,
+          233.85,
+          405.93,
+          424.45
+        ],
+        "f1_hz": 123.16
+      },
+      "petg_stiff": {
+        "job": "petg_stiff",
+        "E_gpa": 2.0,
+        "rho_g_cm3": 1.0,
+        "n_nodes": 65184,
+        "n_tets": 31902,
+        "elapsed_s": 40.48,
+        "freqs_hz": [
+          130.3,
+          130.85,
+          139.34,
+          250.6,
+          458.82,
+          472.58
+        ],
+        "f1_hz": 130.3
+      },
+      "criteria": {
+        "f_rot_max_hz": 46.67,
+        "f1_required_min_hz": 116.67,
+        "f1_worst_petg_hz": 115.77,
+        "f1_nominal_petg_hz": 123.16,
+        "f1_stiff_petg_hz": 130.3,
+        "f1_safety_factor_vs_frot": 2.48,
+        "pass_f1_ge_2p5_frot": false,
+        "pass_no_bpf_conflict_high_boost": true,
+        "pass_no_bpf_conflict_all_5_modes": false,
+        "f1_above_full_range_bpf_plus15pct": false,
+        "operating_point_checks": {
+          "sleep": {
+            "pwm_pct": 28,
+            "rpm": 784.0,
+            "f_rot_hz": 13.07,
+            "bpf_7_hz": 91.47,
+            "bpf2_7_hz": 182.93,
+            "conflicts": [],
+            "pass": true
+          },
+          "low": {
+            "pwm_pct": 47,
+            "rpm": 1316.0,
+            "f_rot_hz": 21.93,
+            "bpf_7_hz": 153.53,
+            "bpf2_7_hz": 307.07,
+            "conflicts": [],
+            "pass": true
+          },
+          "mid": {
+            "pwm_pct": 66,
+            "rpm": 1848.0,
+            "f_rot_hz": 30.8,
+            "bpf_7_hz": 215.6,
+            "bpf2_7_hz": 431.2,
+            "conflicts": [
+              "M4(233.8Hz) vs BPF(215.6Hz +-15%)",
+              "M5(405.9Hz) vs 2xBPF(431.2Hz +-15%)",
+              "M6(424.4Hz) vs 2xBPF(431.2Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "high": {
+            "pwm_pct": 85,
+            "rpm": 2380.0,
+            "f_rot_hz": 39.67,
+            "bpf_7_hz": 277.67,
+            "bpf2_7_hz": 555.33,
+            "conflicts": [],
+            "pass": true
+          },
+          "boost": {
+            "pwm_pct": 100,
+            "rpm": 2800.0,
+            "f_rot_hz": 46.67,
+            "bpf_7_hz": 326.67,
+            "bpf2_7_hz": 653.33,
+            "conflicts": [],
+            "pass": true
+          }
+        }
+      }
+    },
+    {
+      "id": "iter4_truss6",
+      "short_label": "Step3b 6-Truss\n(s3.2/h6/r6+6st)",
+      "label": "spoke=3.2, hub=6.0, 6 ribs + 6 diffuser struts",
+      "geometry": {
+        "grille_spoke_w": 3.2,
+        "hub_wall": 6.0,
+        "fairing_wall": 3.0,
+        "fairing_internal_ribs": 6,
+        "fairing_diffuser_struts": 6,
+        "rib_thickness_mm": 3.2,
+        "has_outer_skirt": true,
+        "fairing_h": 50.0
+      },
+      "petg_worst": {
+        "job": "petg_worst",
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "n_nodes": 69247,
+        "n_tets": 34101,
+        "elapsed_s": 40.86,
+        "freqs_hz": [
+          146.54,
+          162.11,
+          162.29,
+          304.68,
+          438.75,
+          501.19
+        ],
+        "f1_hz": 146.54
+      },
+      "petg_nominal": {
+        "job": "petg_nom",
+        "E_gpa": 1.8,
+        "rho_g_cm3": 1.15,
+        "n_nodes": 69247,
+        "n_tets": 34101,
+        "elapsed_s": 33.67,
+        "freqs_hz": [
+          157.44,
+          172.44,
+          172.63,
+          327.3,
+          489.04,
+          556.41
+        ],
+        "f1_hz": 157.44
+      },
+      "petg_stiff": {
+        "job": "petg_stiff",
+        "E_gpa": 2.0,
+        "rho_g_cm3": 1.0,
+        "n_nodes": 69247,
+        "n_tets": 34101,
+        "elapsed_s": 30.79,
+        "freqs_hz": [
+          168.7,
+          182.42,
+          182.63,
+          350.69,
+          552.8,
+          619.62
+        ],
+        "f1_hz": 168.7
+      },
+      "criteria": {
+        "f_rot_max_hz": 46.67,
+        "f1_required_min_hz": 116.67,
+        "f1_worst_petg_hz": 146.54,
+        "f1_nominal_petg_hz": 157.44,
+        "f1_stiff_petg_hz": 168.7,
+        "f1_safety_factor_vs_frot": 3.14,
+        "pass_f1_ge_2p5_frot": true,
+        "pass_no_bpf_conflict_high_boost": false,
+        "pass_no_bpf_conflict_all_5_modes": false,
+        "f1_above_full_range_bpf_plus15pct": false,
+        "operating_point_checks": {
+          "sleep": {
+            "pwm_pct": 28,
+            "rpm": 784.0,
+            "f_rot_hz": 13.07,
+            "bpf_7_hz": 91.47,
+            "bpf2_7_hz": 182.93,
+            "conflicts": [
+              "M1(157.4Hz) vs 2xBPF(182.9Hz +-15%)",
+              "M2(172.4Hz) vs 2xBPF(182.9Hz +-15%)",
+              "M3(172.6Hz) vs 2xBPF(182.9Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "low": {
+            "pwm_pct": 47,
+            "rpm": 1316.0,
+            "f_rot_hz": 21.93,
+            "bpf_7_hz": 153.53,
+            "bpf2_7_hz": 307.07,
+            "conflicts": [
+              "M1(157.4Hz) vs BPF(153.5Hz +-15%)",
+              "M2(172.4Hz) vs BPF(153.5Hz +-15%)",
+              "M3(172.6Hz) vs BPF(153.5Hz +-15%)",
+              "M4(327.3Hz) vs 2xBPF(307.1Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "mid": {
+            "pwm_pct": 66,
+            "rpm": 1848.0,
+            "f_rot_hz": 30.8,
+            "bpf_7_hz": 215.6,
+            "bpf2_7_hz": 431.2,
+            "conflicts": [
+              "M5(489.0Hz) vs 2xBPF(431.2Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "high": {
+            "pwm_pct": 85,
+            "rpm": 2380.0,
+            "f_rot_hz": 39.67,
+            "bpf_7_hz": 277.67,
+            "bpf2_7_hz": 555.33,
+            "conflicts": [
+              "M5(489.0Hz) vs 2xBPF(555.3Hz +-15%)",
+              "M6(556.4Hz) vs 2xBPF(555.3Hz +-15%)"
+            ],
+            "pass": false
+          },
+          "boost": {
+            "pwm_pct": 100,
+            "rpm": 2800.0,
+            "f_rot_hz": 46.67,
+            "bpf_7_hz": 326.67,
+            "bpf2_7_hz": 653.33,
+            "conflicts": [
+              "M4(327.3Hz) vs BPF(326.7Hz +-15%)",
+              "M6(556.4Hz) vs 2xBPF(653.3Hz +-15%)"
+            ],
+            "pass": false
+          }
+        }
+      }
+    }
+  ],
+  "p04_selected": {
+    "id": "iter4_truss6",
+    "short_label": "Step3b 6-Truss\n(s3.2/h6/r6+6st)",
+    "label": "spoke=3.2, hub=6.0, 6 ribs + 6 diffuser struts",
+    "geometry": {
+      "grille_spoke_w": 3.2,
+      "hub_wall": 6.0,
+      "fairing_wall": 3.0,
+      "fairing_internal_ribs": 6,
+      "fairing_diffuser_struts": 6,
+      "rib_thickness_mm": 3.2,
+      "has_outer_skirt": true,
+      "fairing_h": 50.0
+    },
+    "petg_worst": {
+      "job": "petg_worst",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 40.86,
+      "freqs_hz": [
+        146.54,
+        162.11,
+        162.29,
+        304.68,
+        438.75,
+        501.19
+      ],
+      "f1_hz": 146.54
+    },
+    "petg_nominal": {
+      "job": "petg_nom",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 33.67,
+      "freqs_hz": [
+        157.44,
+        172.44,
+        172.63,
+        327.3,
+        489.04,
+        556.41
+      ],
+      "f1_hz": 157.44
+    },
+    "petg_stiff": {
+      "job": "petg_stiff",
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.0,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 30.79,
+      "freqs_hz": [
+        168.7,
+        182.42,
+        182.63,
+        350.69,
+        552.8,
+        619.62
+      ],
+      "f1_hz": 168.7
+    },
+    "criteria": {
+      "f_rot_max_hz": 46.67,
+      "f1_required_min_hz": 116.67,
+      "f1_worst_petg_hz": 146.54,
+      "f1_nominal_petg_hz": 157.44,
+      "f1_stiff_petg_hz": 168.7,
+      "f1_safety_factor_vs_frot": 3.14,
+      "pass_f1_ge_2p5_frot": true,
+      "pass_no_bpf_conflict_high_boost": false,
+      "pass_no_bpf_conflict_all_5_modes": false,
+      "f1_above_full_range_bpf_plus15pct": false,
+      "operating_point_checks": {
+        "sleep": {
+          "pwm_pct": 27,
+          "rpm": 756.0,
+          "f_rot_hz": 12.6,
+          "bpf_7_hz": 88.2,
+          "bpf2_7_hz": 176.4,
+          "conflicts": [
+            "M1(157.4Hz) vs 2xBPF(176.4Hz +-15%)",
+            "M2(172.4Hz) vs 2xBPF(176.4Hz +-15%)",
+            "M3(172.6Hz) vs 2xBPF(176.4Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "low": {
+          "pwm_pct": 47,
+          "rpm": 1316.0,
+          "f_rot_hz": 21.93,
+          "bpf_7_hz": 153.53,
+          "bpf2_7_hz": 307.07,
+          "conflicts": [
+            "M1(157.4Hz) vs BPF(153.5Hz +-15%)",
+            "M2(172.4Hz) vs BPF(153.5Hz +-15%)",
+            "M3(172.6Hz) vs BPF(153.5Hz +-15%)",
+            "M4(327.3Hz) vs 2xBPF(307.1Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "mid": {
+          "pwm_pct": 66,
+          "rpm": 1848.0,
+          "f_rot_hz": 30.8,
+          "bpf_7_hz": 215.6,
+          "bpf2_7_hz": 431.2,
+          "conflicts": [
+            "M5(489.0Hz) vs 2xBPF(431.2Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "high": {
+          "pwm_pct": 85,
+          "rpm": 2380.0,
+          "f_rot_hz": 39.67,
+          "bpf_7_hz": 277.67,
+          "bpf2_7_hz": 555.33,
+          "conflicts": [
+            "M5(489.0Hz) vs 2xBPF(555.3Hz +-15%)",
+            "M6(556.4Hz) vs 2xBPF(555.3Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "boost": {
+          "pwm_pct": 100,
+          "rpm": 2800.0,
+          "f_rot_hz": 46.67,
+          "bpf_7_hz": 326.67,
+          "bpf2_7_hz": 653.33,
+          "conflicts": [
+            "M4(327.3Hz) vs BPF(326.7Hz +-15%)",
+            "M6(556.4Hz) vs 2xBPF(653.3Hz +-15%)"
+          ],
+          "pass": false
+        }
+      }
+    }
+  },
+  "p04_petg_3x3_sweep": [
+    {
+      "job": "grid_E16_r100",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.0,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 30.8,
+      "freqs_hz": [
+        150.89,
+        163.16,
+        163.35,
+        313.67,
+        494.44,
+        554.21
+      ],
+      "f1_hz": 150.89
+    },
+    {
+      "job": "grid_E16_r114",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 32.44,
+      "freqs_hz": [
+        148.44,
+        162.58,
+        162.76,
+        308.59,
+        461.07,
+        524.59
+      ],
+      "f1_hz": 148.44
+    },
+    {
+      "job": "grid_E16_r127",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 32.13,
+      "freqs_hz": [
+        146.54,
+        162.11,
+        162.29,
+        304.68,
+        438.75,
+        501.19
+      ],
+      "f1_hz": 146.54
+    },
+    {
+      "job": "grid_E18_r100",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.0,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 31.34,
+      "freqs_hz": [
+        160.04,
+        173.06,
+        173.26,
+        332.69,
+        524.43,
+        587.83
+      ],
+      "f1_hz": 160.04
+    },
+    {
+      "job": "grid_E18_r114",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 30.62,
+      "freqs_hz": [
+        157.44,
+        172.44,
+        172.63,
+        327.3,
+        489.04,
+        556.41
+      ],
+      "f1_hz": 157.44
+    },
+    {
+      "job": "grid_E18_r127",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 30.47,
+      "freqs_hz": [
+        155.43,
+        171.95,
+        172.13,
+        323.16,
+        465.36,
+        531.59
+      ],
+      "f1_hz": 155.43
+    },
+    {
+      "job": "grid_E20_r100",
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.0,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 30.04,
+      "freqs_hz": [
+        168.7,
+        182.42,
+        182.63,
+        350.69,
+        552.8,
+        619.62
+      ],
+      "f1_hz": 168.7
+    },
+    {
+      "job": "grid_E20_r114",
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 29.89,
+      "freqs_hz": [
+        165.96,
+        181.77,
+        181.97,
+        345.01,
+        515.49,
+        586.51
+      ],
+      "f1_hz": 165.96
+    },
+    {
+      "job": "grid_E20_r127",
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 69247,
+      "n_tets": 34101,
+      "elapsed_s": 30.06,
+      "freqs_hz": [
+        163.83,
+        181.25,
+        181.45,
+        340.64,
+        490.54,
+        560.34
+      ],
+      "f1_hz": 163.83
+    }
+  ],
+  "p04_mesh_independence": {
+    "base_tets": 34101,
+    "base_f1_nom_hz": 157.44,
+    "fine_tets": 66687,
+    "fine_f1_nom_hz": 154.66,
+    "diff_pct": 1.8,
+    "pass_lt_5pct": true
+  },
+  "p03_thin_shell": {
+    "both_flanges_clamped_worst_petg": {
+      "job": "p03_both_worst",
+      "bc_mode": "both_flanges_clamped",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 46143,
+      "n_tets": 22791,
+      "elapsed_s": 13.28,
+      "freqs_hz": [
+        405.03,
+        703.79,
+        705.38,
+        744.72,
+        744.98,
+        763.98
+      ],
+      "f1_hz": 405.03
+    },
+    "both_flanges_clamped_nominal_petg": {
+      "job": "p03_both_nom",
+      "bc_mode": "both_flanges_clamped",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 46143,
+      "n_tets": 22791,
+      "elapsed_s": 13.22,
+      "freqs_hz": [
+        451.45,
+        784.46,
+        786.23,
+        830.09,
+        830.37,
+        851.55
+      ],
+      "f1_hz": 451.45
+    },
+    "bottom_only_clamped_worst_petg": {
+      "job": "p03_bot_worst",
+      "bc_mode": "bottom_only_clamped",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 46143,
+      "n_tets": 22791,
+      "elapsed_s": 13.64,
+      "freqs_hz": [
+        357.73,
+        357.86,
+        398.21,
+        398.32,
+        398.95,
+        446.46
+      ],
+      "f1_hz": 357.73
+    },
+    "pass_f1_ge_117hz": true
+  },
+  "structural_strengthening_triggered": true,
+  "recommended_structural_params": {
+    "grille_spoke_w": 3.2,
+    "hub_wall": 6.0,
+    "fairing_wall": 3.0,
+    "fairing_internal_ribs": 6,
+    "fairing_diffuser_struts": 6,
+    "rib_thickness_mm": 3.2,
+    "has_outer_skirt": true,
+    "fairing_h": 50.0
+  },
+  "p04_sync_fairing_h60": {
+    "fairing_h": 60.0,
+    "petg_worst": {
+      "job": "petg_worst",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 72977,
+      "n_tets": 35981,
+      "elapsed_s": 35.25,
+      "freqs_hz": [
+        145.79,
+        171.45,
+        171.63,
+        331.76,
+        421.17,
+        481.68
+      ],
+      "f1_hz": 145.79
+    },
+    "petg_nominal": {
+      "job": "petg_nom",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 72977,
+      "n_tets": 35981,
+      "elapsed_s": 34.59,
+      "freqs_hz": [
+        156.66,
+        182.39,
+        182.59,
+        356.55,
+        469.44,
+        531.66
+      ],
+      "f1_hz": 156.66
+    },
+    "petg_stiff": {
+      "job": "petg_stiff",
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.0,
+      "n_nodes": 72977,
+      "n_tets": 35981,
+      "elapsed_s": 34.91,
+      "freqs_hz": [
+        167.88,
+        192.98,
+        193.18,
+        382.23,
+        530.65,
+        593.27
+      ],
+      "f1_hz": 167.88
+    },
+    "criteria": {
+      "f_rot_max_hz": 46.67,
+      "f1_required_min_hz": 116.67,
+      "f1_worst_petg_hz": 145.79,
+      "f1_nominal_petg_hz": 156.66,
+      "f1_stiff_petg_hz": 167.88,
+      "f1_safety_factor_vs_frot": 3.12,
+      "pass_f1_ge_2p5_frot": true,
+      "pass_no_bpf_conflict_high_boost": false,
+      "pass_no_bpf_conflict_all_5_modes": false,
+      "f1_above_full_range_bpf_plus15pct": false,
+      "operating_point_checks": {
+        "sleep": {
+          "pwm_pct": 27,
+          "rpm": 756.0,
+          "f_rot_hz": 12.6,
+          "bpf_7_hz": 88.2,
+          "bpf2_7_hz": 176.4,
+          "conflicts": [
+            "M1(156.7Hz) vs 2xBPF(176.4Hz +-15%)",
+            "M2(182.4Hz) vs 2xBPF(176.4Hz +-15%)",
+            "M3(182.6Hz) vs 2xBPF(176.4Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "low": {
+          "pwm_pct": 40,
+          "rpm": 1120.0,
+          "f_rot_hz": 18.67,
+          "bpf_7_hz": 130.67,
+          "bpf2_7_hz": 261.33,
+          "conflicts": [],
+          "pass": true
+        },
+        "mid": {
+          "pwm_pct": 66,
+          "rpm": 1848.0,
+          "f_rot_hz": 30.8,
+          "bpf_7_hz": 215.6,
+          "bpf2_7_hz": 431.2,
+          "conflicts": [
+            "M5(469.4Hz) vs 2xBPF(431.2Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "high": {
+          "pwm_pct": 85,
+          "rpm": 2380.0,
+          "f_rot_hz": 39.67,
+          "bpf_7_hz": 277.67,
+          "bpf2_7_hz": 555.33,
+          "conflicts": [
+            "M6(531.7Hz) vs 2xBPF(555.3Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "boost": {
+          "pwm_pct": 100,
+          "rpm": 2800.0,
+          "f_rot_hz": 46.67,
+          "bpf_7_hz": 326.67,
+          "bpf2_7_hz": 653.33,
+          "conflicts": [
+            "M4(356.6Hz) vs BPF(326.7Hz +-15%)"
+          ],
+          "pass": false
+        }
+      }
+    }
+  },
+  "calibrated_op_pwms_pct": {
+    "sleep": 24,
+    "low": 40,
+    "mid": 60,
+    "high": 85,
+    "boost": 100
+  },
+  "baseline_params_sha256": "aeb39cb109e6300ec8ed6afcde16de7ec5818dd6613fc24d60ed052424ff2da8",
+  "p04_selected_final_h60": {
+    "id": "iter4_truss6_H60",
+    "short_label": "6-Truss H=60\n(s3.2/h6/r6+6st)",
+    "label": "spoke=3.2, hub=6.0, H=60, 6 ribs + 6 diffuser struts",
+    "geometry": {
+      "grille_spoke_w": 3.2,
+      "hub_wall": 6.0,
+      "fairing_wall": 3.0,
+      "fairing_internal_ribs": 6,
+      "fairing_diffuser_struts": 6,
+      "rib_thickness_mm": 3.2,
+      "has_outer_skirt": true,
+      "fairing_h": 60.0
+    },
+    "petg_worst": {
+      "job": "petg_worst",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 72977,
+      "n_tets": 35981,
+      "elapsed_s": 35.25,
+      "freqs_hz": [
+        145.79,
+        171.45,
+        171.63,
+        331.76,
+        421.17,
+        481.68
+      ],
+      "f1_hz": 145.79
+    },
+    "petg_nominal": {
+      "job": "petg_nom",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 72977,
+      "n_tets": 35981,
+      "elapsed_s": 34.59,
+      "freqs_hz": [
+        156.66,
+        182.39,
+        182.59,
+        356.55,
+        469.44,
+        531.66
+      ],
+      "f1_hz": 156.66
+    },
+    "petg_stiff": {
+      "job": "petg_stiff",
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.0,
+      "n_nodes": 72977,
+      "n_tets": 35981,
+      "elapsed_s": 34.91,
+      "freqs_hz": [
+        167.88,
+        192.98,
+        193.18,
+        382.23,
+        530.65,
+        593.27
+      ],
+      "f1_hz": 167.88
+    },
+    "criteria": {
+      "f_rot_max_hz": 46.67,
+      "f1_required_min_hz": 116.67,
+      "f1_worst_petg_hz": 145.79,
+      "f1_nominal_petg_hz": 156.66,
+      "f1_stiff_petg_hz": 167.88,
+      "f1_safety_factor_vs_frot": 3.12,
+      "pass_f1_ge_2p5_frot": true,
+      "pass_no_bpf_conflict_high_boost": false,
+      "pass_no_bpf_conflict_all_5_modes": false,
+      "f1_above_full_range_bpf_plus15pct": false,
+      "operating_point_checks": {
+        "sleep": {
+          "pwm_pct": 27,
+          "rpm": 756.0,
+          "f_rot_hz": 12.6,
+          "bpf_7_hz": 88.2,
+          "bpf2_7_hz": 176.4,
+          "conflicts": [
+            "M1(156.7Hz) vs 2xBPF(176.4Hz +-15%)",
+            "M2(182.4Hz) vs 2xBPF(176.4Hz +-15%)",
+            "M3(182.6Hz) vs 2xBPF(176.4Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "low": {
+          "pwm_pct": 40,
+          "rpm": 1120.0,
+          "f_rot_hz": 18.67,
+          "bpf_7_hz": 130.67,
+          "bpf2_7_hz": 261.33,
+          "conflicts": [],
+          "pass": true
+        },
+        "mid": {
+          "pwm_pct": 66,
+          "rpm": 1848.0,
+          "f_rot_hz": 30.8,
+          "bpf_7_hz": 215.6,
+          "bpf2_7_hz": 431.2,
+          "conflicts": [
+            "M5(469.4Hz) vs 2xBPF(431.2Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "high": {
+          "pwm_pct": 85,
+          "rpm": 2380.0,
+          "f_rot_hz": 39.67,
+          "bpf_7_hz": 277.67,
+          "bpf2_7_hz": 555.33,
+          "conflicts": [
+            "M6(531.7Hz) vs 2xBPF(555.3Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "boost": {
+          "pwm_pct": 100,
+          "rpm": 2800.0,
+          "f_rot_hz": 46.67,
+          "bpf_7_hz": 326.67,
+          "bpf2_7_hz": 653.33,
+          "conflicts": [
+            "M4(356.6Hz) vs BPF(326.7Hz +-15%)"
+          ],
+          "pass": false
+        }
+      }
+    }
+  },
+  "round2_p04_discrete_8bolt": {
+    "id": "p04_r2_8bolt_hc_H60",
+    "short_label": "R2 8-Bolt+HC\n(H60/M4Win)",
+    "label": "R2 6-Truss H=60 (8xM3 discrete pads r=117 + hard contact + M4 windows)",
+    "geometry": {
+      "fairing_h": 60.0,
+      "grille_spoke_w": 3.2,
+      "hub_wall": 6.0,
+      "fairing_wall": 3.0,
+      "fairing_internal_ribs": 6,
+      "fairing_diffuser_struts": 6,
+      "include_wrench_windows": true,
+      "bc_type": "discrete_8bolt_hard_contact (8x d=8mm @ r=117 + ring UZ=0)"
+    },
+    "petg_worst": {
+      "job": "r2_8bolt_hc_worst",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 73559,
+      "n_tets": 36259,
+      "elapsed_s": 53.65,
+      "freqs_hz": [
+        140.17,
+        155.73,
+        158.49,
+        299.43,
+        384.6,
+        411.3
+      ],
+      "f1_hz": 140.17
+    },
+    "petg_nominal": {
+      "job": "r2_8bolt_hc_nom",
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 73559,
+      "n_tets": 36259,
+      "elapsed_s": 54.84,
+      "freqs_hz": [
+        150.54,
+        165.96,
+        168.76,
+        322.02,
+        421.2,
+        450.74
+      ],
+      "f1_hz": 150.54
+    },
+    "petg_stiff": {
+      "job": "r2_8bolt_hc_stiff",
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.0,
+      "n_nodes": 73559,
+      "n_tets": 36259,
+      "elapsed_s": 50.5,
+      "freqs_hz": [
+        161.2,
+        175.96,
+        178.77,
+        345.52,
+        463.46,
+        496.14
+      ],
+      "f1_hz": 161.2
+    },
+    "ultra_conservative_8bolt_only_worst": {
+      "job": "r2_8bolt_only_worst",
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 73559,
+      "n_tets": 36259,
+      "elapsed_s": 72.85,
+      "freqs_hz": [
+        139.88,
+        153.7,
+        156.9,
+        268.58,
+        353.02,
+        379.08
+      ],
+      "f1_hz": 139.88
+    },
+    "mesh_independence": {
+      "base_tets": 36259,
+      "base_f1_nom_hz": 150.54,
+      "fine_tets": 64050,
+      "fine_f1_nom_hz": 148.28,
+      "diff_pct": 1.52,
+      "pass_lt_5pct": true
+    },
+    "criteria": {
+      "f_rot_max_hz": 46.67,
+      "f1_required_min_hz": 116.67,
+      "f1_worst_petg_hz": 140.17,
+      "f1_nominal_petg_hz": 150.54,
+      "f1_stiff_petg_hz": 161.2,
+      "f1_safety_factor_vs_frot": 3.0,
+      "pass_f1_ge_2p5_frot": true,
+      "pass_no_bpf_conflict_high_boost": false,
+      "pass_no_bpf_conflict_all_5_modes": false,
+      "f1_above_full_range_bpf_plus15pct": false,
+      "operating_point_checks": {
+        "sleep": {
+          "pwm_pct": 24,
+          "rpm": 672.0,
+          "f_rot_hz": 11.2,
+          "bpf_7_hz": 78.4,
+          "bpf2_7_hz": 156.8,
+          "conflicts": [
+            "M1(150.5Hz) vs 2xBPF(156.8Hz +-15%)",
+            "M2(166.0Hz) vs 2xBPF(156.8Hz +-15%)",
+            "M3(168.8Hz) vs 2xBPF(156.8Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "low": {
+          "pwm_pct": 40,
+          "rpm": 1120.0,
+          "f_rot_hz": 18.67,
+          "bpf_7_hz": 130.67,
+          "bpf2_7_hz": 261.33,
+          "conflicts": [],
+          "pass": true
+        },
+        "mid": {
+          "pwm_pct": 60,
+          "rpm": 1680.0,
+          "f_rot_hz": 28.0,
+          "bpf_7_hz": 196.0,
+          "bpf2_7_hz": 392.0,
+          "conflicts": [
+            "M3(168.8Hz) vs BPF(196.0Hz +-15%)",
+            "M5(421.2Hz) vs 2xBPF(392.0Hz +-15%)",
+            "M6(450.7Hz) vs 2xBPF(392.0Hz +-15%)"
+          ],
+          "pass": false
+        },
+        "high": {
+          "pwm_pct": 85,
+          "rpm": 2380.0,
+          "f_rot_hz": 39.67,
+          "bpf_7_hz": 277.67,
+          "bpf2_7_hz": 555.33,
+          "conflicts": [],
+          "pass": true
+        },
+        "boost": {
+          "pwm_pct": 100,
+          "rpm": 2800.0,
+          "f_rot_hz": 46.67,
+          "bpf_7_hz": 326.67,
+          "bpf2_7_hz": 653.33,
+          "conflicts": [
+            "M4(322.0Hz) vs BPF(326.7Hz +-15%)"
+          ],
+          "pass": false
+        }
+      }
+    }
+  },
+  "round2_tower_3xm6_modal": {
+    "cases": [
+      {
+        "job": "T1_bare_pinned_L279",
+        "rod_len_mm": 279.0,
+        "rod_d_eff_mm": 5.06,
+        "head_mass_kg": 2.8,
+        "top_joint": "pinned",
+        "k_filter_lat_n_mm": 0.0,
+        "k_filter_ax_n_mm": 0.0,
+        "n_tets": 3716,
+        "elapsed_s": 2.39,
+        "freqs_hz": [
+          4.89,
+          4.89,
+          6.2,
+          200.76,
+          200.96,
+          201.06
+        ],
+        "f_tower_hz": 4.89,
+        "f_tower_equiv_1x_rpm": 293.4,
+        "avoid_band_pm15_rpm": [
+          249.0,
+          337.0
+        ]
+      },
+      {
+        "job": "T2_bare_clamped_L279",
+        "rod_len_mm": 279.0,
+        "rod_d_eff_mm": 5.06,
+        "head_mass_kg": 2.8,
+        "top_joint": "clamped",
+        "k_filter_lat_n_mm": 0.0,
+        "k_filter_ax_n_mm": 0.0,
+        "n_tets": 3716,
+        "elapsed_s": 2.32,
+        "freqs_hz": [
+          9.92,
+          9.93,
+          14.8,
+          298.79,
+          299.18,
+          299.21
+        ],
+        "f_tower_hz": 9.92,
+        "f_tower_equiv_1x_rpm": 595.2,
+        "avoid_band_pm15_rpm": [
+          506.0,
+          684.0
+        ]
+      },
+      {
+        "job": "T2b_bare_clamped_L301",
+        "rod_len_mm": 301.0,
+        "rod_d_eff_mm": 5.06,
+        "head_mass_kg": 2.8,
+        "top_joint": "clamped",
+        "k_filter_lat_n_mm": 0.0,
+        "k_filter_ax_n_mm": 0.0,
+        "n_tets": 4071,
+        "elapsed_s": 2.42,
+        "freqs_hz": [
+          8.82,
+          8.84,
+          13.46,
+          256.01,
+          256.11,
+          256.46
+        ],
+        "f_tower_hz": 8.82,
+        "f_tower_equiv_1x_rpm": 529.2,
+        "avoid_band_pm15_rpm": [
+          450.0,
+          609.0
+        ]
+      },
+      {
+        "job": "T3_filter_soft_sponge",
+        "rod_len_mm": 279.0,
+        "rod_d_eff_mm": 5.06,
+        "head_mass_kg": 2.8,
+        "top_joint": "pinned",
+        "k_filter_lat_n_mm": 20.0,
+        "k_filter_ax_n_mm": 30.0,
+        "n_tets": 3716,
+        "elapsed_s": 2.24,
+        "freqs_hz": [
+          6.2,
+          14.23,
+          14.24,
+          200.76,
+          200.96,
+          201.06
+        ],
+        "f_tower_hz": 6.2,
+        "f_tower_equiv_1x_rpm": 372.0,
+        "avoid_band_pm15_rpm": [
+          316.0,
+          428.0
+        ]
+      },
+      {
+        "job": "T4_filter_firm_seated",
+        "rod_len_mm": 279.0,
+        "rod_d_eff_mm": 5.06,
+        "head_mass_kg": 2.8,
+        "top_joint": "clamped",
+        "k_filter_lat_n_mm": 80.0,
+        "k_filter_ax_n_mm": 120.0,
+        "n_tets": 3716,
+        "elapsed_s": 2.21,
+        "freqs_hz": [
+          14.8,
+          28.38,
+          28.39,
+          298.79,
+          299.18,
+          299.21
+        ],
+        "f_tower_hz": 14.8,
+        "f_tower_equiv_1x_rpm": 888.0,
+        "avoid_band_pm15_rpm": [
+          755.0,
+          1021.0
+        ]
+      }
+    ],
+    "bare_lower_bound_hz": 4.89,
+    "bare_clamped_hz": 9.92,
+    "installed_soft_filter_hz": 6.2,
+    "installed_firm_filter_hz": 14.8,
+    "recommended_resonance_avoid_rpm": [
+      680,
+      1030
+    ],
+    "recommended_avoid_pwm_pct": [
+      24.3,
+      36.8
+    ],
+    "calibration_note": "整机塔身摇摆模态强烈受滤芯海绵压缩与底环贴合刚度影响（空架 6-10 Hz，装芯 14-28 Hz），建议装机后用 phyphox 20-100% 缓扫频实测峰值并微调 firmware avoid_rpm_min/max。",
+    "bare_clamped_lateral_sway_hz": 9.92,
+    "bare_clamped_lateral_sway_rpm": 595.2,
+    "soft_filter_lateral_sway_hz": 14.23,
+    "soft_filter_lateral_sway_rpm": 853.8,
+    "soft_filter_torsional_yaw_hz": 6.2,
+    "bare_rod_avoid_band_rpm": [
+      506,
+      684
+    ],
+    "installed_filter_avoid_band_rpm": [
+      680,
+      1030
+    ]
+  }
+}

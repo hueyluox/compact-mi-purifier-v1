@@ -1,0 +1,2022 @@
+# =============================================================================
+# Compact Mi-Filter 500-CADR Air Purifier Controller — ESPHome Production Firmware (v5.2)
+# Project: compact-mi-purifier-v1 (v5.2 Physical & Electrical Hardened: Dual Resonance Bands + Fast Cross + 3350 RPM Cap)
+# Hardware (Path 2 Solder-Free Modules, v5.2 Verified):
+#   - MCU: ESP32-WROVER-IE (8MB PSRAM on GPIO16/17; REQUIRES external 2.4GHz IPEX antenna!)
+#   - Fan: Chuangze FLH175P-DC24V A2 (24V / 3.0A / 72W / 3900 RPM, capped <=85%/3350 RPM until phyphox)
+#   - PSU: Huntkey 24V 5A 3C -> IEC 60127-2 T4A slow-blow fuse + SMBJ28A TVS + 470uF/50V main bus cap
+#          -> SB360/SS36 (60V/3A) + 220uF/50V -> >=1.5A 60V buck (LM2596HVS-5.0 fixed 5V / TPS54260; XL7015 0.8A only without PMS5003)
+#          -> Jinxing 10A 24V Isolated High-Side P-MOS (5V on TRIG+, 2N7002 low-side interlock on TRIG- -> KW11-3Z NO, 4.7k PU)
+#          -> Zhisheng INA226 (0x40, R010: Blue INPUT+ -> Green OUT+; float Blue INPUT- & Green OUT-, wire ONLY 5-pin GND to WAGO-D!)
+#          -> Fan +24V/GND (+ SB360/SR360/SS36 60V/3A freewheeling diode)
+#          -> PWM: Single 2N7002 60V open-drain (preferred) OR Houde 1MHz 6N137 (5.00V VCC_OUT + GND_OUT)
+#          -> EC11 (15mm shaft, internal pullups enabled) + WS2812B 12-LED Ring (1N4007 + 1k bleeder -> <=4.35V VCC + 330R DIN)
+# Pin Audit: Uses ONLY GPIO 18,19,21,22,23,25,26,27,32,33,34,35
+#            (0 forbidden strapping/flash/UART0/PSRAM GPIO16-17 pins used)
+# =============================================================================
+
+substitutions:
+  device_name: "compact-air-purifier"
+  friendly_name: "Compact Air Purifier"
+  # === PARAMS_SYNC_BEGIN ===
+  # Auto-synced from config/params.json by firmware/sync_params.py (DO NOT EDIT MANUALLY)
+  params_sha256: "f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce"
+  selected_fan_model: "FLH175P-DC24V-A2"
+  pwm_sleep_min: "17"
+  pwm_sleep: "28"
+  pwm_low: "48"
+  pwm_mid: "62"
+  pwm_high: "76"
+  pwm_boost: "85"
+  pwm_freq_hz: "25000"
+  fan_pulses_per_rev: "2"
+  fan_rpm_multiplier: "0.5"
+  fan_rated_rpm: "3900"
+  fan_max_safe_rpm: "3350"
+  fan_overcurrent_a: "3.6"
+  # Whole-machine 3xM6 tower dual resonance avoidance bands (Band 1 + Band 2)
+  avoid_rpm_min: "590"
+  avoid_rpm_max: "980"
+  avoid2_rpm_min: "1180"
+  avoid2_rpm_max: "1760"
+  # === PARAMS_SYNC_END ===
+  # Bedtime purge duration: 15 minutes (900000 ms) at Boost (capped <=3350 RPM), then auto OFF (0 dBA)
+  bedtime_purge_ms: "900000"
+  # Health monitor tunable thresholds (ONLY active within calibrated [30%, hm_top] PWM range: 84% locked / 90% unlocked):
+  # Note for FLH175P-DC24V A2 backward-curved impeller: x1->x2 filter loading shifts power by only
+  # -1.7%..+1.8% (flat power peak), so power-drop clog detection only catches heavy x3+ clogging;
+  # cross-check against PM2.5 decay rate & weighted filter hours.
+  clog_power_drop_ratio: "0.90"
+  bearing_power_rise_ratio: "1.10"
+  bearing_rpm_drop_ratio: "0.95"
+  # Inertial coast-down warning duration after user shutdown (P1-8: wait 15s before lifting head)
+  coast_down_ms: "15000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  comment: "compact-mi-purifier-v1 | fan=${selected_fan_model} | params_sha256=${params_sha256}"
+  min_version: "2025.5.0"
+  on_boot:
+    # Priority 800: Earliest hardware init — force motor power OFF and PWM=0% before anything else
+    # Guarantees ZERO boot/reset/OTA surge alongside hardware GPIO23 10k pull-down keeping P-MOS OFF
+    - priority: 800
+      then:
+        - output.set_level:
+            id: fan_pwm_out
+            level: 0.0
+        - switch.turn_off: motor_power_sw
+        - lambda: |-
+            id(g_applied_pwm) = 0.0f;
+            id(g_target_pwm) = 0.0f;
+            id(g_want_run) = false;
+            id(g_fsm_state) = 0;  // OFF
+    # Priority -100 (P1-6): After sensors & IO initialized — check interlock & soft-start restore
+    # If unit was running before power loss/reboot AND interlock is closed, enter STARTING (<=15%/s ramp)
+    - priority: -100
+      then:
+        - lambda: |-
+            const uint32_t raw_now = millis();
+            const uint32_t now = (raw_now == 0) ? 1UL : raw_now;
+            id(g_boot_ms) = now;
+            id(g_last_pms_ms) = 0;
+            if (!id(interlock_closed).state) {
+              id(g_want_run) = false;
+              id(g_target_pwm) = 0.0f;
+              id(g_fsm_state) = 1;  // INTERLOCK_OPEN overrides auto-restore
+              id(g_state_enter_ms) = now;
+              ESP_LOGW("boot", "Interlock OPEN at boot — staying safely OFF");
+              return;
+            }
+            if (id(g_saved_on)) {
+              // Restore pre-outage mode & speed (honor P2-1 sleep floor pwm_sleep_min; cap Boost -> High)
+              float sp = id(g_saved_speed);
+              if (sp < ${pwm_sleep_min}.0f) sp = ${pwm_mid}.0f;
+              if (sp > ${pwm_high}.0f) sp = ${pwm_high}.0f;
+              // R2-P1-3 + v5.2 Dual-Band: 4-point calibrated interpolation + Band 1 [600,960] & Band 2 [1200,1760]
+              auto pred_rpm = [&](float d) -> float {
+                if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
+                  const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+                  const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
+                  int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+                  float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
+                  return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
+                }
+                return (d / 100.0f) * ${fan_rated_rpm}.0f;
+              };
+              auto in_avoid_band = [&](float r, float margin) -> bool {
+                const float b1_lo = ${avoid_rpm_min}.0f, b1_hi = ${avoid_rpm_max}.0f;
+                const float b2_lo = ${avoid2_rpm_min}.0f, b2_hi = ${avoid2_rpm_max}.0f;
+                bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
+                bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
+                return in1 || in2;
+              };
+              if (in_avoid_band(pred_rpm(sp), 0.0f)) {
+                float dn = -1.0f, up = -1.0f;
+                for (int d = (int) floorf(sp); d >= ${pwm_sleep_min}; d--) {
+                  if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
+                }
+                for (int d = (int) ceilf(sp); d <= ${pwm_boost}; d++) {
+                  if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { up = (float) d; break; }
+                }
+                if (dn > 0.0f && up > 0.0f) sp = ((sp - dn) <= (up - sp)) ? dn : up;
+                else if (up > 0.0f) sp = up;
+                else if (dn > 0.0f) sp = dn;
+              }
+              id(g_auto_mode) = (id(g_saved_mode) == 1);
+              id(g_sleep_mode) = (id(g_saved_mode) == 2);
+              id(g_target_pwm) = sp;
+              id(g_last_manual_pwm) = sp;
+              id(g_want_run) = true;
+              id(g_applied_pwm) = 0.0f;
+              id(motor_power_sw).turn_on();
+              id(g_fsm_state) = 2;  // STARTING (12s grace + <=15%/s soft-start ramp)
+              id(g_state_enter_ms) = now;
+              ESP_LOGW("boot", "P1-6 Soft-start restoring pre-outage state: speed=%.0f%% mode=%d", sp, id(g_saved_mode));
+            } else {
+              id(g_fsm_state) = 0;  // OFF
+              id(g_state_enter_ms) = now;
+            }
+        - script.execute: sync_fan_entity
+        - script.execute: update_status_led
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+# -----------------------------------------------------------------------------
+# 7x24 Reliability: Zero-reboot offline operation + Local Web v3 + Safe Mode + Low Flash Wear
+# -----------------------------------------------------------------------------
+logger:
+  level: WARN
+  baud_rate: 0
+
+preferences:
+  flash_write_interval: 5min
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+  ap:
+    ssid: "AirPurifier-Setup"
+    password: !secret ap_fallback_password
+
+captive_portal:
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+safe_mode:
+  boot_is_good_after: 1min
+  num_attempts: 5
+
+web_server:
+  port: 80
+  version: 3
+  local: true
+  auth:
+    type: digest
+    username: !secret web_username
+    password: !secret web_password
+
+debug:
+  update_interval: 60s
+
+# -----------------------------------------------------------------------------
+# Buses (I2C for INA226 @ 0x40; UART for PMS5003 @ 9600)
+# -----------------------------------------------------------------------------
+i2c:
+  id: bus_a
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 100kHz
+  scan: false
+
+uart:
+  id: pms_uart
+  rx_pin: GPIO18
+  tx_pin: GPIO19
+  baud_rate: 9600
+
+# -----------------------------------------------------------------------------
+# Global State Variables
+# RAM-only (restore_value: false) for high-frequency runtime state;
+# Persistent (restore_value: true) ONLY for:
+#   - P1-6 user power/speed/mode restore (mutated ONLY on user interaction, capped <=1/5min)
+#   - 4-point baseline calibration (mutated ONLY on manual calibration completion)
+#   - Hourly weighted filter hours (flushed ONLY once per 3600s)
+# -----------------------------------------------------------------------------
+globals:
+  # FSM States: 0=OFF, 1=INTERLOCK_OPEN, 2=STARTING, 3=RUNNING, 4=STALL_RETRY, 5=LOCKOUT, 6=COASTING_DOWN
+  - id: g_fsm_state
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: g_state_enter_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_boot_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_target_pwm
+    type: float
+    restore_value: false
+    initial_value: "0.0"
+  - id: g_applied_pwm
+    type: float
+    restore_value: false
+    initial_value: "0.0"
+  - id: g_last_manual_pwm
+    type: float
+    restore_value: false
+    initial_value: "${pwm_mid}.0"
+  - id: g_auto_mode
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_sleep_mode
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_boost_start_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  # v5.2 Bedtime Purge: 15-min Boost (85% / <=3350 RPM default cap) -> automatic complete OFF (0 dBA all night)
+  - id: g_bedtime_purge_start_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_want_run
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_auto_tier
+    type: int
+    restore_value: false
+    initial_value: "1"  # 0=Sleep, 1=Low, 2=Mid, 3=High
+  # P2-2: Track last auto tier & closed-loop FG nudge offset to eliminate 1s vs 3s tug-of-war
+  - id: g_auto_last_tier
+    type: int
+    restore_value: false
+    initial_value: "-1"
+  - id: g_auto_fg_nudge_pct
+    type: float
+    restore_value: false
+    initial_value: "0.0"
+  - id: g_syncing_fan
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_coast_phase
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  # R2-P1-3 + P2-1 Real-RPM resonance avoidance state
+  - id: g_last_step_dir
+    type: int
+    restore_value: false
+    initial_value: "1"   # +1 = upward/default, -1 = downward
+  - id: g_res_dwell_since_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_sleep_shifted_up
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  # v5 Opus 5.5 P0-1: Modal safety RPM cap (default LOCKED <=3350 RPM until phyphox tap test f1>=162.5Hz)
+  - id: g_rpm_cap_unlocked
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_overspeed_since_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_rpm_cap_active_alarm
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+  # P1-6 Persistent power-loss restore state (written ONLY on explicit user commands)
+  - id: g_saved_on
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  - id: g_saved_speed
+    type: float
+    restore_value: true
+    initial_value: "${pwm_mid}.0"
+  - id: g_saved_mode
+    type: int
+    restore_value: true
+    initial_value: "0"  # 0=MANUAL, 1=AUTO, 2=SLEEP
+
+  # Fault detection timers & 10-minute 3-fault sliding window
+  - id: g_stall_since_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_overcurrent_since_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_fault_ts
+    type: uint32_t[3]
+    restore_value: false
+    initial_value: "{0, 0, 0}"
+  - id: g_fault_count_10m
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: g_last_fault_reason
+    type: int
+    restore_value: false
+    initial_value: "0"  # 0=None, 1=Stall/FG_Open, 2=Overcurrent
+
+  # PMS5003 watchdog
+  - id: g_last_pms_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_pms_ever_seen
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_pms_offline_flag
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+  # Dual-variable health monitor (30/50/70/84% locked or 30/50/70/90% unlocked baseline learning, 20s hold)
+  - id: g_cal_active
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_cal_top_pwm
+    type: float
+    restore_value: false
+    initial_value: "84.0"
+  - id: g_cal_step
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: g_cal_step_start_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_cal_sum_p
+    type: float
+    restore_value: false
+    initial_value: "0.0"
+  - id: g_cal_sum_rpm
+    type: float
+    restore_value: false
+    initial_value: "0.0"
+  - id: g_cal_samples
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: g_steady_since_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_clog_since_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_bearing_since_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_filter_clog_alarm
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: g_bearing_fault_alarm
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+  # Persistent calibrated baseline (written ONLY on manual calibration completion)
+  - id: g_base_valid
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  - id: g_base_power
+    type: float[4]
+    restore_value: true
+    initial_value: "{0.0, 0.0, 0.0, 0.0}"
+  - id: g_base_rpm
+    type: float[4]
+    restore_value: true
+    initial_value: "{0.0, 0.0, 0.0, 0.0}"
+  - id: g_base_top_pwm
+    type: float
+    restore_value: true
+    initial_value: "84.0"
+
+  # Weighted filter life (RAM accumulator flushed to persistent Flash ONLY once per hour!)
+  - id: g_filter_weighted_sec_ram
+    type: float
+    restore_value: false
+    initial_value: "0.0"
+  - id: g_filter_last_flush_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: g_filter_weighted_hours
+    type: float
+    restore_value: true
+    initial_value: "0.0"
+
+# -----------------------------------------------------------------------------
+# Hardware Outputs & Internal Motor Power Switch
+# -----------------------------------------------------------------------------
+output:
+  # PWM inverting driver stage (Path 2 v5):
+  #   - Houde 1MHz 6N137 (5.00V VCC_OUT + GND_OUT) OR single 2N7002 60V open-drain: inverted: true
+  #   - If your optocoupler board outputs non-inverted PWM, flip inverted: false after bench check!
+  - platform: ledc
+    id: fan_pwm_out
+    pin:
+      number: GPIO25
+      inverted: true
+    frequency: ${pwm_freq_hz}Hz
+    zero_means_zero: true
+
+switch:
+  # High-side isolated P-MOS module trigger (v5.2 5V + 2N7002 low-side interlock:
+  # TRIG+ -> 5.00V WAGO-C, TRIG- -> 2N7002 D, 2N7002 S -> KW11-3Z NO, GPIO23 + 10k PD -> 220R -> 2N7002 G)
+  - platform: gpio
+    id: motor_power_sw
+    pin: GPIO23
+    restore_mode: ALWAYS_OFF
+    internal: true
+
+  # v5 Opus 5.5 P0-1: Explicit unlock switch for >3350 RPM (default ALWAYS_OFF on every boot!)
+  - platform: template
+    id: sw_unlock_rpm_cap
+    name: "Unlock 3900 RPM (ONLY after phyphox f1>=162.5Hz)"
+    restore_mode: ALWAYS_OFF
+    optimistic: true
+    turn_on_action:
+      - lambda: |-
+          id(g_rpm_cap_unlocked) = true;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          ESP_LOGW("safety", "WARNING: %d RPM modal cap UNLOCKED (up to %d RPM) — confirm phyphox f1>=162.5Hz!",
+                   ${fan_max_safe_rpm}, ${fan_rated_rpm});
+    turn_off_action:
+      - lambda: |-
+          id(g_rpm_cap_unlocked) = false;
+          id(g_overspeed_since_ms) = 0;
+          if (id(g_target_pwm) > ${pwm_boost}.0f) id(g_target_pwm) = ${pwm_boost}.0f;
+          if (id(g_last_manual_pwm) > ${pwm_boost}.0f) id(g_last_manual_pwm) = ${pwm_boost}.0f;
+          if (id(g_cal_active) && id(g_cal_top_pwm) > 84.0f) id(g_cal_top_pwm) = 84.0f;
+          ESP_LOGW("safety", "Modal safety cap ENGAGED (<= %s%% / <= %d RPM)", "${pwm_boost}", ${fan_max_safe_rpm});
+
+# -----------------------------------------------------------------------------
+# Hardware Binary Sensors (Interlock & EC11 Push Button)
+# -----------------------------------------------------------------------------
+binary_sensor:
+  # KW11-3Z NO contact: Closed (safe) = LOW -> inverted: true => state true == CLOSED/SAFE
+  - platform: gpio
+    id: interlock_closed
+    name: "Safety Interlock Closed"
+    device_class: safety
+    pin:
+      number: GPIO35
+      inverted: true
+    filters:
+      - delayed_on_off: 50ms
+    on_release:
+      then:
+        # Immediate hard cutoff if head lifted while running or coasting
+        - output.set_level:
+            id: fan_pwm_out
+            level: 0.0
+        - switch.turn_off: motor_power_sw
+        - lambda: |-
+            const uint32_t now = millis() ? millis() : 1UL;
+            id(g_applied_pwm) = 0.0f;
+            id(g_cal_active) = false;
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_sleep_shifted_up) = false;
+            id(g_overspeed_since_ms) = 0;
+            id(g_rpm_cap_active_alarm) = false;
+            id(g_want_run) = false;
+            id(g_saved_on) = false;  // Lifting head clears auto-restore so closing head never surprises user
+            if (id(g_fsm_state) != 5) {  // Preserve LOCKOUT if already locked
+              id(g_fsm_state) = 1;  // INTERLOCK_OPEN
+              id(g_state_enter_ms) = now;
+            }
+            ESP_LOGW("safety", "Interlock OPEN — motor cut off immediately");
+        - script.execute: sync_fan_entity
+        - script.execute: update_status_led
+    on_press:
+      then:
+        - lambda: |-
+            const uint32_t now = millis() ? millis() : 1UL;
+            if (id(g_fsm_state) == 1) {
+              id(g_fsm_state) = 0;  // Return to safe OFF (user must command start)
+              id(g_state_enter_ms) = now;
+            }
+        - script.execute: update_status_led
+
+  # EC11 Push Button:
+  #   - Short click = Power ON / OFF
+  #   - Double click = Toggle Auto / Manual
+  #   - 3s long press = Clear LOCKOUT (if locked), else toggle 15-min Bedtime Purge -> Auto OFF
+  - platform: gpio
+    id: ec11_btn
+    internal: true
+    pin:
+      number: GPIO27
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 20ms
+    on_multi_click:
+      # Long press >= 3s: Clear fault LOCKOUT if locked, else start/cancel Bedtime Purge 15m
+      - timing:
+          - ON for at least 3s
+        then:
+          - lambda: |-
+              if (id(g_fsm_state) == 5) {
+                id(cmd_unlock_lockout).execute();
+              } else {
+                id(cmd_bedtime_purge_15m).execute();
+              }
+      # Double click: Toggle Auto / Manual mode
+      - timing:
+          - ON for at most 0.4s
+          - OFF for at most 0.35s
+          - ON for at most 0.4s
+          - OFF for at least 0.1s
+        then:
+          - script.execute: cmd_toggle_auto
+      # Single short click: Toggle Power ON / OFF
+      - timing:
+          - ON for at most 0.4s
+          - OFF for at least 0.4s
+        then:
+          - script.execute: cmd_toggle_power
+
+  # Diagnostic Alarms & P1-8 Impeller Coasting Warning
+  - platform: template
+    id: alarm_filter_clogged
+    name: "Filter Clogged Alarm"
+    device_class: problem
+    lambda: |-
+      return id(g_filter_clog_alarm);
+
+  - platform: template
+    id: alarm_bearing_fault
+    name: "Fan Bearing Anomaly Alarm"
+    device_class: problem
+    lambda: |-
+      return id(g_bearing_fault_alarm);
+
+  - platform: template
+    id: alarm_pms_offline
+    name: "PMS5003 Offline Alarm"
+    device_class: problem
+    lambda: |-
+      return id(g_pms_offline_flag);
+
+  - platform: template
+    id: alarm_lockout
+    name: "Motor Fault Lockout"
+    device_class: problem
+    lambda: |-
+      return id(g_fsm_state) == 5;
+
+  - platform: template
+    id: alarm_coasting_down
+    name: "Impeller Coasting - Wait 15s"
+    device_class: moving
+    lambda: |-
+      return id(g_fsm_state) == 6;
+
+  # P2-1: Alert if Sleep speed had to shift upward above resonance band after trying pwm_sleep_min
+  - platform: template
+    id: alarm_sleep_shifted_up
+    name: "Sleep Speed Shifted Up Notice"
+    device_class: problem
+    lambda: |-
+      return id(g_sleep_shifted_up);
+
+  # v5 Opus 5.5 P0-1: Active when closed-loop 3350 RPM modal safety cap throttled fan speed
+  - platform: template
+    id: alarm_rpm_cap_active
+    name: "3350 RPM Modal Cap Active"
+    device_class: safety
+    lambda: |-
+      return id(g_rpm_cap_active_alarm);
+
+# -----------------------------------------------------------------------------
+# Sensors (FG RPM, INA226 Power, PMS5003 PM2.5/PM10, EC11 Rotary, Debug Heap, Filter Life)
+# -----------------------------------------------------------------------------
+sensor:
+  # FG Tachometer on GPIO34 (PCNT hardware 10us filter + 1s update + median(3) -> 2s step response)
+  - platform: pulse_counter
+    id: fan_rpm
+    name: "Fan RPM"
+    pin: GPIO34
+    count_mode:
+      rising_edge: INCREMENT
+      falling_edge: DISABLE
+    internal_filter: 10us
+    update_interval: 1s
+    unit_of_measurement: "RPM"
+    accuracy_decimals: 0
+    filters:
+      - multiply: ${fan_rpm_multiplier}
+      - median:
+          window_size: 3
+          send_every: 1
+          send_first_at: 1
+
+  # INA226 High-Side Power Monitor (0x40, R010 10mOhm shunt: Blue INPUT+ -> Green OUT+; 1s polling)
+  - platform: ina226
+    i2c_id: bus_a
+    address: 0x40
+    shunt_resistance: 0.01 ohm
+    max_current: 8.0 A
+    update_interval: 1s
+    bus_voltage:
+      id: motor_voltage
+      name: "Motor Bus Voltage"
+      accuracy_decimals: 2
+    current:
+      id: motor_current
+      name: "Motor Current"
+      accuracy_decimals: 3
+    power:
+      id: motor_power
+      name: "Motor Power"
+      accuracy_decimals: 2
+
+  # Plantower PMS5003 Laser PM2.5 Sensor
+  - platform: pmsx003
+    type: PMSX003
+    uart_id: pms_uart
+    pm_2_5:
+      id: pm25_sensor
+      name: "PM2.5"
+      on_value:
+        then:
+          - lambda: |-
+              id(g_last_pms_ms) = millis() ? millis() : 1UL;
+              id(g_pms_ever_seen) = true;
+              id(g_pms_offline_flag) = false;
+    pm_10_0:
+      id: pm10_sensor
+      name: "PM10"
+
+  # EC11 Rotary Encoder (GPIO32/33 with internal pullups, +/- 5% manual step, auto-skips dual resonance bands)
+  - platform: rotary_encoder
+    id: ec11_knob
+    internal: true
+    pin_a:
+      number: GPIO32
+      mode:
+        input: true
+        pullup: true
+    pin_b:
+      number: GPIO33
+      mode:
+        input: true
+        pullup: true
+    resolution: 1
+    on_clockwise:
+      then:
+        - script.execute:
+            id: cmd_step_speed
+            delta_pct: 5
+    on_anticlockwise:
+      then:
+        - script.execute:
+            id: cmd_step_speed
+            delta_pct: -5
+
+  # ESP32 Free Heap Monitoring (72h stability / leak verification)
+  - platform: debug
+    free:
+      id: free_heap_bytes
+      name: "ESP32 Free Heap"
+
+  # Applied PWM Duty & Weighted Filter Life Telemetry
+  - platform: template
+    id: applied_pwm_sensor
+    name: "Applied Fan PWM"
+    unit_of_measurement: "%"
+    accuracy_decimals: 1
+    update_interval: 2s
+    lambda: |-
+      return id(g_applied_pwm);
+
+  - platform: template
+    id: bedtime_purge_remaining_min
+    name: "Bedtime Purge Remaining"
+    unit_of_measurement: "min"
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: |-
+      if (id(g_bedtime_purge_start_ms) == 0 || !id(g_want_run)) return 0.0f;
+      const uint32_t now = millis() ? millis() : 1UL;
+      uint32_t elapsed = now - id(g_bedtime_purge_start_ms);
+      if (elapsed >= ${bedtime_purge_ms}UL) return 0.0f;
+      return (float)(${bedtime_purge_ms}UL - elapsed) / 60000.0f;
+
+  - platform: template
+    id: filter_life_remaining_pct
+    name: "Filter Life Remaining"
+    unit_of_measurement: "%"
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: |-
+      // Reference rated life: 2000 weighted full-speed hours (~6-9 months typical use)
+      float used_h = id(g_filter_weighted_hours) + (id(g_filter_weighted_sec_ram) / 3600.0f);
+      float pct = 100.0f - (used_h / 2000.0f) * 100.0f;
+      if (pct < 0.0f) pct = 0.0f;
+      if (pct > 100.0f) pct = 100.0f;
+      return pct;
+
+# -----------------------------------------------------------------------------
+# Text Sensors (7-State FSM & Operating Mode)
+# -----------------------------------------------------------------------------
+text_sensor:
+  - platform: template
+    id: fsm_state_text
+    name: "Controller State"
+    update_interval: 2s
+    lambda: |-
+      switch (id(g_fsm_state)) {
+        case 0: return {"OFF"};
+        case 1: return {"INTERLOCK_OPEN"};
+        case 2: return {"STARTING"};
+        case 3: return {"RUNNING"};
+        case 4: return {"STALL_RETRY"};
+        case 5: return {"LOCKOUT"};
+        case 6: return {"COASTING_DOWN"};
+        default: return {"UNKNOWN"};
+      }
+
+  - platform: template
+    id: operating_mode_text
+    name: "Operating Mode"
+    update_interval: 2s
+    lambda: |-
+      if (id(g_cal_active)) return {"CALIBRATING_BASELINE"};
+      if (id(g_fsm_state) == 6) return {"COASTING_WAIT_15S"};
+      if (id(g_bedtime_purge_start_ms) != 0) return {"BEDTIME_PURGE_15M"};
+      if (id(g_auto_mode)) return {"AUTO_PM25"};
+      if (id(g_sleep_mode)) return {"SLEEP"};
+      return {"MANUAL"};
+
+# -----------------------------------------------------------------------------
+# Home Assistant / Local Web Fan Entity (Template Fan)
+# -----------------------------------------------------------------------------
+fan:
+  - platform: template
+    id: purifier_fan
+    name: "Air Purifier Fan"
+    restore_mode: ALWAYS_OFF
+    speed_count: 100
+    preset_modes:
+      - "Sleep"
+      - "Low"
+      - "Mid"
+      - "High"
+      - "Boost"
+      - "Auto"
+      - "Bedtime 15m"
+    on_turn_on:
+      - lambda: |-
+          if (id(g_syncing_fan)) return;
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) {
+            ESP_LOGW("fan", "Reject turn_on: state=%d interlock=%d", id(g_fsm_state), id(interlock_closed).state);
+            return;
+          }
+          // FW-P0-1 fallback: if HA/Web turned fan ON with a non-empty preset_mode, dispatch it immediately
+          if (!id(purifier_fan).get_preset_mode().empty()) {
+            id(apply_preset_mode).execute();
+            return;
+          }
+          const uint32_t now = millis() ? millis() : 1UL;
+          id(g_bedtime_purge_start_ms) = 0;
+          id(g_sleep_shifted_up) = false;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          id(g_want_run) = true;
+          if (id(g_target_pwm) < ${pwm_sleep_min}.0f) {
+            id(g_target_pwm) = id(g_last_manual_pwm) >= ${pwm_sleep_min}.0f ? id(g_last_manual_pwm) : ${pwm_mid}.0f;
+          }
+          const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : ${pwm_boost}.0f;
+          if (id(g_target_pwm) > max_pwm) id(g_target_pwm) = max_pwm;
+          // P1-5: Restore sleep mode flag when turning back on at Sleep speed (17..28%)
+          id(g_sleep_mode) = (!id(g_auto_mode) && id(g_target_pwm) <= ${pwm_sleep}.0f);
+          if (id(g_sleep_mode)) id(g_last_step_dir) = -1;
+          // FW-P1-2: Restore Boost 30-min auto step-down timer when resuming at >= Boost PWM
+          id(g_boost_start_ms) = (!id(g_auto_mode) && id(g_target_pwm) >= ${pwm_boost}.0f) ? now : 0;
+      - script.execute: save_user_state
+      - script.execute: update_status_led
+    on_turn_off:
+      - lambda: |-
+          if (id(g_syncing_fan)) return;
+          id(g_want_run) = false;
+          id(g_cal_active) = false;
+          id(g_auto_mode) = false;
+          id(g_auto_last_tier) = -1;
+          id(g_auto_fg_nudge_pct) = 0.0f;
+          id(g_sleep_mode) = false;
+          id(g_sleep_shifted_up) = false;
+          id(g_boost_start_ms) = 0;
+          id(g_bedtime_purge_start_ms) = 0;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          id(g_target_pwm) = 0.0f;
+          // FW-P0-1: Schedule non-reentrant 20ms sync to clear preset_mode_ & reset last_preset
+          id(deferred_sync_fan).execute();
+      - script.execute: save_user_state
+      - script.execute: update_status_led
+    on_speed_set:
+      - lambda: |-
+          if (id(g_syncing_fan)) return;
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) return;
+          id(g_cal_active) = false;
+          id(g_auto_mode) = false;
+          id(g_auto_last_tier) = -1;
+          id(g_auto_fg_nudge_pct) = 0.0f;
+          id(g_bedtime_purge_start_ms) = 0;
+          id(g_sleep_shifted_up) = false;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          if (x <= 0) {
+            id(g_want_run) = false;
+            id(g_target_pwm) = 0.0f;
+            id(g_sleep_mode) = false;
+            id(g_boost_start_ms) = 0;
+          } else {
+            const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : ${pwm_boost}.0f;
+            float pct = (float) x;
+            if (pct < ${pwm_sleep_min}.0f) pct = ${pwm_sleep_min}.0f;
+            if (pct > max_pwm) {
+              pct = max_pwm;
+              if (!id(g_rpm_cap_unlocked)) id(g_rpm_cap_active_alarm) = true;
+            }
+            float ref_pwm = (id(g_fsm_state) == 2 || id(g_fsm_state) == 3 || id(g_fsm_state) == 4) ? id(g_target_pwm) : 0.0f;
+            id(g_last_step_dir) = (pct >= ref_pwm) ? 1 : -1;
+            auto pred_rpm = [&](float d) -> float {
+              if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
+                const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+                const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
+                int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+                float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
+                return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
+              }
+              return (d / 100.0f) * ${fan_rated_rpm}.0f;
+            };
+            auto in_avoid_band = [&](float r, float margin) -> bool {
+              const float b1_lo = ${avoid_rpm_min}.0f, b1_hi = ${avoid_rpm_max}.0f;
+              const float b2_lo = ${avoid2_rpm_min}.0f, b2_hi = ${avoid2_rpm_max}.0f;
+              bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
+              bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
+              return in1 || in2;
+            };
+            if (in_avoid_band(pred_rpm(pct), 0.0f)) {
+              float dn = -1.0f, up = -1.0f;
+              for (int d = (int) floorf(pct); d >= ${pwm_sleep_min}; d--) {
+                if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
+              }
+              for (int d = (int) ceilf(pct); d <= (int) max_pwm; d++) {
+                if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { up = (float) d; break; }
+              }
+              if (dn > 0.0f && up > 0.0f) pct = ((pct - dn) <= (up - pct)) ? dn : up;
+              else if (up > 0.0f) pct = up;
+              else if (dn > 0.0f) pct = dn;
+            }
+            id(g_want_run) = true;
+            id(g_target_pwm) = pct;
+            id(g_last_manual_pwm) = pct;
+            id(g_sleep_mode) = (pct <= ${pwm_sleep}.0f);
+            id(g_boost_start_ms) = (pct >= ${pwm_boost}.0f) ? (millis() ? millis() : 1UL) : 0;
+          }
+      - script.execute: save_user_state
+      - script.execute: update_status_led
+    on_preset_set:
+      - lambda: |-
+          if (id(g_syncing_fan)) return;
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) return;
+          id(apply_preset_mode).execute();
+      - script.execute: save_user_state
+      - script.execute: update_status_led
+
+# -----------------------------------------------------------------------------
+# Maintenance & Recovery Buttons (Web UI / HA)
+# -----------------------------------------------------------------------------
+button:
+  - platform: template
+    id: btn_bedtime_purge_15m
+    name: "Bedtime Purge 15m -> Auto OFF"
+    on_press:
+      - script.execute: cmd_bedtime_purge_15m
+
+  - platform: template
+    id: btn_unlock_lockout
+    name: "Unlock Motor Fault Lockout"
+    on_press:
+      - script.execute: cmd_unlock_lockout
+
+  - platform: template
+    id: btn_learn_baseline
+    name: "Learn New Filter Health Baseline"
+    on_press:
+      - lambda: |-
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) {
+            ESP_LOGW("cal", "Cannot start baseline learning: interlock open or locked out");
+            return;
+          }
+          id(g_auto_mode) = false;
+          id(g_auto_last_tier) = -1;
+          id(g_auto_fg_nudge_pct) = 0.0f;
+          id(g_sleep_mode) = false;
+          id(g_sleep_shifted_up) = false;
+          id(g_boost_start_ms) = 0;
+          id(g_bedtime_purge_start_ms) = 0;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          id(g_want_run) = true;
+          id(g_cal_active) = true;
+          id(g_cal_top_pwm) = id(g_rpm_cap_unlocked) ? 90.0f : 84.0f;
+          id(g_cal_step) = 0;
+          id(g_cal_step_start_ms) = 0;
+          id(g_cal_sum_p) = 0.0f;
+          id(g_cal_sum_rpm) = 0.0f;
+          id(g_cal_samples) = 0;
+          id(g_target_pwm) = 30.0f;
+          id(g_filter_clog_alarm) = false;
+          id(g_bearing_fault_alarm) = false;
+          ESP_LOGW("cal", "Started 4-point baseline learning (30/50/70/%.0f%% x 20s)", id(g_cal_top_pwm));
+
+  - platform: template
+    id: btn_reset_filter_life
+    name: "Reset Filter Life Counter"
+    on_press:
+      - lambda: |-
+          id(g_filter_weighted_sec_ram) = 0.0f;
+          id(g_filter_weighted_hours) = 0.0f;
+          id(g_filter_clog_alarm) = false;
+          ESP_LOGW("filter", "Filter life counter reset to 100%%");
+
+# -----------------------------------------------------------------------------
+# Status LED Ring (WS2812B 12-LED powered via 1N4007 + 1k bleeder -> <=4.35V VCC + 330R DIN; <=20% brightness, OFF in Sleep)
+# -----------------------------------------------------------------------------
+light:
+  - platform: esp32_rmt_led_strip
+    id: status_ring
+    name: "Status LED Ring"
+    internal: true
+    channel_colors: GRB
+    pin: GPIO26
+    num_leds: 12
+    chipset: WS2812
+
+# -----------------------------------------------------------------------------
+# Scripts: User Commands, Persistence, Entity Sync & Status Ring Rendering
+# -----------------------------------------------------------------------------
+script:
+  # FW-P0-1: Shared preset dispatch called from both on_preset_set and on_turn_on fallback
+  - id: apply_preset_mode
+    then:
+      - lambda: |-
+          auto pm_ref = id(purifier_fan).get_preset_mode();
+          if (pm_ref.empty()) return;
+          std::string preset_mode(pm_ref.c_str(), pm_ref.size());
+          const uint32_t now = millis() ? millis() : 1UL;
+          id(g_cal_active) = false;
+          id(g_want_run) = true;
+          id(g_auto_mode) = false;
+          id(g_auto_last_tier) = -1;
+          id(g_auto_fg_nudge_pct) = 0.0f;
+          id(g_sleep_mode) = false;
+          id(g_sleep_shifted_up) = false;
+          id(g_boost_start_ms) = 0;
+          id(g_bedtime_purge_start_ms) = 0;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          float pct = ${pwm_mid}.0f;
+          int dir_pref = 0;
+          if (preset_mode == "Sleep") {
+            pct = ${pwm_sleep}.0f;
+            id(g_sleep_mode) = true;
+            id(g_last_step_dir) = -1;  // P2-1: Sleep prefers downward escape to pwm_sleep_min first
+            dir_pref = -1;
+          } else if (preset_mode == "Low") {
+            pct = ${pwm_low}.0f;
+          } else if (preset_mode == "Mid") {
+            pct = ${pwm_mid}.0f;
+          } else if (preset_mode == "High") {
+            pct = ${pwm_high}.0f;
+          } else if (preset_mode == "Boost") {
+            pct = ${pwm_boost}.0f;
+            id(g_boost_start_ms) = now;
+          } else if (preset_mode == "Bedtime 15m") {
+            pct = ${pwm_boost}.0f;
+            id(g_bedtime_purge_start_ms) = now;
+          } else if (preset_mode == "Auto") {
+            id(g_auto_mode) = true;
+            pct = ${pwm_low}.0f;
+          }
+          // Front-end cap + dual-band pred_rpm resonance avoidance on preset selection
+          const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : ${pwm_boost}.0f;
+          if (pct > max_pwm) pct = max_pwm;
+          auto pred_rpm = [&](float d) -> float {
+            if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
+              const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+              const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
+              int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+              float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
+              return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
+            }
+            return (d / 100.0f) * ${fan_rated_rpm}.0f;
+          };
+          auto in_avoid_band = [&](float r, float margin) -> bool {
+            const float b1_lo = ${avoid_rpm_min}.0f, b1_hi = ${avoid_rpm_max}.0f;
+            const float b2_lo = ${avoid2_rpm_min}.0f, b2_hi = ${avoid2_rpm_max}.0f;
+            bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
+            bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
+            return in1 || in2;
+          };
+          if (in_avoid_band(pred_rpm(pct), 0.0f)) {
+            float dn = -1.0f, up = -1.0f;
+            for (int d = (int) floorf(pct); d >= ${pwm_sleep_min}; d--) {
+              if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
+            }
+            for (int d = (int) ceilf(pct); d <= (int) max_pwm; d++) {
+              if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { up = (float) d; break; }
+            }
+            if (dir_pref < 0) {
+              if (dn > 0.0f) {
+                pct = dn;
+              } else if (up > 0.0f) {
+                pct = up;
+                if (id(g_sleep_mode)) id(g_sleep_shifted_up) = true;
+              }
+            } else {
+              if (dn > 0.0f && up > 0.0f) pct = ((pct - dn) <= (up - pct)) ? dn : up;
+              else if (up > 0.0f) pct = up;
+              else if (dn > 0.0f) pct = dn;
+            }
+          }
+          id(g_target_pwm) = pct;
+          if (!id(g_auto_mode) && id(g_bedtime_purge_start_ms) == 0) {
+            id(g_last_manual_pwm) = id(g_target_pwm);
+          }
+
+  # FW-P0-1: Non-reentrant 20ms deferred sync after HA on_turn_off so preset_mode_ clears promptly
+  - id: deferred_sync_fan
+    mode: restart
+    then:
+      - delay: 20ms
+      - script.execute: sync_fan_entity
+
+  # P1-6: Persist user intent ONLY on discrete command events (NVS flushed <= 1/5min)
+  # Note: Bedtime Purge does NOT persist ON (so a power blip at night won't wake user with fan blasting)
+  - id: save_user_state
+    then:
+      - lambda: |-
+          if (id(g_bedtime_purge_start_ms) != 0) {
+            id(g_saved_on) = false;
+            return;
+          }
+          id(g_saved_on) = id(g_want_run);
+          if (id(g_want_run)) {
+            float sp = id(g_target_pwm);
+            if (sp < ${pwm_sleep_min}.0f) sp = ${pwm_mid}.0f;
+            id(g_saved_speed) = sp;
+            id(g_saved_mode) = id(g_auto_mode) ? 1 : (id(g_sleep_mode) ? 2 : 0);
+          }
+
+  # v5: One-tap / 3s-hold Bedtime Purge — Boost (capped <=3350 RPM) for 15 min -> complete silent OFF (0 dBA)
+  - id: cmd_bedtime_purge_15m
+    then:
+      - lambda: |-
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) return;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          if (id(g_bedtime_purge_start_ms) != 0) {
+            // Pressing again cancels bedtime purge and shuts down cleanly
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_want_run) = false;
+            id(g_target_pwm) = 0.0f;
+            ESP_LOGW("fan", "Bedtime Purge 15m cancelled by user -> OFF");
+          } else {
+            id(g_cal_active) = false;
+            id(g_auto_mode) = false;
+            id(g_auto_last_tier) = -1;
+            id(g_auto_fg_nudge_pct) = 0.0f;
+            id(g_sleep_mode) = false;
+            id(g_sleep_shifted_up) = false;
+            id(g_boost_start_ms) = 0;
+            id(g_want_run) = true;
+            id(g_target_pwm) = ${pwm_boost}.0f;
+            id(g_bedtime_purge_start_ms) = millis() ? millis() : 1UL;
+            ESP_LOGW("fan", "Bedtime Purge 15m started: Boost (%s%%) -> Auto OFF after 15 min", "${pwm_boost}");
+          }
+      - script.execute: save_user_state
+      - script.execute: sync_fan_entity
+      - script.execute: update_status_led
+
+  - id: cmd_toggle_power
+    then:
+      - lambda: |-
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) return;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          if (id(g_want_run)) {
+            id(g_want_run) = false;
+            id(g_cal_active) = false;
+            id(g_auto_mode) = false;
+            id(g_auto_last_tier) = -1;
+            id(g_auto_fg_nudge_pct) = 0.0f;
+            id(g_sleep_mode) = false;
+            id(g_sleep_shifted_up) = false;
+            id(g_boost_start_ms) = 0;
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_target_pwm) = 0.0f;
+          } else {
+            const uint32_t now = millis() ? millis() : 1UL;
+            id(g_want_run) = true;
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_sleep_shifted_up) = false;
+            id(g_target_pwm) = id(g_last_manual_pwm) >= ${pwm_sleep_min}.0f ? id(g_last_manual_pwm) : ${pwm_mid}.0f;
+            // FW-P1-2: Enforce max_pwm clamp + restore Boost 30-min timer on EC11 power-on
+            const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : ${pwm_boost}.0f;
+            if (id(g_target_pwm) > max_pwm) id(g_target_pwm) = max_pwm;
+            id(g_sleep_mode) = (id(g_target_pwm) <= ${pwm_sleep}.0f);
+            if (id(g_sleep_mode)) id(g_last_step_dir) = -1;
+            id(g_boost_start_ms) = (id(g_target_pwm) >= ${pwm_boost}.0f) ? now : 0;
+          }
+      - script.execute: save_user_state
+      - script.execute: sync_fan_entity
+      - script.execute: update_status_led
+
+  - id: cmd_toggle_auto
+    then:
+      - lambda: |-
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) return;
+          id(g_cal_active) = false;
+          id(g_sleep_mode) = false;
+          id(g_sleep_shifted_up) = false;
+          id(g_boost_start_ms) = 0;
+          id(g_bedtime_purge_start_ms) = 0;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          id(g_auto_last_tier) = -1;
+          id(g_auto_fg_nudge_pct) = 0.0f;
+          if (id(g_auto_mode)) {
+            id(g_auto_mode) = false;
+            id(g_last_manual_pwm) = id(g_target_pwm) >= ${pwm_sleep_min}.0f ? id(g_target_pwm) : ${pwm_mid}.0f;
+          } else {
+            id(g_want_run) = true;
+            id(g_auto_mode) = true;
+            // P1-3: Double-clicking Auto from OFF must immediately spin up at pwm_low
+            if (id(g_target_pwm) < ${pwm_sleep_min}.0f) {
+              id(g_target_pwm) = ${pwm_low}.0f;
+            }
+          }
+      - script.execute: save_user_state
+      - script.execute: sync_fan_entity
+      - script.execute: update_status_led
+
+  - id: cmd_unlock_lockout
+    then:
+      - lambda: |-
+          const uint32_t now = millis() ? millis() : 1UL;
+          if (id(g_fsm_state) == 5) {
+            id(g_fault_ts)[0] = 0;
+            id(g_fault_ts)[1] = 0;
+            id(g_fault_ts)[2] = 0;
+            id(g_fault_count_10m) = 0;
+            id(g_last_fault_reason) = 0;
+            id(g_cal_active) = false;
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_sleep_shifted_up) = false;
+            id(g_overspeed_since_ms) = 0;
+            id(g_rpm_cap_active_alarm) = false;
+            id(g_want_run) = false;
+            id(g_saved_on) = false;
+            id(g_target_pwm) = 0.0f;
+            id(g_fsm_state) = id(interlock_closed).state ? 0 : 1;
+            id(g_state_enter_ms) = now;
+            ESP_LOGW("safety", "LOCKOUT cleared by operator — returning to safe OFF");
+          }
+      - script.execute: sync_fan_entity
+      - script.execute: update_status_led
+
+  # P1-2b: EC11 manual +/-5% step automatically jumps over structural resonance avoidance band
+  - id: cmd_step_speed
+    parameters:
+      delta_pct: int
+    then:
+      - lambda: |-
+          if (id(g_fsm_state) == 5 || !id(interlock_closed).state) return;
+          id(g_cal_active) = false;
+          id(g_auto_mode) = false;
+          id(g_auto_last_tier) = -1;
+          id(g_auto_fg_nudge_pct) = 0.0f;
+          id(g_bedtime_purge_start_ms) = 0;
+          id(g_sleep_shifted_up) = false;
+          id(g_overspeed_since_ms) = 0;
+          id(g_rpm_cap_active_alarm) = false;
+          const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : ${pwm_boost}.0f;
+          float base = id(g_want_run) ? id(g_target_pwm) : ${pwm_sleep}.0f;
+          float next_pct = base + (float) delta_pct;
+          if (next_pct < ${pwm_sleep_min}.0f) next_pct = ${pwm_sleep_min}.0f;
+          if (next_pct > max_pwm) {
+            next_pct = max_pwm;
+            if (!id(g_rpm_cap_unlocked) && (base + (float) delta_pct) > max_pwm) id(g_rpm_cap_active_alarm) = true;
+          }
+          id(g_last_step_dir) = (delta_pct >= 0) ? 1 : -1;
+          auto pred_rpm = [&](float d) -> float {
+            if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
+              const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+              const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
+              int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+              float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
+              return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
+            }
+            return (d / 100.0f) * ${fan_rated_rpm}.0f;
+          };
+          auto in_avoid_band = [&](float r, float margin) -> bool {
+            const float b1_lo = ${avoid_rpm_min}.0f, b1_hi = ${avoid_rpm_max}.0f;
+            const float b2_lo = ${avoid2_rpm_min}.0f, b2_hi = ${avoid2_rpm_max}.0f;
+            bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
+            bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
+            return in1 || in2;
+          };
+          if (in_avoid_band(pred_rpm(next_pct), 0.0f)) {
+            float dn = -1.0f, up = -1.0f;
+            for (int d = (int) floorf(next_pct); d >= ${pwm_sleep_min}; d--) {
+              if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
+            }
+            for (int d = (int) ceilf(next_pct); d <= (int) max_pwm; d++) {
+              if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { up = (float) d; break; }
+            }
+            if (delta_pct >= 0) {
+              next_pct = (up > 0.0f) ? up : ((dn > 0.0f) ? dn : max_pwm);
+            } else {
+              next_pct = (dn > 0.0f) ? dn : ((up > 0.0f) ? up : ${pwm_sleep_min}.0f);
+            }
+          }
+          id(g_want_run) = true;
+          id(g_target_pwm) = next_pct;
+          id(g_last_manual_pwm) = next_pct;
+          id(g_sleep_mode) = (next_pct <= ${pwm_sleep}.0f);
+          id(g_boost_start_ms) = (next_pct >= ${pwm_boost}.0f) ? (millis() ? millis() : 1UL) : 0;
+      - script.execute: save_user_state
+      - script.execute: sync_fan_entity
+      - script.execute: update_status_led
+
+  - id: sync_fan_entity
+    then:
+      - lambda: |-
+          auto *f = id(purifier_fan);
+          bool should_be_on = id(g_want_run) && (id(g_fsm_state) == 2 || id(g_fsm_state) == 3 || id(g_fsm_state) == 4);
+          int spd = (int) roundf(id(g_target_pwm));
+          if (spd < 1) spd = 1;
+          if (spd > 100) spd = 100;
+          const char *desired_preset = "";
+          if (should_be_on) {
+            if (id(g_bedtime_purge_start_ms) != 0) desired_preset = "Bedtime 15m";
+            else if (id(g_auto_mode)) desired_preset = "Auto";
+            else if (id(g_sleep_mode)) desired_preset = "Sleep";
+            else if (spd == ${pwm_low}) desired_preset = "Low";
+            else if (spd == ${pwm_mid}) desired_preset = "Mid";
+            else if (spd == ${pwm_high}) desired_preset = "High";
+            else if (spd == ${pwm_boost} && !id(g_rpm_cap_active_alarm)) desired_preset = "Boost";
+          }
+          auto cur_pm = f->get_preset_mode();
+          bool preset_diff = false;
+          if (!should_be_on) {
+            // FW-P0-1: Always clear lingering preset_mode_ when OFF so next-night reselection fires on_preset_set
+            preset_diff = !cur_pm.empty();
+          } else if (desired_preset[0] == '\0') {
+            preset_diff = !cur_pm.empty();
+          } else {
+            preset_diff = cur_pm.empty() || (std::string(cur_pm.c_str(), cur_pm.size()) != desired_preset);
+          }
+          if (f->state != should_be_on || (should_be_on && f->speed != spd) || preset_diff) {
+            id(g_syncing_fan) = true;
+            if (!should_be_on) {
+              // FW-P0-1: In ESPHome 2026.12.2, Fan::apply_preset_mode_ clears preset_mode_ when speed is set
+              // without preset_mode; this publishes state=false, clears preset_mode_, and resets last_preset!
+              int keep_spd = (f->speed >= 1 && f->speed <= 100) ? f->speed : (int) roundf(id(g_last_manual_pwm) >= ${pwm_sleep_min}.0f ? id(g_last_manual_pwm) : ${pwm_mid}.0f);
+              if (keep_spd < 1) keep_spd = 1;
+              if (keep_spd > 100) keep_spd = 100;
+              auto call = f->make_call();
+              call.set_state(false);
+              call.set_speed(keep_spd);
+              call.perform();
+            } else if (desired_preset[0] != '\0') {
+              f->state = true;
+              f->speed = spd;
+              auto call = f->make_call();
+              call.set_state(true);
+              call.set_preset_mode(desired_preset);
+              call.perform();  // Updates preset_mode_ and publishes state while preserving speed
+            } else {
+              auto call = f->make_call();
+              call.set_state(true);
+              call.set_speed(spd);  // Clears preset_mode_ per HA convention and publishes state
+              call.perform();
+            }
+            id(g_syncing_fan) = false;
+          }
+
+  - id: update_status_led
+    then:
+      - lambda: |-
+          auto call = id(status_ring).turn_on();
+          call.set_transition_length(150);
+          // Sleep mode -> LED completely OFF (0%), EXCEPT P2-1 dim 4% amber notice if sleep speed shifted up
+          if (id(g_fsm_state) == 3 && id(g_sleep_mode)) {
+            if (id(g_sleep_shifted_up)) {
+              call.set_brightness(0.04f);
+              call.set_rgb(1.0f, 0.55f, 0.0f);
+              call.perform();
+              return;
+            }
+            id(status_ring).turn_off().perform();
+            return;
+          }
+          // All brightness values strictly capped <= 0.20 (20%)
+          switch (id(g_fsm_state)) {
+            case 0:  // OFF
+              id(status_ring).turn_off().perform();
+              return;
+            case 1:  // INTERLOCK_OPEN -> Solid Amber
+              call.set_brightness(0.15f);
+              call.set_rgb(1.0f, 0.55f, 0.0f);
+              call.perform();
+              return;
+            case 2:  // STARTING -> Cyan
+              call.set_brightness(0.14f);
+              call.set_rgb(0.0f, 0.85f, 1.0f);
+              call.perform();
+              return;
+            case 3:  // RUNNING -> Bedtime Indigo / Green / Blue / Orange
+              call.set_brightness(0.16f);
+              if (id(g_bearing_fault_alarm) || id(g_filter_clog_alarm)) {
+                call.set_rgb(1.0f, 0.45f, 0.0f);
+              } else if (id(g_bedtime_purge_start_ms) != 0) {
+                call.set_brightness(0.12f);
+                call.set_rgb(0.20f, 0.35f, 1.0f);
+              } else if (id(g_auto_mode)) {
+                call.set_rgb(0.1f, 0.9f, 0.45f);
+              } else if (id(g_target_pwm) >= ${pwm_boost}.0f) {
+                call.set_rgb(0.55f, 0.35f, 1.0f);
+              } else {
+                call.set_rgb(0.2f, 0.75f, 1.0f);
+              }
+              call.perform();
+              return;
+            case 4:  // STALL_RETRY -> Yellow
+              call.set_brightness(0.18f);
+              call.set_rgb(1.0f, 0.85f, 0.0f);
+              call.perform();
+              return;
+            case 5:  // LOCKOUT -> Red (20% max)
+              call.set_brightness(0.20f);
+              call.set_rgb(1.0f, 0.05f, 0.05f);
+              call.perform();
+              return;
+            case 6:  // COASTING_DOWN (P1-8) -> Slow Amber breathing (wait 15s before lifting head)
+              call.set_transition_length(800);
+              call.set_brightness(id(g_coast_phase) ? 0.18f : 0.05f);
+              call.set_rgb(1.0f, 0.55f, 0.0f);
+              call.perform();
+              return;
+          }
+
+# -----------------------------------------------------------------------------
+# Core Deterministic Loops:
+#   1. 200ms (5Hz): 7-State Machine + <=15%/s Ramp + Fault/Lockout + Boost Timer + 15s Coast-Down
+#   2. 1000ms (1Hz): Auto PM2.5 + PMS 60s Watchdog + Dual-Var Health + Filter Life (1h Flash Flush)
+# -----------------------------------------------------------------------------
+interval:
+  - interval: 200ms
+    then:
+      - lambda: |-
+          const uint32_t raw_now = millis();
+          const uint32_t now = (raw_now == 0) ? 1UL : raw_now;
+          const bool ilock = id(interlock_closed).state;
+          const float rpm = id(fan_rpm).has_state() ? id(fan_rpm).state : NAN;
+          const float curr = id(motor_current).has_state() ? id(motor_current).state : 0.0f;
+          const float max_curr = ${fan_overcurrent_a}f;
+          const float ramp_step = 3.0f;  // 3.0% per 200ms == 15.0%/s nominal soft-start ramp rate
+          // FW-P1-4: Accelerated 6.0%/200ms (30%/s) step ONLY while crossing Band 1/2 toward the far side
+          auto pred_rpm_ramp = [&](float d) -> float {
+            if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
+              const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+              const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
+              int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+              float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
+              return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
+            }
+            return (d / 100.0f) * ${fan_rated_rpm}.0f;
+          };
+          auto is_crossing_band = [&](float cur_d, float tgt_d, bool up) -> bool {
+            const float b1_lo = ${avoid_rpm_min}.0f, b1_hi = ${avoid_rpm_max}.0f;
+            const float b2_lo = ${avoid2_rpm_min}.0f, b2_hi = ${avoid2_rpm_max}.0f;
+            const float r_est = pred_rpm_ramp(cur_d);
+            const float r_tgt = pred_rpm_ramp(tgt_d);
+            auto check_r = [&](float r_c) -> bool {
+              bool b1 = (b1_hi > b1_lo && b1_lo > 0.0f && r_c >= b1_lo && r_c <= b1_hi &&
+                         (up ? (r_tgt > b1_hi) : (r_tgt < b1_lo)));
+              bool b2 = (b2_hi > b2_lo && b2_lo > 0.0f && r_c >= b2_lo && r_c <= b2_hi &&
+                         (up ? (r_tgt > b2_hi) : (r_tgt < b2_lo)));
+              return b1 || b2;
+            };
+            return check_r(r_est) || (!isnan(rpm) && rpm > 100.0f && check_r(rpm));
+          };
+
+          auto record_fault_and_transition = [&](int reason) {
+            id(fan_pwm_out)->set_level(0.0f);
+            id(motor_power_sw).turn_off();
+            id(g_applied_pwm) = 0.0f;
+            id(g_cal_active) = false;
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_sleep_shifted_up) = false;
+            id(g_overspeed_since_ms) = 0;
+            id(g_rpm_cap_active_alarm) = false;
+            id(g_stall_since_ms) = 0;
+            id(g_overcurrent_since_ms) = 0;
+            id(g_last_fault_reason) = reason;
+            // Shift 3-slot ring & count faults within 10 minutes (600000 ms)
+            id(g_fault_ts)[0] = id(g_fault_ts)[1];
+            id(g_fault_ts)[1] = id(g_fault_ts)[2];
+            id(g_fault_ts)[2] = now;
+            int cnt = 0;
+            for (int i = 0; i < 3; i++) {
+              if (id(g_fault_ts)[i] != 0 && (now - id(g_fault_ts)[i]) <= 600000UL) cnt++;
+            }
+            id(g_fault_count_10m) = cnt;
+            if (cnt >= 3) {
+              id(g_fsm_state) = 5;  // LOCKOUT
+              id(g_want_run) = false;
+              id(g_saved_on) = false;
+              id(g_target_pwm) = 0.0f;
+              ESP_LOGW("safety", "LOCKOUT triggered (%d faults in 10m, reason=%d)", cnt, reason);
+            } else {
+              id(g_fsm_state) = 4;  // STALL_RETRY
+              ESP_LOGW("safety", "Fault reason=%d (%d/3 in 10m) -> STALL_RETRY cooldown", reason, cnt);
+            }
+            id(g_state_enter_ms) = now;
+          };
+
+          // 1. Hardware interlock preemption (highest priority except preserving LOCKOUT)
+          if (!ilock) {
+            id(fan_pwm_out)->set_level(0.0f);
+            id(motor_power_sw).turn_off();
+            id(g_applied_pwm) = 0.0f;
+            id(g_cal_active) = false;
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_sleep_shifted_up) = false;
+            id(g_overspeed_since_ms) = 0;
+            id(g_rpm_cap_active_alarm) = false;
+            id(g_want_run) = false;
+            id(g_stall_since_ms) = 0;
+            id(g_overcurrent_since_ms) = 0;
+            if (id(g_fsm_state) != 5 && id(g_fsm_state) != 1) {
+              id(g_fsm_state) = 1;  // INTERLOCK_OPEN
+              id(g_state_enter_ms) = now;
+            }
+            return;
+          }
+
+          // 2. Bedtime Purge 15-minute auto complete shutdown (0 dBA all night)
+          if (id(g_bedtime_purge_start_ms) != 0 && (id(g_fsm_state) == 2 || id(g_fsm_state) == 3) &&
+              (now - id(g_bedtime_purge_start_ms)) >= ${bedtime_purge_ms}UL) {
+            id(g_bedtime_purge_start_ms) = 0;
+            id(g_cal_active) = false;
+            id(g_overspeed_since_ms) = 0;
+            id(g_rpm_cap_active_alarm) = false;
+            id(g_want_run) = false;
+            id(g_saved_on) = false;
+            id(g_target_pwm) = 0.0f;
+            ESP_LOGW("fan", "Bedtime Purge 15m finished -> shutting down completely (0 dBA)");
+          }
+
+          // 2b. Boost 30-minute auto step-down to High
+          if (id(g_fsm_state) == 3 && id(g_boost_start_ms) != 0 && (now - id(g_boost_start_ms)) >= 1800000UL) {
+            id(g_boost_start_ms) = 0;
+            id(g_target_pwm) = ${pwm_high}.0f;
+            id(g_last_manual_pwm) = ${pwm_high}.0f;
+            id(g_saved_speed) = ${pwm_high}.0f;
+            ESP_LOGW("fan", "Boost 30min elapsed — stepping down to High (%s%%)", "${pwm_high}");
+          }
+
+          // 3. State Machine Dispatch
+          switch (id(g_fsm_state)) {
+            case 0: {  // OFF
+              id(fan_pwm_out)->set_level(0.0f);
+              id(motor_power_sw).turn_off();
+              id(g_applied_pwm) = 0.0f;
+              if (id(g_want_run) && id(g_target_pwm) >= ${pwm_sleep_min}.0f) {
+                id(motor_power_sw).turn_on();
+                id(g_fsm_state) = 2;  // STARTING
+                id(g_state_enter_ms) = now;
+                id(g_stall_since_ms) = 0;
+                id(g_overcurrent_since_ms) = 0;
+              }
+              break;
+            }
+            case 1: {  // INTERLOCK_OPEN (ilock is now true -> return to safe OFF)
+              id(fan_pwm_out)->set_level(0.0f);
+              id(motor_power_sw).turn_off();
+              id(g_applied_pwm) = 0.0f;
+              id(g_fsm_state) = 0;
+              id(g_state_enter_ms) = now;
+              break;
+            }
+            case 2: {  // STARTING (12s startup grace + <=15%/s ramp)
+              if (!id(g_want_run) || id(g_target_pwm) <= 0.0f) {
+                id(fan_pwm_out)->set_level(0.0f);
+                id(motor_power_sw).turn_off();
+                bool was_spinning = (id(g_applied_pwm) >= 10.0f);
+                id(g_applied_pwm) = 0.0f;
+                id(g_fsm_state) = was_spinning ? 6 : 0;  // P1-8 COASTING_DOWN if energized
+                id(g_state_enter_ms) = now;
+                break;
+              }
+              id(motor_power_sw).turn_on();
+              if (id(g_applied_pwm) < id(g_target_pwm)) {
+                float step_up = is_crossing_band(id(g_applied_pwm), id(g_target_pwm), true) ? 6.0f : ramp_step;
+                id(g_applied_pwm) = fminf(id(g_target_pwm), id(g_applied_pwm) + step_up);
+              } else if (id(g_applied_pwm) > id(g_target_pwm)) {
+                bool fast_overspeed = (!id(g_rpm_cap_unlocked) && !isnan(rpm) && rpm > 3500.0f);
+                float step_dn = (fast_overspeed || is_crossing_band(id(g_applied_pwm), id(g_target_pwm), false)) ? 6.0f : ramp_step;
+                id(g_applied_pwm) = fmaxf(id(g_target_pwm), id(g_applied_pwm) - step_dn);
+              }
+              id(fan_pwm_out)->set_level(id(g_applied_pwm) / 100.0f);
+
+              // Hard overcurrent check active even during startup (2s persistence)
+              if (curr > max_curr) {
+                if (id(g_overcurrent_since_ms) == 0) id(g_overcurrent_since_ms) = now;
+                if ((now - id(g_overcurrent_since_ms)) >= 2000UL) {
+                  record_fault_and_transition(2);
+                  break;
+                }
+              } else {
+                id(g_overcurrent_since_ms) = 0;
+              }
+
+              // 12s startup grace period expires (covers ramp + EC internal soft-start + 1s median(3))
+              if ((now - id(g_state_enter_ms)) >= 12000UL) {
+                if (!isnan(rpm) && rpm >= 250.0f) {
+                  id(g_fsm_state) = 3;  // RUNNING
+                  id(g_state_enter_ms) = now;
+                  id(g_stall_since_ms) = 0;
+                  id(g_steady_since_ms) = 0;
+                } else {
+                  // Failed to reach spin-up RPM after 12s -> treat as stall fault
+                  record_fault_and_transition(1);
+                }
+              }
+              break;
+            }
+            case 3: {  // RUNNING
+              if (!id(g_want_run) || id(g_target_pwm) <= 0.0f) {
+                id(fan_pwm_out)->set_level(0.0f);
+                id(motor_power_sw).turn_off();
+                id(g_applied_pwm) = 0.0f;
+                id(g_fsm_state) = 6;  // P1-8: 15s COASTING_DOWN safety countdown
+                id(g_state_enter_ms) = now;
+                ESP_LOGW("safety", "Shutting down -> COASTING_DOWN (wait 15s before lifting head)");
+                break;
+              }
+              id(motor_power_sw).turn_on();
+              if (id(g_applied_pwm) < id(g_target_pwm)) {
+                float step_up = is_crossing_band(id(g_applied_pwm), id(g_target_pwm), true) ? 6.0f : ramp_step;
+                id(g_applied_pwm) = fminf(id(g_target_pwm), id(g_applied_pwm) + step_up);
+              } else if (id(g_applied_pwm) > id(g_target_pwm)) {
+                bool fast_overspeed = (!id(g_rpm_cap_unlocked) && !isnan(rpm) && rpm > 3500.0f);
+                float step_dn = (fast_overspeed || is_crossing_band(id(g_applied_pwm), id(g_target_pwm), false)) ? 6.0f : ramp_step;
+                id(g_applied_pwm) = fmaxf(id(g_target_pwm), id(g_applied_pwm) - step_dn);
+              }
+              id(fan_pwm_out)->set_level(id(g_applied_pwm) / 100.0f);
+
+              // Overcurrent check: > max_curr for 2s
+              if (curr > max_curr) {
+                if (id(g_overcurrent_since_ms) == 0) id(g_overcurrent_since_ms) = now;
+                if ((now - id(g_overcurrent_since_ms)) >= 2000UL) {
+                  record_fault_and_transition(2);
+                  break;
+                }
+              } else {
+                id(g_overcurrent_since_ms) = 0;
+              }
+
+              // Stall / FG disconnect check: RPM < 250 (or NaN) for 5s
+              if (id(g_applied_pwm) >= 15.0f && (isnan(rpm) || rpm < 250.0f)) {
+                if (id(g_stall_since_ms) == 0) id(g_stall_since_ms) = now;
+                if ((now - id(g_stall_since_ms)) >= 5000UL) {
+                  record_fault_and_transition(1);
+                  break;
+                }
+              } else {
+                id(g_stall_since_ms) = 0;
+              }
+              break;
+            }
+            case 4: {  // STALL_RETRY (5s power-off cooldown before retry)
+              id(fan_pwm_out)->set_level(0.0f);
+              id(motor_power_sw).turn_off();
+              id(g_applied_pwm) = 0.0f;
+              if (!id(g_want_run)) {
+                id(g_fsm_state) = 0;
+                id(g_state_enter_ms) = now;
+              } else if ((now - id(g_state_enter_ms)) >= 5000UL) {
+                id(motor_power_sw).turn_on();
+                id(g_fsm_state) = 2;  // Retry STARTING
+                id(g_state_enter_ms) = now;
+              }
+              break;
+            }
+            case 5: {  // LOCKOUT (latched until explicit 3s long press or HA unlock)
+              id(fan_pwm_out)->set_level(0.0f);
+              id(motor_power_sw).turn_off();
+              id(g_applied_pwm) = 0.0f;
+              id(g_want_run) = false;
+              break;
+            }
+            case 6: {  // COASTING_DOWN (P1-8: 15s inertial spindown safety warning)
+              id(fan_pwm_out)->set_level(0.0f);
+              id(motor_power_sw).turn_off();
+              id(g_applied_pwm) = 0.0f;
+              if (id(g_want_run) && id(g_target_pwm) >= ${pwm_sleep_min}.0f) {
+                id(motor_power_sw).turn_on();
+                id(g_fsm_state) = 2;  // User restarted during coast-down
+                id(g_state_enter_ms) = now;
+              } else if ((now - id(g_state_enter_ms)) >= ${coast_down_ms}UL) {
+                id(g_fsm_state) = 0;  // Safe OFF (impeller stopped)
+                id(g_state_enter_ms) = now;
+              }
+              break;
+            }
+          }
+
+  - interval: 1s
+    then:
+      - lambda: |-
+          const uint32_t raw_now = millis();
+          const uint32_t now = (raw_now == 0) ? 1UL : raw_now;
+
+          // Toggle 1Hz breathing phase for COASTING_DOWN Amber LED
+          if (id(g_fsm_state) == 6) {
+            id(g_coast_phase) = !id(g_coast_phase);
+          } else {
+            id(g_coast_phase) = false;
+          }
+
+          // Prune expired (>10 min) fault timestamps to prevent 49.7-day uint32_t millis() wraparound false hits
+          {
+            int active_faults = 0;
+            for (int i = 0; i < 3; i++) {
+              if (id(g_fault_ts)[i] != 0) {
+                if ((now - id(g_fault_ts)[i]) > 600000UL) {
+                  id(g_fault_ts)[i] = 0;
+                } else {
+                  active_faults++;
+                }
+              }
+            }
+            if (id(g_fsm_state) != 5) {
+              id(g_fault_count_10m) = active_faults;
+            }
+          }
+
+          // 1. PMS5003 60s watchdog & Auto Mode hysteresis
+          bool pms_timed_out = false;
+          if (id(g_pms_ever_seen)) {
+            pms_timed_out = (now - id(g_last_pms_ms)) > 60000UL;
+          } else {
+            pms_timed_out = (now - id(g_boot_ms)) > 60000UL;
+          }
+          if (pms_timed_out) {
+            id(g_pms_offline_flag) = true;
+            if (id(g_auto_mode)) {
+              id(g_auto_mode) = false;
+              if (id(g_target_pwm) < ${pwm_sleep_min}.0f) id(g_target_pwm) = ${pwm_low}.0f;
+              id(g_last_manual_pwm) = id(g_target_pwm);
+              id(g_saved_mode) = 0;
+              id(g_saved_speed) = id(g_target_pwm);
+              ESP_LOGW("pms", "PMS5003 silent >60s — falling back from Auto to Manual");
+            }
+          } else if (id(g_auto_mode) && id(pm25_sensor).has_state() && !id(g_cal_active)) {
+            float pm = id(pm25_sensor).state;
+            int tier = id(g_auto_tier);
+            // Hysteresis (+/- 3 ug/m3) prevents rapid speed hunting
+            if (tier == 0 && pm > 15.0f) tier = 1;
+            else if (tier == 1) { if (pm < 9.0f) tier = 0; else if (pm > 38.0f) tier = 2; }
+            else if (tier == 2) { if (pm < 32.0f) tier = 1; else if (pm > 78.0f) tier = 3; }
+            else if (tier == 3 && pm < 72.0f) tier = 2;
+            id(g_auto_tier) = tier;
+            // P2-2: Reset closed-loop FG nudge ONLY when PM2.5 tier actually changes (eliminates 1s vs 3s tug-of-war!)
+            if (tier != id(g_auto_last_tier)) {
+              id(g_auto_last_tier) = tier;
+              id(g_auto_fg_nudge_pct) = 0.0f;
+            }
+            const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : ${pwm_boost}.0f;
+            const float tier_pwm[4] = {${pwm_sleep}.0f, ${pwm_low}.0f, ${pwm_mid}.0f, ${pwm_high}.0f};
+            float auto_pct = tier_pwm[tier];
+            auto pred_rpm = [&](float d) -> float {
+              if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
+                const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+                const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
+                int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+                float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
+                return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
+              }
+              return (d / 100.0f) * ${fan_rated_rpm}.0f;
+            };
+            auto in_avoid_band = [&](float r, float margin) -> bool {
+              const float b1_lo = ${avoid_rpm_min}.0f, b1_hi = ${avoid_rpm_max}.0f;
+              const float b2_lo = ${avoid2_rpm_min}.0f, b2_hi = ${avoid2_rpm_max}.0f;
+              bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
+              bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
+              return in1 || in2;
+            };
+            if (in_avoid_band(pred_rpm(auto_pct), 0.0f)) {
+              float dn = -1.0f, up = -1.0f;
+              for (int d = (int) floorf(auto_pct); d >= ${pwm_sleep_min}; d--) {
+                if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
+              }
+              for (int d = (int) ceilf(auto_pct); d <= (int) max_pwm; d++) {
+                if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { up = (float) d; break; }
+              }
+              if (dn > 0.0f && up > 0.0f) auto_pct = ((auto_pct - dn) <= (up - auto_pct)) ? dn : up;
+              else if (up > 0.0f) auto_pct = up;
+              else if (dn > 0.0f) auto_pct = dn;
+            }
+            auto_pct = fmaxf(${pwm_sleep_min}.0f, fminf(max_pwm, auto_pct + id(g_auto_fg_nudge_pct)));
+            id(g_target_pwm) = auto_pct;
+            id(g_sleep_mode) = false;
+          }
+
+          // 1b. R2-P1-3 + P2-1 + P2-2 + P1-5 + v5.2 Dual-Band Real-Time FG RPM Closed-Loop Resonance Escape
+          // Monitors BOTH Band 1 [avoid_rpm_min, avoid_rpm_max] and Band 2 [avoid2_rpm_min, avoid2_rpm_max]:
+          //   - In Sleep mode: tries downward first down to pwm_sleep_min (17%) so drift into Band 2 drops cleanly
+          //     back to ~1100 RPM and drift into Band 1 tries 17..24% first before shifting upward!
+          //   - Low-RPM stall guard: if Sleep probe below pwm_sleep slows to 100..350 RPM, abort & shift UP!
+          //   - In Auto mode: accumulates into g_auto_fg_nudge_pct so 1s Auto loop never overwrites it!
+          {
+            const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : ${pwm_boost}.0f;
+            auto in_avoid_band = [&](float r) -> bool {
+              const float b1_lo = ${avoid_rpm_min}.0f, b1_hi = ${avoid_rpm_max}.0f;
+              const float b2_lo = ${avoid2_rpm_min}.0f, b2_hi = ${avoid2_rpm_max}.0f;
+              bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= b1_lo && r <= b1_hi);
+              bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= b2_lo && r <= b2_hi);
+              return in1 || in2;
+            };
+            if (!id(g_cal_active) && id(g_fsm_state) == 3 && id(fan_rpm).has_state()) {
+              float r_meas = id(fan_rpm).state;
+              // P1-5 low-RPM stall guard while probing Sleep below nominal pwm_sleep
+              if (id(g_sleep_mode) && !id(g_sleep_shifted_up) && id(g_applied_pwm) < ${pwm_sleep}.0f &&
+                  !isnan(r_meas) && r_meas >= 100.0f && r_meas < 350.0f) {
+                id(g_last_step_dir) = 1;
+                id(g_sleep_shifted_up) = true;
+                float safe_up = fminf(max_pwm, ${pwm_sleep}.0f + 3.0f);
+                id(g_target_pwm) = safe_up;
+                id(g_last_manual_pwm) = safe_up;
+                id(g_res_dwell_since_ms) = 0;
+                ESP_LOGW("safety", "P1-5 Sleep probe low RPM (%.0f < 350) -> aborting downward probe, shifting UP to %.0f%%",
+                         r_meas, safe_up);
+              } else if (fabsf(id(g_applied_pwm) - id(g_target_pwm)) <= 1.0f &&
+                         !isnan(r_meas) && in_avoid_band(r_meas)) {
+                if (id(g_res_dwell_since_ms) == 0) id(g_res_dwell_since_ms) = now;
+                if ((now - id(g_res_dwell_since_ms)) >= 3000UL) {
+                  const float floor_pwm = id(g_sleep_mode) ? ${pwm_sleep_min}.0f : ${pwm_sleep}.0f;
+                  float step = (id(g_last_step_dir) >= 0) ? 3.0f : -3.0f;
+                  if (id(g_sleep_mode) && !id(g_sleep_shifted_up)) {
+                    step = -3.0f;  // P2-1: always attempt quieter downward escape first in Sleep
+                  }
+                  float nudged = id(g_target_pwm) + step;
+                  if (step < 0.0f && nudged < floor_pwm) {
+                    if (id(g_target_pwm) > floor_pwm + 0.5f) {
+                      // P1-5: clamp to floor_pwm (17%) so we ACTUALLY try 17% before reversing!
+                      nudged = floor_pwm;
+                    } else {
+                      id(g_last_step_dir) = 1;
+                      if (id(g_sleep_mode)) {
+                        nudged = fminf(max_pwm, fmaxf(id(g_target_pwm), ${pwm_sleep}.0f) + 3.0f);
+                        id(g_sleep_shifted_up) = true;
+                        ESP_LOGW("safety", "P2-1 Sleep floor %.0f%% tested & still in band -> shifting Sleep UP to %.0f%% (LED notice)",
+                                 floor_pwm, nudged);
+                      } else {
+                        nudged = fminf(max_pwm, id(g_target_pwm) + 3.0f);
+                      }
+                    }
+                  } else if (step > 0.0f && nudged > max_pwm) {
+                    if (id(g_target_pwm) < max_pwm - 0.5f) {
+                      nudged = max_pwm;
+                    } else {
+                      id(g_last_step_dir) = -1;
+                      nudged = fmaxf(floor_pwm, id(g_target_pwm) - 3.0f);
+                    }
+                  }
+                  float applied_delta = nudged - id(g_target_pwm);
+                  id(g_target_pwm) = nudged;
+                  if (id(g_auto_mode)) {
+                    id(g_auto_fg_nudge_pct) += applied_delta;
+                  } else {
+                    id(g_last_manual_pwm) = nudged;
+                  }
+                  id(g_res_dwell_since_ms) = 0;
+                  ESP_LOGW("safety", "FG %.0f RPM in dual resonance band >=3s -> nudging PWM to %.0f%%",
+                           r_meas, nudged);
+                }
+              } else {
+                id(g_res_dwell_since_ms) = 0;
+              }
+            } else {
+              id(g_res_dwell_since_ms) = 0;
+            }
+          }
+
+          // 1c. v5.2 Closed-Loop Modal Safety Speed Cap (<= 3350 RPM, FW-P1-3 cal anti-loop + FW-P1-5 fast convergence)
+          // Active in BOTH STARTING and RUNNING (and during calibration!) until sw_unlock_rpm_cap is turned ON.
+          // - 3350 < RPM <= 3500: 1000ms debounce (tightened from 2000ms)
+          // - RPM > 3500: 0ms immediate pullback + -6.0%/200ms (-30%/s) fast ramp down in 200ms loop
+          {
+            if (!id(g_rpm_cap_unlocked) &&
+                (id(g_fsm_state) == 2 || id(g_fsm_state) == 3) && id(fan_rpm).has_state()) {
+              float r_meas = id(fan_rpm).state;
+              if (!isnan(r_meas) && r_meas > ${fan_max_safe_rpm}.0f) {
+                if (id(g_overspeed_since_ms) == 0) id(g_overspeed_since_ms) = now;
+                const uint32_t overspeed_debounce_ms = (r_meas > 3500.0f) ? 0UL : 1000UL;
+                if ((now - id(g_overspeed_since_ms)) >= overspeed_debounce_ms) {
+                  float excess_pct = ceilf((r_meas - ${fan_max_safe_rpm}.0f) / (${fan_rated_rpm}.0f / 100.0f));
+                  float step_dn = fmaxf(2.0f, fminf(10.0f, excess_pct + 1.0f));
+                  float base_cap = fminf(id(g_target_pwm), id(g_applied_pwm));
+                  float capped = fmaxf(${pwm_sleep_min}.0f, base_cap - step_dn);
+                  if (id(g_cal_active)) {
+                    // FW-P1-3: Only trim cal_top_pwm at step 3 (>76%); abort calibration safely on step 0-2 or <=76% overspeed!
+                    if (id(g_cal_step) == 3 && id(g_cal_top_pwm) > 76.0f) {
+                      id(g_cal_top_pwm) = fmaxf(76.0f, fminf(id(g_cal_top_pwm) - 1.0f, capped));
+                      id(g_target_pwm) = id(g_cal_top_pwm);
+                      id(g_cal_step_start_ms) = 0;
+                      ESP_LOGW("safety", "Modal cap (cal step 3): FG %.0f > %d RPM -> trimming cal_top_pwm to %.0f%%",
+                               r_meas, ${fan_max_safe_rpm}, id(g_cal_top_pwm));
+                    } else if (id(g_cal_step) == 3 && id(g_applied_pwm) > 76.5f) {
+                      // Waiting for applied_pwm to finish ramping down to 76% floor before judging abort
+                      id(g_target_pwm) = 76.0f;
+                      id(g_cal_step_start_ms) = 0;
+                    } else {
+                      id(g_cal_active) = false;
+                      id(g_cal_step_start_ms) = 0;
+                      id(g_target_pwm) = fminf(${pwm_mid}.0f, capped);
+                      id(g_last_manual_pwm) = id(g_target_pwm);
+                      ESP_LOGE("safety", "Modal cap ABORTED calibration: FG %.0f > %d RPM at step=%d (top=%.0f%%); dropping to %.0f%%",
+                               r_meas, ${fan_max_safe_rpm}, id(g_cal_step), id(g_cal_top_pwm), id(g_target_pwm));
+                    }
+                  } else {
+                    float delta = capped - id(g_target_pwm);
+                    id(g_target_pwm) = capped;
+                    if (id(g_auto_mode)) {
+                      id(g_auto_fg_nudge_pct) += delta;
+                    } else if (id(g_bedtime_purge_start_ms) == 0) {
+                      id(g_last_manual_pwm) = capped;
+                    }
+                    ESP_LOGW("safety", "Modal cap: FG %.0f > %d RPM (%ums) -> throttling PWM by -%.0f%% to %.0f%%",
+                             r_meas, ${fan_max_safe_rpm}, (unsigned) overspeed_debounce_ms, step_dn, id(g_target_pwm));
+                  }
+                  id(g_rpm_cap_active_alarm) = true;
+                  id(g_overspeed_since_ms) = 0;
+                }
+              } else {
+                id(g_overspeed_since_ms) = 0;
+              }
+            } else {
+              id(g_overspeed_since_ms) = 0;
+            }
+          }
+
+          // 2. Weighted filter life accumulator (RAM every 1s; Flash commit ONLY every 3600s!)
+          if (id(g_fsm_state) == 3 && id(g_applied_pwm) > 0.0f) {
+            id(g_filter_weighted_sec_ram) += (id(g_applied_pwm) / 100.0f);
+          }
+          if (id(g_filter_last_flush_ms) == 0) id(g_filter_last_flush_ms) = now;
+          if ((now - id(g_filter_last_flush_ms)) >= 3600000UL) {
+            id(g_filter_last_flush_ms) = now;
+            if (id(g_filter_weighted_sec_ram) > 0.0f) {
+              id(g_filter_weighted_hours) += (id(g_filter_weighted_sec_ram) / 3600.0f);
+              id(g_filter_weighted_sec_ram) = 0.0f;
+            }
+          }
+
+          // 3. 4-Point Baseline Calibration (30/50/70/84% when locked, 30/50/70/90% when unlocked; 20s hold)
+          const float cal_pts[4] = {30.0f, 50.0f, 70.0f, id(g_cal_top_pwm)};
+          if (id(g_cal_active) && id(g_fsm_state) == 3) {
+            float target = cal_pts[id(g_cal_step)];
+            id(g_target_pwm) = target;
+            if (fabsf(id(g_applied_pwm) - target) <= 0.5f) {
+              if (id(g_cal_step_start_ms) == 0) {
+                id(g_cal_step_start_ms) = now;
+                id(g_cal_sum_p) = 0.0f;
+                id(g_cal_sum_rpm) = 0.0f;
+                id(g_cal_samples) = 0;
+              }
+              uint32_t elapsed = now - id(g_cal_step_start_ms);
+              // Average final 10s of the 20s steady hold
+              if (elapsed >= 10000UL && id(motor_power).has_state() && id(fan_rpm).has_state()) {
+                id(g_cal_sum_p) += id(motor_power).state;
+                id(g_cal_sum_rpm) += id(fan_rpm).state;
+                id(g_cal_samples) += 1;
+              }
+              if (elapsed >= 20000UL && id(g_cal_samples) > 0) {
+                id(g_base_power)[id(g_cal_step)] = id(g_cal_sum_p) / id(g_cal_samples);
+                id(g_base_rpm)[id(g_cal_step)] = id(g_cal_sum_rpm) / id(g_cal_samples);
+                id(g_cal_step) += 1;
+                id(g_cal_step_start_ms) = 0;
+                if (id(g_cal_step) >= 4) {
+                  id(g_base_top_pwm) = id(g_cal_top_pwm);
+                  id(g_base_valid) = true;
+                  id(g_cal_active) = false;
+                  id(g_target_pwm) = ${pwm_mid}.0f;
+                  ESP_LOGW("cal", "4-point baseline calibration complete (top=%.0f%%)", id(g_base_top_pwm));
+                }
+              }
+            }
+          }
+
+          // 4. Dual-Variable Health Monitor (30s steady gate -> 10min persistence; strictly inside [30%, g_base_top_pwm])
+          const float hm_top = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+          const float hm_pts[4] = {30.0f, 50.0f, 70.0f, hm_top};
+          if (!id(g_cal_active) && id(g_base_valid) && id(g_fsm_state) == 3 &&
+              fabsf(id(g_applied_pwm) - id(g_target_pwm)) <= 1.0f &&
+              id(g_applied_pwm) >= 30.0f && id(g_applied_pwm) <= hm_top &&
+              id(motor_power).has_state() && id(fan_rpm).has_state()) {
+            if (id(g_steady_since_ms) == 0) id(g_steady_since_ms) = now;
+            if ((now - id(g_steady_since_ms)) >= 30000UL) {
+              float d = id(g_applied_pwm);
+              // Piecewise linear interpolation across [30, 50, 70, hm_top]
+              int seg = (d < 50.0f) ? 0 : ((d < 70.0f) ? 1 : 2);
+              float t = (d - hm_pts[seg]) / (hm_pts[seg + 1] - hm_pts[seg]);
+              if (t < 0.0f) t = 0.0f;
+              if (t > 1.0f) t = 1.0f;
+              // Fan affinity-law interpolation: cbrt(P) is linear with duty, RPM is linear with duty
+              float p0_c = cbrtf(fmaxf(0.0f, id(g_base_power)[seg]));
+              float p1_c = cbrtf(fmaxf(0.0f, id(g_base_power)[seg + 1]));
+              float p_c = p0_c + t * (p1_c - p0_c);
+              float p_exp = p_c * p_c * p_c;
+              float r_exp = id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]);
+              float p_now = id(motor_power).state;
+              float r_now = id(fan_rpm).state;
+
+              if (p_exp > 1.0f && r_exp > 100.0f) {
+                // Backward-curved centrifugal fan (FLH175P-DC24V A2 Sim 1 note):
+                // Flat shaft power curve changes only -1.7%..+1.8% from x1 to x2 filter loading;
+                // power-drop clog threshold (${clog_power_drop_ratio}) only flags heavy x3+ clogging.
+                // Cross-check with PM2.5 decay rate & weighted filter life after baseline calibration.
+                if (p_now < p_exp * ${clog_power_drop_ratio}f) {
+                  if (id(g_clog_since_ms) == 0) id(g_clog_since_ms) = now;
+                  if ((now - id(g_clog_since_ms)) >= 600000UL) id(g_filter_clog_alarm) = true;
+                } else {
+                  id(g_clog_since_ms) = 0;
+                  id(g_filter_clog_alarm) = false;
+                }
+                // Bearing drag fault: power rises >10% AND RPM drops >5%
+                if (p_now > p_exp * ${bearing_power_rise_ratio}f && r_now < r_exp * ${bearing_rpm_drop_ratio}f) {
+                  if (id(g_bearing_since_ms) == 0) id(g_bearing_since_ms) = now;
+                  if ((now - id(g_bearing_since_ms)) >= 600000UL) id(g_bearing_fault_alarm) = true;
+                } else {
+                  id(g_bearing_since_ms) = 0;
+                  id(g_bearing_fault_alarm) = false;
+                }
+              }
+            }
+          } else {
+            id(g_steady_since_ms) = 0;
+            id(g_clog_since_ms) = 0;
+            id(g_bearing_since_ms) = 0;
+          }
+      - script.execute: sync_fan_entity
+      - script.execute: update_status_led

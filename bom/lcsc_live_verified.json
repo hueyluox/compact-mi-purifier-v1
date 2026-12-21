@@ -1,0 +1,1336 @@
+{
+  "meta": {
+    "verified_at": "2026-12-21",
+    "source": "立创商城 szlcsc.com + 嘉立创SMT jlc-smt.com/help_document/id/4025.html（已登录立创商城常规账户实时抓取（账户号已脱敏），零修改购物车/零下单）",
+    "currency": "CNY",
+    "tax_included": true,
+    "shipping_and_coupons": {
+      "carriers": [
+        "顺丰快递",
+        "EMS快递",
+        "京东快递"
+      ],
+      "payment_modes": [
+        "线上支付运费",
+        "顺丰运费到付"
+      ],
+      "free_shipping_and_vouchers": [
+        "商品页普遍可领取「9元运费券」（例如大部分基础/扩展库自营料均带“运 9元运费券”标签），单笔订单运费券可与品牌/品类/单品商品券叠加使用。",
+        "立创商城常态化小额满额包邮活动门槛通常为实付满 9.9 元（视活动与快递渠道而定，标准顺丰通常需运费券抵扣，常规国内首重约 ¥8–¥12）。",
+        "PLUS 会员（实测 PLUS 账户）可享月度运费券与大额免邮券；部分品牌还自带满减品牌券（如 XBLW/FOSAN/GOODWORK 满16-15、R+O/YLPTEC 满21-20、FOJAN 满20-15、Hongda 满30-15，同订单最多叠加5张不同品牌券）。",
+        "本单立创散料商品小计约 ¥85–¥115（不含运费），使用 9 元运费券或普通包邮快递后，实付运费预计 ¥0–¥8（无券直发顺丰约 ¥10–¥12）。"
+      ]
+    },
+    "jlc_smt_2026_official_rules": {
+      "source_url": "https://www.jlc-smt.com/help_document/id/4025.html",
+      "economy_smt_min_size_mm": "10x10 (50x70mm 2层板直接支持经济型单板贴片，无需拼板；标准型最小 70x70mm)",
+      "economy_smt_sides": "仅支持单面贴片",
+      "pcb_5x7cm_2layer_5pcs_cny": {
+        "with_monthly_free_coupon": 0.0,
+        "regular_price": 20.0,
+        "shipping_estimate": 10.0
+      },
+      "engineering_fee_cny": 50.0,
+      "stencil_fee_cny": 0.0,
+      "nitrogen_reflow_fee_cny_formula": "5元/单 + 0.1元/片 (2片=5.2元，5片=5.5元)",
+      "smd_pad_fee_cny_per_pad": 0.01,
+      "tht_engineering_fee_cny": 20.0,
+      "tht_pad_fee_cny_per_pad": 0.1,
+      "basic_library_feeder_fee_cny_per_sku": 0.0,
+      "extended_library_feeder_fee_cny_per_sku": 20.0,
+      "extended_library_feeder_fee_cap_cny": 800.0,
+      "standard_smt_reference": "工程费150元/面 + 钢网50元/面 + 焊点0.01元/点 + 扩展库上料8元/种（扩展库>12种时标准型总价反而可能低于经济型）",
+      "packing_and_aoi_fee_cny": 0.0
+    }
+  },
+  "items": [
+    {
+      "group_no": 1,
+      "ref_des": "U1",
+      "role": "24V→5V/1A 宽压非隔离降压模块（≥60V耐压）",
+      "orig_bom_part": "K78U05-1000R3 (原BOM估 ¥16.50)",
+      "lcsc_code": "C19269822",
+      "mpn": "K78U05-1000R3",
+      "brand": "MORNSUN(金升阳)",
+      "package": "SIP-3",
+      "key_specs": "Vin 9V~75V, Vout 5V/1A, 效率 92%, 隔离=否",
+      "stock": "6",
+      "stock_status": "现货最快4小时发货（库存极紧，仅剩6颗！弯脚版 C19269823 现货为0需订货）",
+      "smt_library": "扩展库",
+      "moq": 1,
+      "unit_price_moq": 34.76,
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 34.76
+        },
+        {
+          "qty": 10,
+          "price": 29.86
+        },
+        {
+          "qty": 40,
+          "price": 26.88
+        }
+      ],
+      "buy_qty": 1,
+      "actual_subtotal_cny": 34.76,
+      "orig_bom_subtotal_cny": 16.5,
+      "replaced_orig_bom": false,
+      "alert": "严重偏价+低库存预警！实价 ¥34.76 比原 BOM 估价 ¥16.50 贵 ¥18.26，且现货仅剩 6 颗（原 BOM 极可能误看成 500mA 版 K78U05-500R3 的 ¥17.48）。",
+      "alternatives": [
+        {
+          "lcsc_code": "C53285541",
+          "mpn": "H78U05-1000",
+          "brand": "WIER(微尔)",
+          "package": "SIP,11.5x9mm",
+          "specs": "Vin 9V~75V, 5V/1A, 效率84%",
+          "stock": "3",
+          "moq": 1,
+          "unit_price": 35.91,
+          "subtotal": 35.91,
+          "smt_library": "扩展库",
+          "verdict": "Pin-to-Pin 备选模块，但库存更少（仅3颗）且更贵"
+        },
+        {
+          "lcsc_code": "C42163234",
+          "mpn": "URB4805YMD-6WR3",
+          "brand": "EVISUN(易成)",
+          "package": "插件,25.4x25.4mm",
+          "specs": "Vin 18V~75V, 5V/1.2A (6W) 隔离模块, 效率84%",
+          "stock": "27",
+          "moq": 1,
+          "unit_price": 25.97,
+          "subtotal": 25.97,
+          "smt_library": "无(直插)",
+          "verdict": "现货27颗、比K78U05便宜¥8.79且带隔离，但25.4×25.4mm大封装需改版"
+        },
+        {
+          "lcsc_code": "C51800",
+          "mpn": "TPS54260DGQR",
+          "brand": "TI(德州仪器)",
+          "package": "MSOP-10-EP",
+          "specs": "Vin 3.5V~60V, 2.5A 降压芯片（外围需电感/续流/反馈约¥3）",
+          "stock": "11K+",
+          "moq": 1,
+          "unit_price": 7.42,
+          "subtotal": 7.42,
+          "smt_library": "扩展库",
+          "verdict": "【PCB/SMT 强推替代】TI原厂爆款现货11K+，整套降压BOM约¥10，比K78U05立省¥24+且彻底消除断货风险"
+        },
+        {
+          "lcsc_code": "C18197847",
+          "mpn": "LM2596HVS-5.0",
+          "brand": "TECH PUBLIC(台舟)",
+          "package": "TO-263-5L",
+          "specs": "Vin 4.5V~60V, 固定5V/3A（同款拓电 C42421953 ¥3.26 库存972；友台 C347445 57V/3A ¥7.36 库存5575）",
+          "stock": "335",
+          "moq": 1,
+          "unit_price": 6.21,
+          "subtotal": 6.21,
+          "smt_library": "扩展库",
+          "verdict": "【手焊友好/固定5V芯片替代】大封装易焊、无需分压电阻、3A电流裕度极大"
+        },
+        {
+          "lcsc_code": "C404013",
+          "mpn": "MP9486AGN-Z",
+          "brand": "MPS(芯源)",
+          "package": "SOIC-8-EP",
+          "specs": "Vin 4.5V~100V, 1A 降压芯片",
+          "stock": "1888",
+          "moq": 1,
+          "unit_price": 12.67,
+          "subtotal": 12.67,
+          "smt_library": "扩展库",
+          "verdict": "100V超高耐压备选芯片，适合SMT"
+        },
+        {
+          "lcsc_code": "C73013",
+          "mpn": "XL7015E1",
+          "brand": "XLSEMI(芯龙)",
+          "package": "TO-252-5",
+          "specs": "Vin 5V~80V, 0.8A 降压芯片",
+          "stock": "36K+",
+          "moq": 1,
+          "unit_price": 3.12,
+          "subtotal": 3.12,
+          "smt_library": "扩展库",
+          "verdict": "最便宜80V芯片，但最大0.8A相对ESP32 Wi-Fi 0.65A突发峰值余量偏紧"
+        },
+        {
+          "lcsc_code": "C2840498",
+          "mpn": "K78U05-500R3",
+          "brand": "MORNSUN(金升阳)",
+          "package": "SIP,11.5x9mm",
+          "specs": "Vin 9V~90V, 5V/0.5A, 效率87%",
+          "stock": "60",
+          "moq": 1,
+          "unit_price": 17.48,
+          "subtotal": 17.48,
+          "smt_library": "扩展库",
+          "verdict": "【不推荐】仅500mA输出，低于逻辑支路突发峰值~0.65A，易致ESP32 Wi-Fi发射复位"
+        },
+        {
+          "lcsc_code": "C132362",
+          "mpn": "K7805M-1000R3 (及 K7805-1000R3 C2992391/C111280)",
+          "brand": "MORNSUN/YLPTEC",
+          "package": "SIP-3",
+          "specs": "实查输入仅 7V~36V / 8V~36V，5V/1A",
+          "stock": "3589 / 18K+",
+          "moq": 1,
+          "unit_price": 15.64,
+          "subtotal": 15.64,
+          "smt_library": "扩展库",
+          "verdict": "【严禁替代！】最大输入36V < SMBJ28A钳位电压45.4V，浪涌下会击穿"
+        }
+      ]
+    },
+    {
+      "group_no": 2,
+      "ref_des": "Q1/Q2",
+      "role": "P沟道功率MOSFET (-60V 防反接+高边软启动，2用1备)",
+      "orig_bom_part": "AOD409 (C22451434，原BOM估 3颗 ¥3.60)",
+      "lcsc_code": "C22451434",
+      "mpn": "AOD409(XBLW)",
+      "brand": "XBLW(芯伯乐)",
+      "package": "TO-252-2L",
+      "key_specs": "-60V / -50A P-MOS",
+      "stock": "2365",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 5,
+      "unit_price_moq": 1.82856,
+      "price_tiers": [
+        {
+          "qty": 5,
+          "price": 1.82856
+        },
+        {
+          "qty": 50,
+          "price": 1.44552
+        }
+      ],
+      "buy_qty": 5,
+      "actual_subtotal_cny": 9.14,
+      "orig_bom_subtotal_cny": 3.6,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C36220",
+      "recommended_mpn": "AOD409",
+      "recommended_brand": "AOS(万代原厂)",
+      "recommended_package": "TO-252-2(DPAK)",
+      "recommended_stock": "313K+",
+      "recommended_moq": 1,
+      "recommended_buy_qty": 3,
+      "recommended_unit_price": 2.66,
+      "recommended_subtotal_cny": 7.98,
+      "alert": "原BOM的 C22451434 实为国产芯伯乐且 MOQ=5 (¥9.14)；反而是 AOS 原厂 AOD409 (C36220) MOQ=1、买 3 颗仅 ¥7.98 且现货 313K+，原厂更便宜！",
+      "alternatives": [
+        {
+          "lcsc_code": "C36220",
+          "mpn": "AOD409",
+          "brand": "AOS",
+          "package": "TO-252-2(DPAK)",
+          "specs": "-60V/-26A, ≤40mΩ",
+          "stock": "313K+",
+          "moq": 1,
+          "unit_price": 2.66,
+          "subtotal": 7.98,
+          "smt_library": "扩展库",
+          "verdict": "【强烈推荐】AOS原厂真品，MOQ=1，买3颗实付¥7.98，比芯伯乐MOQ=5更省且品质更稳"
+        },
+        {
+          "lcsc_code": "C6285771",
+          "mpn": "AOD409-HXY",
+          "brand": "HXY MOSFET(华轩阳)",
+          "package": "TO-252-2L",
+          "specs": "-60V/-50A",
+          "stock": "22K+",
+          "moq": 1,
+          "unit_price": 1.69366,
+          "subtotal": 5.08,
+          "smt_library": "扩展库",
+          "verdict": "极致省钱备选，MOQ=1，买3颗仅¥5.08"
+        },
+        {
+          "lcsc_code": "C2624",
+          "mpn": "IRFR5305TRPBF",
+          "brand": "Infineon(英飞凌)",
+          "package": "DPAK(TO-252AA)",
+          "specs": "-55V/-31A",
+          "stock": "91K+",
+          "moq": 1,
+          "unit_price": 2.37,
+          "subtotal": 7.11,
+          "smt_library": "扩展库",
+          "verdict": "英飞凌原厂，耐压-55V略低于-60V但高于45.4V钳位，3颗¥7.11"
+        }
+      ]
+    },
+    {
+      "group_no": 3,
+      "ref_des": "D1",
+      "role": "单向 TVS 瞬态抑制二极管 (600W 28V SMB)",
+      "orig_bom_part": "SMBJ28A (C113997，原BOM估 2颗 ¥0.50)",
+      "lcsc_code": "C113997",
+      "mpn": "SMBJ28A",
+      "brand": "MDD(辰达半导体)",
+      "package": "DO-214AA(SMB)",
+      "key_specs": "单向 600W VRWM=28V VC=45.4V",
+      "stock": "64K+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 10,
+      "unit_price_moq": 0.333735,
+      "price_tiers": [
+        {
+          "qty": 10,
+          "price": 0.333735
+        },
+        {
+          "qty": 100,
+          "price": 0.27683
+        }
+      ],
+      "buy_qty": 10,
+      "actual_subtotal_cny": 3.34,
+      "orig_bom_subtotal_cny": 0.5,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C19077582",
+      "recommended_mpn": "SMBJ28A",
+      "recommended_brand": "R+O(宏嘉诚)",
+      "recommended_package": "DO-214AA(SMB)",
+      "recommended_stock": "42K+",
+      "recommended_moq": 5,
+      "recommended_buy_qty": 5,
+      "recommended_unit_price": 0.2876,
+      "recommended_subtotal_cny": 1.44,
+      "alert": "原BOM未计 MOQ=10 门槛（实付 ¥3.34）；换宏嘉诚 C19077582 MOQ=5 仅 ¥1.44，或同样 ¥3.34 可直买美国力特 Littelfuse 原厂 C178227 (MOQ=5)。",
+      "alternatives": [
+        {
+          "lcsc_code": "C19077582",
+          "mpn": "SMBJ28A",
+          "brand": "R+O(宏嘉诚)",
+          "package": "DO-214AA(SMB)",
+          "specs": "单向 28V SMB",
+          "stock": "42K+",
+          "moq": 5,
+          "unit_price": 0.2876,
+          "subtotal": 1.44,
+          "smt_library": "扩展库",
+          "verdict": "最低实付 ¥1.44（还带满21-20品牌券）"
+        },
+        {
+          "lcsc_code": "C178227",
+          "mpn": "SMBJ28A",
+          "brand": "Littelfuse(美国力特)",
+          "package": "DO-214AA",
+          "specs": "单向 28V SMB",
+          "stock": "26K+",
+          "moq": 5,
+          "unit_price": 0.6676,
+          "subtotal": 3.34,
+          "smt_library": "扩展库",
+          "verdict": "与MDD同价(¥3.34)直接升级力特原厂"
+        }
+      ]
+    },
+    {
+      "group_no": 4,
+      "ref_des": "D2/D5",
+      "role": "肖特基二极管 (60V/3A 防倒灌+电机续流)",
+      "orig_bom_part": "SS36 (C3014012，原BOM估 4颗 ¥0.60)",
+      "lcsc_code": "C3014012",
+      "mpn": "SS36",
+      "brand": "FOSAN(富捷/富信)",
+      "package": "SMA(DO-214AC)",
+      "key_specs": "60V / 3A 肖特基",
+      "stock": "67K+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 20,
+      "unit_price_moq": 0.109915,
+      "price_tiers": [
+        {
+          "qty": 20,
+          "price": 0.109915
+        },
+        {
+          "qty": 200,
+          "price": 0.096045
+        }
+      ],
+      "buy_qty": 20,
+      "actual_subtotal_cny": 2.2,
+      "orig_bom_subtotal_cny": 0.6,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C18199182",
+      "recommended_mpn": "SS36B",
+      "recommended_brand": "R+O(宏嘉诚)",
+      "recommended_package": "SMB",
+      "recommended_stock": "10K+",
+      "recommended_moq": 5,
+      "recommended_buy_qty": 5,
+      "recommended_unit_price": 0.2978,
+      "recommended_subtotal_cny": 1.49,
+      "alert": "原料号 MOQ=20 实付 ¥2.20；换宏嘉诚 SMB 封装 C18199182 MOQ=5 仅 ¥1.49 且散热更佳。",
+      "alternatives": []
+    },
+    {
+      "group_no": 5,
+      "ref_des": "DZ1/D3",
+      "role": "15V 贴片稳压二极管 (SOD-123, P-MOS Vgs钳位)",
+      "orig_bom_part": "BZT52C15 (C51625761，原BOM与33V合估 ¥0.40)",
+      "lcsc_code": "C51625761",
+      "mpn": "BZT52C15",
+      "brand": "luJing(鲁晶)",
+      "package": "SOD-123",
+      "key_specs": "15V 500mW SOD-123",
+      "stock": "900",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 50,
+      "unit_price_moq": 0.096805,
+      "price_tiers": [
+        {
+          "qty": 50,
+          "price": 0.096805
+        },
+        {
+          "qty": 500,
+          "price": 0.07676
+        }
+      ],
+      "buy_qty": 50,
+      "actual_subtotal_cny": 4.84,
+      "orig_bom_subtotal_cny": 0.2,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C2932746",
+      "recommended_mpn": "BZT52C15",
+      "recommended_brand": "GOODWORK(固得沃克)",
+      "recommended_package": "SOD-123",
+      "recommended_stock": "371K+",
+      "recommended_moq": 50,
+      "recommended_buy_qty": 50,
+      "recommended_unit_price": 0.07504,
+      "recommended_subtotal_cny": 3.75,
+      "alert": "立创 BZT52C15 主流均 MOQ=50；换固得沃克 C2932746 实付 ¥3.75（省 ¥1.09，现货 371K+）。",
+      "alternatives": [
+        {
+          "lcsc_code": "C173427",
+          "mpn": "BZT52C15",
+          "brand": "MDD(辰达半导体)",
+          "package": "SOD-123",
+          "specs": "15V",
+          "stock": "134K+",
+          "moq": 50,
+          "unit_price": 0.093385,
+          "subtotal": 4.67,
+          "smt_library": "扩展库",
+          "verdict": "库存充裕备选"
+        }
+      ]
+    },
+    {
+      "group_no": 6,
+      "ref_des": "D6",
+      "role": "33V 贴片稳压二极管 (SOD-123, INA226 VBUS钳位)",
+      "orig_bom_part": "BZT52C33 (C42370480，原BOM与15V合估 ¥0.40)",
+      "lcsc_code": "C42370480",
+      "mpn": "BZT52C33",
+      "brand": "TECH PUBLIC(台舟)",
+      "package": "SOD-123",
+      "key_specs": "33V 500mW SOD-123",
+      "stock": "2900",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 50,
+      "unit_price_moq": 0.08607,
+      "price_tiers": [
+        {
+          "qty": 50,
+          "price": 0.08607
+        },
+        {
+          "qty": 500,
+          "price": 0.068115
+        }
+      ],
+      "buy_qty": 50,
+      "actual_subtotal_cny": 4.3,
+      "orig_bom_subtotal_cny": 0.2,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C173417",
+      "recommended_mpn": "BZT52C33",
+      "recommended_brand": "MDD(辰达半导体)",
+      "recommended_package": "SOD-123",
+      "recommended_stock": "3530",
+      "recommended_moq": 10,
+      "recommended_buy_qty": 10,
+      "recommended_unit_price": 0.088755,
+      "recommended_subtotal_cny": 0.89,
+      "alert": "强烈建议换 MDD C173417（MOQ仅10颗，实付 ¥0.89），比原料号 MOQ=50 (¥4.30) 立省 ¥3.41！",
+      "alternatives": []
+    },
+    {
+      "group_no": 7,
+      "ref_des": "C1",
+      "role": "470µF/50V 105°C 低阻电解电容（+24V_BUS 储能滤波）",
+      "orig_bom_part": "尼吉康 UHD1H471MHD (C1586196，原BOM 3颗电解合估 ¥3.60)",
+      "lcsc_code": "C1586196",
+      "mpn": "UHD1H471MHD",
+      "brand": "Nichicon(尼吉康)",
+      "package": "插件,D12.5xL20mm",
+      "key_specs": "470uF ±20% 50V 105°C 低阻",
+      "stock": "20",
+      "stock_status": "现货最快4小时发货（仅剩20颗）",
+      "smt_library": "扩展库",
+      "moq": 1,
+      "unit_price_moq": 8.03,
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 8.03
+        },
+        {
+          "qty": 10,
+          "price": 7.86
+        }
+      ],
+      "buy_qty": 1,
+      "actual_subtotal_cny": 8.03,
+      "orig_bom_subtotal_cny": 1.2,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C106666",
+      "recommended_mpn": "ERS1HM471G20OT",
+      "recommended_brand": "AISHI(艾华集团)",
+      "recommended_package": "插件,D10xL20mm",
+      "recommended_stock": "111K+",
+      "recommended_moq": 5,
+      "recommended_buy_qty": 5,
+      "recommended_unit_price": 0.6676,
+      "recommended_subtotal_cny": 3.34,
+      "alert": "原料号尼吉康 C1586196 单颗高达 ¥8.03 且仅剩 20 颗！换国产一线艾华 ERS 长寿命低阻系列 C106666，5 颗才 ¥3.34（立省 ¥4.69 且多 4 颗备件）；日系红宝石 ZLH C440023 5颗 ¥10.36。",
+      "alternatives": [
+        {
+          "lcsc_code": "C440023",
+          "mpn": "50ZLH470MEFC12.5X20",
+          "brand": "Rubycon(红宝石)",
+          "package": "插件,D12.5xL20mm",
+          "specs": "470uF 50V ZLH 105°C低阻长寿命",
+          "stock": "21K+",
+          "moq": 5,
+          "unit_price": 2.0718,
+          "subtotal": 10.36,
+          "smt_library": "扩展库",
+          "verdict": "日系ZLH正宗原厂，但MOQ=5需¥10.36"
+        },
+        {
+          "lcsc_code": "C88733",
+          "mpn": "50PX470MEFC10X20",
+          "brand": "Rubycon(红宝石)",
+          "package": "插件,D10xL20mm",
+          "specs": "470uF 50V PX标准品",
+          "stock": "33K+",
+          "moq": 5,
+          "unit_price": 1.3266,
+          "subtotal": 6.63,
+          "smt_library": "扩展库",
+          "verdict": "日系标准品备选"
+        }
+      ]
+    },
+    {
+      "group_no": 8,
+      "ref_des": "C4",
+      "role": "220µF/50V 105°C 低阻电解电容（U1逻辑电源前级储能）",
+      "orig_bom_part": "尼吉康 UHE1H221MPD (原BOM未填C号，3颗电解合估 ¥3.60)",
+      "lcsc_code": "C116231",
+      "mpn": "UHE1H221MPD",
+      "brand": "Nichicon(尼吉康)",
+      "package": "插件,D10xL16mm",
+      "key_specs": "220uF ±20% 50V 105°C 长寿命低阻",
+      "stock": "949",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 1,
+      "unit_price_moq": 2.62,
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 2.62
+        },
+        {
+          "qty": 10,
+          "price": 2.09
+        }
+      ],
+      "buy_qty": 1,
+      "actual_subtotal_cny": 2.62,
+      "orig_bom_subtotal_cny": 1.2,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C116231",
+      "recommended_mpn": "UHE1H221MPD",
+      "recommended_brand": "Nichicon(尼吉康)",
+      "recommended_package": "插件,D10xL16mm",
+      "recommended_stock": "949",
+      "recommended_moq": 1,
+      "recommended_buy_qty": 1,
+      "recommended_unit_price": 2.62,
+      "recommended_subtotal_cny": 2.62,
+      "alert": "已补齐精确 C 料号 C116231！MOQ=1 仅 ¥2.62，现货充裕，单台采购比红宝石 ZLH (C424109, MOQ=5, ¥5.71) 更划算。",
+      "alternatives": [
+        {
+          "lcsc_code": "C424109",
+          "mpn": "50ZLH220MEFC10X16",
+          "brand": "Rubycon(红宝石)",
+          "package": "插件,D10xL16mm",
+          "specs": "220uF 50V ZLH 105°C低阻",
+          "stock": "15K+",
+          "moq": 5,
+          "unit_price": 1.1413,
+          "subtotal": 5.71,
+          "smt_library": "扩展库",
+          "verdict": "多机批量更划算"
+        }
+      ]
+    },
+    {
+      "group_no": 9,
+      "ref_des": "C6",
+      "role": "470µF/10V 105°C 低阻电解电容（+5V 逻辑总线储能）",
+      "orig_bom_part": "470µF/10V 电解 (原BOM未填C号，3颗电解合估 ¥3.60)",
+      "lcsc_code": "C160145",
+      "mpn": "ERS1AM471F12OT",
+      "brand": "AISHI(艾华集团)",
+      "package": "插件,D8xL12mm",
+      "key_specs": "470uF ±20% 10V +105°C 4000~10000h 低阻高纹波",
+      "stock": "22K+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 10,
+      "unit_price_moq": 0.2858,
+      "price_tiers": [
+        {
+          "qty": 10,
+          "price": 0.2858
+        },
+        {
+          "qty": 100,
+          "price": 0.2253
+        }
+      ],
+      "buy_qty": 10,
+      "actual_subtotal_cny": 2.86,
+      "orig_bom_subtotal_cny": 1.2,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C160145",
+      "recommended_mpn": "ERS1AM471F12OT",
+      "recommended_brand": "AISHI(艾华集团)",
+      "recommended_package": "插件,D8xL12mm",
+      "recommended_stock": "22K+",
+      "recommended_moq": 10,
+      "recommended_buy_qty": 10,
+      "recommended_unit_price": 0.2858,
+      "recommended_subtotal_cny": 2.86,
+      "alert": "已补齐高寿命低阻直插料号 C160145（10颗 ¥2.86）；日系可选红宝石 YXJ C432359（10颗 ¥4.18）；若走 SMT 可改贴片 C2858856（10颗 ¥2.23）。",
+      "alternatives": [
+        {
+          "lcsc_code": "C432359",
+          "mpn": "10YXJ470M6.3X11",
+          "brand": "Rubycon(红宝石)",
+          "package": "插件,D6.3xL11mm",
+          "specs": "470uF 10V YXJ 105°C低阻",
+          "stock": "94K+",
+          "moq": 10,
+          "unit_price": 0.4182,
+          "subtotal": 4.18,
+          "smt_library": "扩展库",
+          "verdict": "日系低阻长寿命备选"
+        },
+        {
+          "lcsc_code": "C2858856",
+          "mpn": "RVT470UF10V67RV0159",
+          "brand": "KNSCHA(科尼盛)",
+          "package": "SMD,D6.3xL7.7mm",
+          "specs": "470uF 10V 贴片铝电解",
+          "stock": "102K+",
+          "moq": 10,
+          "unit_price": 0.22304,
+          "subtotal": 2.23,
+          "smt_library": "扩展库",
+          "verdict": "SMT全贴片封装备选"
+        }
+      ]
+    },
+    {
+      "group_no": 10,
+      "ref_des": "R27 (R_SHUNT)",
+      "role": "10mΩ 1% 2W 2512 合金采样电阻",
+      "orig_bom_part": "RALEC LR2512-22R010F4 (C108943，原BOM估 5颗 ¥1.25)",
+      "lcsc_code": "C108943",
+      "mpn": "LR2512-22R010F4",
+      "brand": "RALEC(旺诠)",
+      "package": "2512",
+      "key_specs": "10mΩ ±1% 2W ±25ppm/℃",
+      "stock": "7035",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 5,
+      "unit_price_moq": 0.679,
+      "price_tiers": [
+        {
+          "qty": 5,
+          "price": 0.679
+        },
+        {
+          "qty": 50,
+          "price": 0.559
+        }
+      ],
+      "buy_qty": 5,
+      "actual_subtotal_cny": 3.4,
+      "orig_bom_subtotal_cny": 1.25,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C108943",
+      "recommended_mpn": "LR2512-22R010F4",
+      "recommended_brand": "RALEC(旺诠)",
+      "recommended_package": "2512",
+      "recommended_stock": "7035",
+      "recommended_moq": 5,
+      "recommended_buy_qty": 5,
+      "recommended_unit_price": 0.679,
+      "recommended_subtotal_cny": 3.4,
+      "alert": "现货充裕，单价 ¥0.679（比原估 ¥0.25 高），5 颗实付 ¥3.40。",
+      "alternatives": []
+    },
+    {
+      "group_no": 11,
+      "ref_des": "U2",
+      "role": "INA226 双向功率监测芯片 (I2C 0x40, 供PCB/SMT方案)",
+      "orig_bom_part": "INA226AIDGSR (C49851；原BOM淘宝成品模块 ¥6.50)",
+      "lcsc_code": "C49851",
+      "mpn": "INA226AIDGSR",
+      "brand": "TI(德州仪器)",
+      "package": "VSSOP-10",
+      "key_specs": "0~36V (40V Abs Max), I2C, -40~+125℃",
+      "stock": "722",
+      "stock_status": "现货最快4小时发货（嘉立创SMT库存14K+）",
+      "smt_library": "扩展库",
+      "moq": 1,
+      "unit_price_moq": 4.06,
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 4.06
+        },
+        {
+          "qty": 10,
+          "price": 3.37
+        }
+      ],
+      "buy_qty": 1,
+      "actual_subtotal_cny": 4.06,
+      "orig_bom_subtotal_cny": 6.5,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C49851",
+      "recommended_mpn": "INA226AIDGSR",
+      "recommended_brand": "TI(德州仪器)",
+      "recommended_package": "VSSOP-10",
+      "recommended_stock": "722",
+      "recommended_moq": 1,
+      "recommended_buy_qty": 1,
+      "recommended_unit_price": 4.06,
+      "recommended_subtotal_cny": 4.06,
+      "alert": "TI 原厂单芯片仅 ¥4.06 (MOQ=1)，比淘宝成品模块 ¥6.50 更便宜！但 VSSOP-10 为 0.5mm 细间距，洞洞板路线仍建议买淘宝模块换焊 10mΩ，PCB/SMT 路线直接贴 C49851 最香。",
+      "alternatives": []
+    },
+    {
+      "group_no": 12,
+      "ref_des": "Q3/Q4",
+      "role": "小信号 N-MOS (60V/115mA 软启动驱动+PWM开漏)",
+      "orig_bom_part": "2N7002 (C8545)",
+      "lcsc_code": "C8545",
+      "mpn": "2N7002",
+      "brand": "CJ(江苏长电/长晶)",
+      "package": "SOT-23",
+      "key_specs": "60V / 115mA N-MOS",
+      "stock": "3KK+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "基础库",
+      "moq": 50,
+      "unit_price_moq": 0.0921,
+      "price_tiers": [
+        {
+          "qty": 50,
+          "price": 0.0921
+        },
+        {
+          "qty": 500,
+          "price": 0.0696
+        }
+      ],
+      "buy_qty": 50,
+      "actual_subtotal_cny": 4.61,
+      "orig_bom_subtotal_cny": 1.1,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C8545",
+      "recommended_mpn": "2N7002",
+      "recommended_brand": "CJ(江苏长电/长晶)",
+      "recommended_package": "SOT-23",
+      "recommended_stock": "3KK+",
+      "recommended_moq": 50,
+      "recommended_buy_qty": 50,
+      "recommended_unit_price": 0.0921,
+      "recommended_subtotal_cny": 4.61,
+      "alert": "嘉立创 SMT 基础库（贴片免换料费！）；散买 MOQ=50 实付 ¥4.61。",
+      "alternatives": []
+    },
+    {
+      "group_no": 13,
+      "ref_des": "D4/D7",
+      "role": "双串联肖特基钳位二极管 (30V/200mA SOT-23)",
+      "orig_bom_part": "BAT54S (C5249666 — 已下架无售！)",
+      "lcsc_code": "C19726",
+      "mpn": "BAT54SLT1G",
+      "brand": "onsemi(安森美)",
+      "package": "SOT-23",
+      "key_specs": "30V / 200mA 双串联肖特基",
+      "stock": "113K+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 1,
+      "unit_price_moq": 0.1282,
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.1282
+        },
+        {
+          "qty": 10,
+          "price": 0.0954
+        }
+      ],
+      "buy_qty": 4,
+      "actual_subtotal_cny": 0.51,
+      "orig_bom_subtotal_cny": 0.6,
+      "replaced_orig_bom": true,
+      "replaced_from": "C5249666 (ElecSuper 静芯 BAT54S — 立创商城无报价无库存已下架)",
+      "recommended_lcsc_code": "C19726",
+      "recommended_mpn": "BAT54SLT1G",
+      "recommended_brand": "onsemi(安森美)",
+      "recommended_package": "SOT-23",
+      "recommended_stock": "113K+",
+      "recommended_moq": 1,
+      "recommended_buy_qty": 4,
+      "recommended_unit_price": 0.1282,
+      "recommended_subtotal_cny": 0.51,
+      "alert": "【强制替换】原 BOM 的 C5249666 实查已无价格无库存彻底下架！替换为安森美原厂 C19726 (MOQ=1)，买 4 颗仅 ¥0.51（买 10 颗 ¥0.95）。",
+      "alternatives": [
+        {
+          "lcsc_code": "C47546",
+          "mpn": "BAT54S,215",
+          "brand": "Nexperia(安世)",
+          "package": "SOT-23",
+          "specs": "30V 200mA",
+          "stock": "369K+",
+          "moq": 20,
+          "unit_price": 0.1113,
+          "subtotal": 2.23,
+          "smt_library": "扩展库",
+          "verdict": "安世原厂备选"
+        }
+      ]
+    },
+    {
+      "group_no": 14,
+      "ref_des": "U3",
+      "role": "3.3V→5V 单路电平缓冲器 (WS2812B 驱动)",
+      "orig_bom_part": "SN74AHCT1G125DBVR (C7484)",
+      "lcsc_code": "C7484",
+      "mpn": "SN74AHCT1G125DBVR",
+      "brand": "TI(德州仪器)",
+      "package": "SOT-23-5",
+      "key_specs": "4.5~5.5V供电, 3.3V TTL兼容输入, 单路三态缓冲",
+      "stock": "1125",
+      "stock_status": "现货最快4小时发货（嘉立创库存10K+）",
+      "smt_library": "扩展库",
+      "moq": 5,
+      "unit_price_moq": 0.7721,
+      "price_tiers": [
+        {
+          "qty": 5,
+          "price": 0.7721
+        },
+        {
+          "qty": 50,
+          "price": 0.6137
+        }
+      ],
+      "buy_qty": 5,
+      "actual_subtotal_cny": 3.86,
+      "orig_bom_subtotal_cny": 1.8,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C7484",
+      "recommended_mpn": "SN74AHCT1G125DBVR",
+      "recommended_brand": "TI(德州仪器)",
+      "recommended_package": "SOT-23-5",
+      "recommended_stock": "1125",
+      "recommended_moq": 5,
+      "recommended_buy_qty": 5,
+      "recommended_unit_price": 0.7721,
+      "recommended_subtotal_cny": 3.86,
+      "alert": "TI 原厂现货充裕，MOQ=5，实付 ¥3.86。",
+      "alternatives": []
+    },
+    {
+      "group_no": 15,
+      "ref_des": "F1 (管)",
+      "role": "T5A 250V 5×20mm 慢断玻璃管保险丝 (1用1备)",
+      "orig_bom_part": "T5A 5x20 慢断玻璃管 (原BOM与座合估 2套 ¥3.00)",
+      "lcsc_code": "C5381731",
+      "mpn": "STC1500",
+      "brand": "Reomax(瑞迈)",
+      "package": "D5.2xL20mm",
+      "key_specs": "玻璃管式 5.0A 250V 慢断 -55~+125℃",
+      "stock": "4980",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 1,
+      "unit_price_moq": 0.3592,
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.3592
+        },
+        {
+          "qty": 10,
+          "price": 0.2824
+        }
+      ],
+      "buy_qty": 2,
+      "actual_subtotal_cny": 0.72,
+      "orig_bom_subtotal_cny": 1.5,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C5381731",
+      "recommended_mpn": "STC1500",
+      "recommended_brand": "Reomax(瑞迈)",
+      "recommended_package": "D5.2xL20mm",
+      "recommended_stock": "4980",
+      "recommended_moq": 1,
+      "recommended_buy_qty": 2,
+      "recommended_unit_price": 0.3592,
+      "recommended_subtotal_cny": 0.72,
+      "alert": "已补齐精确料号 C5381731，MOQ=1，买 2 颗仅 ¥0.72（买 10 颗 ¥2.82）。",
+      "alternatives": [
+        {
+          "lcsc_code": "C2759830",
+          "mpn": "5T.5000220000R1",
+          "brand": "xcfuse(旭程)",
+          "package": "D5.2xL20mm",
+          "specs": "5A 慢断玻璃管 RoHS 熔断I2t=80",
+          "stock": "550",
+          "moq": 10,
+          "unit_price": 0.43054,
+          "subtotal": 4.31,
+          "smt_library": "扩展库",
+          "verdict": "带RoHS认证备选"
+        }
+      ]
+    },
+    {
+      "group_no": 16,
+      "ref_des": "F1 (座)",
+      "role": "5×20mm 卧式 PCB 保险丝座",
+      "orig_bom_part": "5x20 卧式PCB座 (原BOM与管合估 2套 ¥3.00)",
+      "lcsc_code": "C3131",
+      "mpn": "5x20 BLX-A型 保险丝支座",
+      "brand": "xcfuse(旭程)",
+      "package": "插件",
+      "key_specs": "250V / 6.3A 卧式支座型（带黑色防触电绝缘盒体）",
+      "stock": "122K+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 5,
+      "unit_price_moq": 0.4954,
+      "price_tiers": [
+        {
+          "qty": 5,
+          "price": 0.4954
+        },
+        {
+          "qty": 50,
+          "price": 0.3967
+        }
+      ],
+      "buy_qty": 5,
+      "actual_subtotal_cny": 2.48,
+      "orig_bom_subtotal_cny": 1.5,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C3131",
+      "recommended_mpn": "5x20 BLX-A型",
+      "recommended_brand": "xcfuse(旭程)",
+      "recommended_package": "插件",
+      "recommended_stock": "122K+",
+      "recommended_moq": 5,
+      "recommended_buy_qty": 5,
+      "recommended_unit_price": 0.4954,
+      "recommended_subtotal_cny": 2.48,
+      "alert": "爆款现货 122K+，5 个实付 ¥2.48；若要 10A 带透明保护盖款可选宏聚 FH1-206W (C268207, MOQ=1, ¥3.17/个)。",
+      "alternatives": [
+        {
+          "lcsc_code": "C268207",
+          "mpn": "FH1-206W",
+          "brand": "HONGJU(宏聚)",
+          "package": "插件,P=10mm",
+          "specs": "250V/10A 带透明绝缘盖",
+          "stock": "3325",
+          "moq": 1,
+          "unit_price": 3.17,
+          "subtotal": 3.17,
+          "smt_library": "扩展库",
+          "verdict": "大电流10A带盖款"
+        }
+      ]
+    },
+    {
+      "group_no": 17,
+      "ref_des": "C3",
+      "role": "470nF/50V X7R 贴片电容 (Q2 高边软启动定时电容)",
+      "orig_bom_part": "470nF/50V 0805 X7R (原BOM并入¥12阻容包)",
+      "lcsc_code": "C13967",
+      "mpn": "CL21B474KBFNNNE",
+      "brand": "SAMSUNG(三星)",
+      "package": "0805",
+      "key_specs": "470nF ±10% 50V X7R",
+      "stock": "220K+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "基础库",
+      "moq": 20,
+      "unit_price_moq": 0.1031,
+      "price_tiers": [
+        {
+          "qty": 20,
+          "price": 0.1031
+        },
+        {
+          "qty": 200,
+          "price": 0.0796
+        }
+      ],
+      "buy_qty": 20,
+      "actual_subtotal_cny": 2.06,
+      "orig_bom_subtotal_cny": 0.0,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C13967",
+      "recommended_mpn": "CL21B474KBFNNNE",
+      "recommended_brand": "SAMSUNG(三星)",
+      "recommended_package": "0805",
+      "recommended_stock": "220K+",
+      "recommended_moq": 20,
+      "recommended_buy_qty": 20,
+      "recommended_unit_price": 0.1031,
+      "recommended_subtotal_cny": 2.06,
+      "alert": "嘉立创 SMT 基础库（免换料费！），20 颗实付 ¥2.06；若纯散买省钱三环 C5375825 20颗仅 ¥0.90。",
+      "alternatives": [
+        {
+          "lcsc_code": "C5375825",
+          "mpn": "TCC0805X7R474M500FT",
+          "brand": "CCTC(三环)",
+          "package": "0805",
+          "specs": "470nF ±20% 50V X7R",
+          "stock": "378K+",
+          "moq": 20,
+          "unit_price": 0.0452,
+          "subtotal": 0.9,
+          "smt_library": "扩展库",
+          "verdict": "散买极致低价"
+        }
+      ]
+    },
+    {
+      "group_no": 18,
+      "ref_des": "C5",
+      "role": "10µF/100V (或 50V) 贴片电容 (金升阳输入高频旁路)",
+      "orig_bom_part": "10µF/100V 1206 X7R (原BOM并入¥12阻容包)",
+      "lcsc_code": "C53308528",
+      "mpn": "FCC1210B106K101MT",
+      "brand": "FOJAN(富捷)",
+      "package": "1210",
+      "key_specs": "10uF ±10% 100V X7R",
+      "stock": "8641",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 1,
+      "unit_price_moq": 3.48,
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 3.48
+        },
+        {
+          "qty": 10,
+          "price": 2.83
+        }
+      ],
+      "buy_qty": 1,
+      "actual_subtotal_cny": 3.48,
+      "orig_bom_subtotal_cny": 0.0,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C53308528",
+      "recommended_mpn": "FCC1210B106K101MT",
+      "recommended_brand": "FOJAN(富捷)",
+      "recommended_package": "1210",
+      "recommended_stock": "8641",
+      "recommended_moq": 1,
+      "recommended_buy_qty": 1,
+      "recommended_unit_price": 3.48,
+      "recommended_subtotal_cny": 3.48,
+      "alert": "【封装重要勘误】立创无常规 1206 封装的 10µF/100V X7R，100V 现货最小封装为 1210（富捷 C53308528 ¥3.48 / 村田 X7S C576517 ¥4.24）；若坚持 1206 封装需降为 50V（三环 C5449000 MOQ=5 ¥3.00 / 三星 C89632 MOQ=5 ¥5.10，50V 仍高于 45.4V 钳位但 24V 直流偏压下实际有效容值会衰减较多）。",
+      "alternatives": [
+        {
+          "lcsc_code": "C576517",
+          "mpn": "GRM32EC72A106KE05L",
+          "brand": "muRata(村田)",
+          "package": "1210",
+          "specs": "10uF ±10% 100V X7S",
+          "stock": "53K+",
+          "moq": 1,
+          "unit_price": 4.24,
+          "subtotal": 4.24,
+          "smt_library": "扩展库",
+          "verdict": "村田原厂1210 100V备选"
+        },
+        {
+          "lcsc_code": "C5449000",
+          "mpn": "TCC1206X7R106K500HT",
+          "brand": "CCTC(三环)",
+          "package": "1206",
+          "specs": "10uF ±10% 50V X7R",
+          "stock": "162K+",
+          "moq": 5,
+          "unit_price": 0.6006,
+          "subtotal": 3.0,
+          "smt_library": "扩展库",
+          "verdict": "1206 50V 平替（5颗¥3.00，三星C89632 5颗¥5.10）"
+        }
+      ]
+    },
+    {
+      "group_no": 19,
+      "ref_des": "C15",
+      "role": "22µF/10V 0805 贴片电容 (+5V 输出高频旁路)",
+      "orig_bom_part": "22µF/10V 0805 (原BOM并入¥12阻容包)",
+      "lcsc_code": "C29277",
+      "mpn": "CL21A226MPQNNNE",
+      "brand": "SAMSUNG(三星)",
+      "package": "0805",
+      "key_specs": "22uF ±20% 10V X5R",
+      "stock": "142K+",
+      "stock_status": "现货最快4小时发货",
+      "smt_library": "扩展库",
+      "moq": 10,
+      "unit_price_moq": 0.157,
+      "price_tiers": [
+        {
+          "qty": 10,
+          "price": 0.157
+        },
+        {
+          "qty": 100,
+          "price": 0.1194
+        }
+      ],
+      "buy_qty": 10,
+      "actual_subtotal_cny": 1.57,
+      "orig_bom_subtotal_cny": 0.0,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C29277",
+      "recommended_mpn": "CL21A226MPQNNNE",
+      "recommended_brand": "SAMSUNG(三星)",
+      "recommended_package": "0805",
+      "recommended_stock": "142K+",
+      "recommended_moq": 10,
+      "recommended_buy_qty": 10,
+      "recommended_unit_price": 0.157,
+      "recommended_subtotal_cny": 1.57,
+      "alert": "三星现货 142K+，10 颗实付 ¥1.57。",
+      "alternatives": []
+    },
+    {
+      "group_no": 20,
+      "ref_des": "C2/C13 + C8/C9/C10/C14 + 常规电阻",
+      "role": "其余配套贴片阻容（100nF/50V、10nF/50V、2.2nF 及 8 档 0805 1% 电阻）",
+      "orig_bom_part": "原BOM与3颗MLCC及洞洞板合估 ¥12.00",
+      "lcsc_code": "C1711 / C49678 / C1710 / C17414(基准)",
+      "mpn": "CL21B104KBCNNNC + CL21B103KBANNNC + 0805W8FxxxxT5E(厚声)",
+      "brand": "SAMSUNG / YAGEO / UNI-ROYAL",
+      "package": "0805",
+      "key_specs": "100nF/50V X7R (C1711 20颗¥1.02; 基础库国巨C49678 50颗¥5.67) + 10nF/50V X7R 基础库(C1710 50颗¥2.00) + 厚声0805 1%基础库电阻(如10k C17414 100颗¥1.89/档 × 8档≈¥15.12 + 2.2nF约¥2.00)",
+      "stock": "1KK+ ~ 25KK+",
+      "stock_status": "海量现货（几乎全部为嘉立创 SMT 基础库！）",
+      "smt_library": "基础库",
+      "moq": 100,
+      "unit_price_moq": 0.0189,
+      "price_tiers": [
+        {
+          "qty": 100,
+          "price": 0.0189
+        },
+        {
+          "qty": 1000,
+          "price": 0.0142
+        }
+      ],
+      "buy_qty": 1,
+      "actual_subtotal_cny": 20.14,
+      "orig_bom_subtotal_cny": 12.0,
+      "replaced_orig_bom": false,
+      "recommended_lcsc_code": "C1711 + C1710 + 淘宝0805电阻样品本(或立创按档买)",
+      "recommended_mpn": "散买按档合计 ¥20.14（若淘宝买0805电阻包可降至约¥13）",
+      "recommended_brand": "SAMSUNG + UNI-ROYAL",
+      "recommended_package": "0805",
+      "recommended_stock": "海量现货",
+      "recommended_moq": 1,
+      "recommended_buy_qty": 1,
+      "recommended_unit_price": 20.14,
+      "recommended_subtotal_cny": 20.14,
+      "alert": "立创 0805 电阻 MOQ=100 颗/档（¥1.89/档），8 档阻值全在立创拆买需 ~¥15.12，加上 100nF(¥1.02)+10nF(¥2.00)+2.2nF(约¥2.00) 共约 ¥20.14；另外立创 5×7cm 万能板 C40638 现货 0 需订货，洞洞板与转接板需淘宝另购约 ¥10。",
+      "alternatives": []
+    }
+  ],
+  "cost_comparison": {
+    "scope_note": "以下仅对比受立创核价影响的「板载控制电路与功率保护电子件」（对应原 bom.md 第 6–12、14–15、20–21 项，原 BOM 合计估价 ¥51.45；不含外部风机/滤芯/明纬电源/ESP32开发板/PMS5003/灯环/EC11/微动/线材/机械打印件）。",
+    "orig_bom_estimate_cny": 51.45,
+    "lcsc_core_items_orig_pn_subtotal_cny": 94.78,
+    "lcsc_core_items_optimized_pn_subtotal_cny": 81.82,
+    "lcsc_passives_moq_subtotal_cny": 20.14,
+    "scenarios": [
+      {
+        "id": "S1_orig_pn_perfboard",
+        "name": "按原BOM料号·纯立创散料+洞洞板自焊（仅被迫换BAT54S）",
+        "lcsc_goods_cny": 114.92,
+        "taobao_addon_cny": 16.5,
+        "pcb_smt_cny": 0.0,
+        "shipping_cny_range": [
+          0.0,
+          8.0
+        ],
+        "total_cny_range": [
+          131.42,
+          139.42
+        ],
+        "delta_vs_orig_bom_est": [
+          79.97,
+          87.97
+        ],
+        "yield_boards": "1套洞洞板（+大量MOQ余料）",
+        "notes": "比原BOM估价 ¥51.45 实涨 ¥79.97–¥87.97，主因：① K78U05实价 ¥34.76(+¥18.26)；② 尼吉康470uF/50V实价 ¥8.03；③ 各小料MOQ 5~100颗实付累加（含8档0805电阻按100颗起订约¥15.12）；④ 立创5×7cm万能板C40638缺货需淘宝另购。"
+      },
+      {
+        "id": "S2A_opt_pn_perfboard",
+        "name": "优化料号·纯立创散料+洞洞板自焊",
+        "lcsc_goods_cny": 101.96,
+        "taobao_addon_cny": 16.5,
+        "pcb_smt_cny": 0.0,
+        "shipping_cny_range": [
+          0.0,
+          8.0
+        ],
+        "total_cny_range": [
+          118.46,
+          126.46
+        ],
+        "delta_vs_orig_bom_est": [
+          67.01,
+          75.01
+        ],
+        "yield_boards": "1套洞洞板（+余料）",
+        "notes": "零风险平替6个料号（AOS原厂AOD409/艾华ERS/宏嘉诚SMBJ28A与SS36B/固得沃克BZT52C15/MDD BZT52C33）立省 ¥12.96。"
+      },
+      {
+        "id": "S2B_free_pcb_hand_solder",
+        "name": "【极简最优解】嘉立创免费打样5×7cm PCB + 优化立创散料自焊 + 淘宝INA226模块",
+        "lcsc_goods_cny": 101.96,
+        "taobao_addon_cny": 6.5,
+        "pcb_smt_cny": 10.0,
+        "shipping_cny_range": [
+          0.0,
+          8.0
+        ],
+        "total_cny_range": [
+          118.46,
+          126.46
+        ],
+        "delta_vs_orig_bom_est": [
+          67.01,
+          75.01
+        ],
+        "yield_boards": "5片专业双层PCB（自焊1片+4片备板）",
+        "notes": "用嘉立创月度免费PCB打样券（¥0板费+¥10运费），直接抵消洞洞板+SOT转接板¥10支出，总价与洞洞板完全持平！却彻底解决星型地与开尔文采样。"
+      },
+      {
+        "id": "S3B_smart_partial_smt",
+        "name": "【工程最优解】嘉立创PCB + 经济型「精准半贴」（贴全部基础库+INA226+74AHCT1G125，2片起贴）+ 大封装/直插自焊",
+        "lcsc_goods_cny": 71.29,
+        "taobao_addon_cny": 0.0,
+        "pcb_smt_cny": 118.4,
+        "shipping_cny_range": [
+          0.0,
+          8.0
+        ],
+        "total_cny_range": [
+          189.69,
+          197.69
+        ],
+        "delta_vs_orig_bom_est": [
+          138.24,
+          146.24
+        ],
+        "yield_boards": "2片已贴核心细间距芯片与全部阻容的PCBA（+3片空PCB）",
+        "notes": "只贴2种扩展库(¥40上料费)+全部免费基础库，到手2片半成品板！仅比纯手焊多花 ¥71.23，省去0.5mm VSSOP-10手焊、省去淘宝INA226模块拆换电阻、且2片可留1片当完美备板。"
+      },
+      {
+        "id": "S3C_partial_smt_tps54260",
+        "name": "【去K78U05断货风险版】同S3B，但用TI TPS54260(C51800 ¥7.42) 60V/2.5A 贴片替代 ¥34.76 K78U05",
+        "lcsc_goods_cny": 36.53,
+        "taobao_addon_cny": 0.0,
+        "pcb_smt_cny": 176.4,
+        "shipping_cny_range": [
+          0.0,
+          8.0
+        ],
+        "total_cny_range": [
+          212.93,
+          220.93
+        ],
+        "delta_vs_orig_bom_est": [
+          161.48,
+          169.48
+        ],
+        "yield_boards": "2片含60V/2.5A同步/异步电源+INA226的完整PCBA",
+        "notes": "单套贵约¥23（因扩展库+2种上料费¥40），但彻底摆脱 K78U05-1000R3 仅剩6颗的断货风险，且第2片整板物料成本骤降 ¥27。"
+      },
+      {
+        "id": "S3A_full_economy_smt",
+        "name": "嘉立创PCB + 经济型「全贴SMD」（11种扩展库全上机，2片起贴）+ 直插件自焊",
+        "lcsc_goods_cny": 46.78,
+        "taobao_addon_cny": 0.0,
+        "pcb_smt_cny": 323.9,
+        "shipping_cny_range": [
+          0.0,
+          8.0
+        ],
+        "total_cny_range": [
+          370.68,
+          378.68
+        ],
+        "delta_vs_orig_bom_est": [
+          319.23,
+          327.23
+        ],
+        "yield_boards": "2片全贴SMD的PCBA（+1套直插件）",
+        "notes": "【不划算预警】11种扩展库器件按经济型 ¥20/种 光上料费就烧掉 ¥220！单台DIY极不建议把好焊的TO-252/SMB/SOD-123/2512丢给经济型全贴。"
+      }
+    ]
+  }
+}

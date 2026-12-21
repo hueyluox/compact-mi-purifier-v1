@@ -1,0 +1,536 @@
+{
+  "project": "compact-mi-purifier-v1",
+  "schema_version": "5.2.0",
+  "params_path": "config/params.json",
+  "params_sha256": "f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce",
+  "filter_h_mm": 293.0,
+  "blender_version": "5.3.1",
+  "boolean_solver": "MANIFOLD",
+  "assembly_datums_mm": {
+    "z_seal": -14.5,
+    "z_nozzle_top": 10.5,
+    "z_p01_bot": -320.92,
+    "z_p03_top": 133.0,
+    "z_motor_face": 76.5,
+    "z_grille_top": 205.0,
+    "total_height_to_p05": 581.92,
+    "total_height_to_knob": 600.92,
+    "rod_installed_len": 300.0,
+    "rod_bot_margin_mm": 1.21,
+    "rod_top_margin_mm": 1.21,
+    "rod_cut_min": 299,
+    "rod_cut_recommended": 300
+  },
+  "parts": {
+    "P01_base": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "底面朝下贴热床（座高15/柱高31适配300mm成品丝杆）",
+      "filepath": "stl/h293/P01_base.stl",
+      "triangles": 5286,
+      "bbox_min_mm": [
+        -123.0,
+        -123.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        123.0,
+        123.0,
+        31.0
+      ],
+      "bbox_size_mm": [
+        246.0,
+        246.0,
+        31.0
+      ],
+      "stl_sha256": "f4877b638fe0611ccfc52c638c7347471ab25689e39a38a0f594fff283f6cfbb",
+      "topology_quick": {
+        "verts": 2643,
+        "faces": 2280,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 578479.38,
+        "self_intersections": 0
+      }
+    },
+    "P02_seal_bellmouth": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "密封面朝下贴热床 Z=0（2.5mm承托沿+44°锥坡r=55.5厚壁凸台+0.20mm牺牲膜）",
+      "filepath": "stl/h293/P02_seal_bellmouth.stl",
+      "triangles": 17750,
+      "bbox_min_mm": [
+        -123.0,
+        -123.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        123.0,
+        123.0,
+        25.0
+      ],
+      "bbox_size_mm": [
+        246.0,
+        246.0,
+        25.0
+      ],
+      "stl_sha256": "eff8242092d84faeb9f55618ba497c5624bb38a6de81e572bf85e904124ba2d6",
+      "topology_quick": {
+        "verts": 8944,
+        "faces": 8416,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 524989.95,
+        "self_intersections": 0
+      }
+    },
+    "P02b_mesh_retainer": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "平放贴热床 Z=0（默认¥3 Ø130 0.5mm丝径304钢网1.4mm压环，1.8mm夹缝）",
+      "filepath": "stl/h293/P02b_mesh_retainer.stl",
+      "triangles": 1344,
+      "bbox_min_mm": [
+        -65.2,
+        -65.2,
+        0.0
+      ],
+      "bbox_max_mm": [
+        65.2,
+        65.2,
+        1.4
+      ],
+      "bbox_size_mm": [
+        130.4,
+        130.4,
+        1.4
+      ],
+      "stl_sha256": "f7f8a0d8ce1d7cc3b9225a93251d5e744c9a87ec0910d51a8c80be6b16325269",
+      "topology_quick": {
+        "verts": 666,
+        "faces": 564,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 1920.64,
+        "self_intersections": 0
+      }
+    },
+    "P02b_petg_guard_11spoke": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "平放贴热床 Z=0（备用11辐条重型防婴幼儿指护栅≤5.4mm）",
+      "filepath": "stl/h293/P02b_petg_guard_11spoke.stl",
+      "triangles": 10016,
+      "bbox_min_mm": [
+        -65.2,
+        -65.2,
+        0.0
+      ],
+      "bbox_max_mm": [
+        65.2,
+        65.2,
+        6.0
+      ],
+      "bbox_size_mm": [
+        130.4,
+        130.4,
+        6.0
+      ],
+      "stl_sha256": "04972acf875b5116fac3af9c9fa35d48194a2391cb3b42a11ce0f3a2478e3e3f",
+      "topology_quick": {
+        "verts": 4806,
+        "faces": 4183,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 26901.7,
+        "self_intersections": 0
+      }
+    },
+    "P03_housing_vanes": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "正放底法兰贴热床 Z=0（内移1mm止口≥2.65mm壁/45°燕尾槽/15导叶）",
+      "filepath": "stl/h293/P03_housing_vanes.stl",
+      "triangles": 29360,
+      "bbox_min_mm": [
+        -123.0,
+        -123.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        123.0,
+        123.0,
+        135.15
+      ],
+      "bbox_size_mm": [
+        246.0,
+        246.0,
+        135.15
+      ],
+      "stl_sha256": "f9778c1b13b91481f00766c611c1091e03f467183464660686d3b44ea594cb21",
+      "topology_quick": {
+        "verts": 14650,
+        "faces": 13778,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 645938.53,
+        "self_intersections": 0
+      }
+    },
+    "P04_grille_fairing_hub": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "倒放格栅顶面贴床 Z=0（6片下部45°加强筋/外装GX16+25mm腔/10.2mm M4槽/9.2×20窗/0.20mm膜）",
+      "filepath": "stl/h293/P04_grille_fairing_hub.stl",
+      "triangles": 26552,
+      "bbox_min_mm": [
+        -123.0,
+        -123.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        123.0,
+        123.0,
+        128.5
+      ],
+      "bbox_size_mm": [
+        246.0,
+        246.0,
+        128.5
+      ],
+      "stl_sha256": "e55e407499caf73b7627234946db10e3af5f623f61df68464334616553e28d6b",
+      "topology_quick": {
+        "verts": 13014,
+        "faces": 10611,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 968859.03,
+        "self_intersections": 0
+      }
+    },
+    "P05a_pod_base": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "底面朝下贴热床 Z=0（2.8mm实心底板/顶口Ø118.4敞口/r=50直通热熔柱/44°锁耳/双层百叶）",
+      "filepath": "stl/h293/P05a_pod_base.stl",
+      "triangles": 4724,
+      "bbox_min_mm": [
+        -62.0,
+        -62.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        62.0,
+        62.0,
+        72.8
+      ],
+      "bbox_size_mm": [
+        124.0,
+        124.0,
+        72.8
+      ],
+      "stl_sha256": "ca66bb9b4bd35d6f6cd61490609657b0002920f337f0dae3c490b2493f741dcb",
+      "topology_quick": {
+        "verts": 2312,
+        "faces": 1879,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 97891.37,
+        "self_intersections": 0
+      }
+    },
+    "P05b_pod_lid": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "顶面朝下贴热床 Z=0（2mm分段止口/1.8mm轴壁+1.2mm防转槽/0.8mm均光壁+3.5mm绝缘隔裙）",
+      "filepath": "stl/h293/P05b_pod_lid.stl",
+      "triangles": 4568,
+      "bbox_min_mm": [
+        -62.0,
+        -62.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        62.0,
+        62.0,
+        6.7
+      ],
+      "bbox_size_mm": [
+        124.0,
+        124.0,
+        6.7
+      ],
+      "stl_sha256": "dbd1e2bbce886f65efb9f001fe4882bb4a817fc2d3d100d82ff5410d4b908261",
+      "topology_quick": {
+        "verts": 2276,
+        "faces": 1962,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 37924.27,
+        "self_intersections": 0
+      }
+    },
+    "P05c_knob_D6": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "顶面朝下贴热床 Z=0（EC11 15/20mm轴双兼容 D 孔旋钮，对齐 Z=257）",
+      "filepath": "stl/h293/P05c_knob_D6.stl",
+      "triangles": 2055,
+      "bbox_min_mm": [
+        -18.0,
+        -18.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        18.0,
+        18.0,
+        18.0
+      ],
+      "bbox_size_mm": [
+        36.0,
+        36.0,
+        18.0
+      ],
+      "stl_sha256": "08d83e7e58eb16a8b52489252300ed3dde00b57fea7e2dac23a7e9ed8a4c788f",
+      "topology_quick": {
+        "verts": 1037,
+        "faces": 1030,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 8369.07,
+        "self_intersections": 0
+      }
+    },
+    "P05c_knob_knurled6": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "顶面朝下贴热床 Z=0（Ø6.0通用梅花/圆轴+M3顶丝旋钮，对齐 Z=257）",
+      "filepath": "stl/h293/P05c_knob_knurled6.stl",
+      "triangles": 2410,
+      "bbox_min_mm": [
+        -18.0,
+        -18.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        18.0,
+        18.0,
+        18.0
+      ],
+      "bbox_size_mm": [
+        36.0,
+        36.0,
+        18.0
+      ],
+      "stl_sha256": "8b13ac7582c31bc674a2c2da0e0cbb2572c5c68f2c6912a39628b5ec113be5e3",
+      "topology_quick": {
+        "verts": 1206,
+        "faces": 1151,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 9186.4,
+        "self_intersections": 0
+      }
+    },
+    "P06_bayonet_lug": {
+      "qty": 3,
+      "material": "PETG",
+      "orientation": "侧放水平面贴床（高28mm/真1.2mm悬臂弹性卡槽/推荐旋90°沿A1 Y轴单独排盘）",
+      "filepath": "stl/h293/P06_bayonet_lug.stl",
+      "triangles": 2006,
+      "bbox_min_mm": [
+        -19.469,
+        -14.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        19.469,
+        14.0,
+        91.668
+      ],
+      "bbox_size_mm": [
+        38.938,
+        28.0,
+        91.668
+      ],
+      "stl_sha256": "a4c9f3f16ab58022ad9b34181068dd086ae8ead2b70c719bcd38d7b008b5f366",
+      "topology_quick": {
+        "verts": 997,
+        "faces": 683,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 31467.83,
+        "self_intersections": 0
+      }
+    },
+    "P07_tpu_foot": {
+      "qty": 3,
+      "material": "TPU 95A",
+      "orientation": "底面朝下贴热床 Z=0",
+      "filepath": "stl/h293/P07_tpu_foot.stl",
+      "triangles": 1664,
+      "bbox_min_mm": [
+        -15.0,
+        -15.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        15.0,
+        15.0,
+        7.9
+      ],
+      "bbox_size_mm": [
+        30.0,
+        30.0,
+        7.9
+      ],
+      "stl_sha256": "e41c518515e7822c988cef7523fcf8adf61a2feeec5408bab78a4080d7c8e9fa",
+      "topology_quick": {
+        "verts": 834,
+        "faces": 896,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 4812.61,
+        "self_intersections": 0
+      }
+    },
+    "P08_interlock_bracket": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "顶安装面朝下贴热床 Z=0（径向壁支撑KW11触及r=96）",
+      "filepath": "stl/h293/P08_interlock_bracket.stl",
+      "triangles": 492,
+      "bbox_min_mm": [
+        -7.6,
+        -15.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        7.6,
+        15.0,
+        16.0
+      ],
+      "bbox_size_mm": [
+        15.2,
+        30.0,
+        16.0
+      ],
+      "stl_sha256": "a723a1d6af9e81f664138e15fe0b99f33042e1f5e7d350f802fdd10a5097e60b",
+      "topology_quick": {
+        "verts": 240,
+        "faces": 128,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 2104.12,
+        "self_intersections": 0
+      }
+    },
+    "P09_wire_cover": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "宽底面平放贴热床 Z=0（45°燕尾滑插0.18mm间隙/r=122.9平齐外壳/0°悬垂）",
+      "filepath": "stl/h293/P09_wire_cover.stl",
+      "triangles": 12,
+      "bbox_min_mm": [
+        -92.3,
+        -3.615,
+        0.0
+      ],
+      "bbox_max_mm": [
+        92.3,
+        3.615,
+        1.42
+      ],
+      "bbox_size_mm": [
+        184.6,
+        7.231,
+        1.42
+      ],
+      "stl_sha256": "97714d4be80afb798d024b8483aa610617840fb294cede3064ecd51e40743928",
+      "topology_quick": {
+        "verts": 8,
+        "faces": 8,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 1523.22,
+        "self_intersections": 0
+      }
+    },
+    "P10_module_tray": {
+      "qty": 1,
+      "material": "PETG",
+      "orientation": "平放贴热床 Z=0（Ø116×2.0mm 顶口直落双层托盘/r=50孔/对流散热槽）",
+      "filepath": "stl/h293/P10_module_tray.stl",
+      "triangles": 2796,
+      "bbox_min_mm": [
+        -57.672,
+        -58.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        57.672,
+        58.0,
+        2.0
+      ],
+      "bbox_size_mm": [
+        115.344,
+        116.0,
+        2.0
+      ],
+      "stl_sha256": "f250e35f8790acbbc050f7dece9cfa8ad26432ab4f91fadb82e50957fe08d82b",
+      "topology_quick": {
+        "verts": 1386,
+        "faces": 790,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 17399.89,
+        "self_intersections": 0
+      }
+    }
+  }
+}
