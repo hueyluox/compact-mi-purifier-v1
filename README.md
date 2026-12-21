@@ -55,9 +55,13 @@
 
 全部数值由仓库内的脚本与 JSON 结果直接导出（[`sim/report.md`](sim/report.md) · [`sim/sim1_results_calibrated.json`](sim/sim1_results_calibrated.json) · [`sim/sim3_tower_v5_results.json`](sim/sim3_tower_v5_results.json)）。
 
-| 3D 剖视流场与 6 站压损 | P-Q 工作点与双共振带扫描 |
-| :---: | :---: |
-| ![3D 剖视流场粒子动画](renders/anim_airflow_cutaway.gif) | ![P-Q 与双共振带扫描动画](renders/anim_pq_modal_sweep.gif) |
+**3D 剖视流场与 6 站压损**
+
+![3D 剖视流场粒子动画](renders/anim_airflow_cutaway.gif)
+
+**P-Q 工作点与双共振带扫描**
+
+![P-Q 与双共振带扫描动画](renders/anim_pq_modal_sweep.gif)
 
 ### 1. 风机选型：为什么机箱风扇带不动 HEPA
 
