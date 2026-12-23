@@ -1,80 +1,128 @@
 {
-  "schema_version": "5.2.0",
+  "schema_version": "6.0.0",
   "params_path": "config/params.json",
-  "params_sha256": "f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce",
+  "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
   "blender_version": "5.3.1",
   "boolean_solver": "MANIFOLD",
   "overall_pass": true,
   "variants": {
     "h293": {
       "filter_h_mm": 293.0,
-      "params_sha256": "f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce",
+      "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
       "out_dir": "stl/h293",
       "datums": {
-        "z_seal": -14.5,
-        "z_p01_bot": -320.92,
-        "z_p03_top": 133.0,
+        "z_seal": -28.5,
+        "z_p01_bot": -334.92,
+        "z_p01_boss_top": -269.92,
+        "p01_total_h_mm": 65.0,
+        "z_p02_joint": 133.0,
+        "p02_total_h_mm": 164.5,
         "z_motor_face": 76.5,
+        "z_motor_seat": 86.7,
         "z_grille_top": 205.0,
-        "total_height_to_p05_mm": 581.92,
-        "total_height_to_knob_mm": 600.92,
-        "rod_installed_len_mm": 300.0,
-        "rod_max_room_mm": 302.42,
-        "rod_bot_margin_mm": 1.21,
-        "rod_top_margin_mm": 1.21,
-        "rod_cut_min_mm": 299,
-        "rod_cut_recommended_mm": 300,
-        "rod_stock_len_mm": 300.0
+        "p04_total_h_mm": 128.5,
+        "total_height_to_p05_mm": 573.92,
+        "total_height_to_knob_mm": 592.92,
+        "sleeve_len_mm": 243.42,
+        "rod_len_mm": 300.0,
+        "z_rod_bot_mm": -314.42,
+        "z_rod_top_mm": -14.42
       },
       "parts": {
         "P01_base": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "底面朝下贴热床（座高15/柱高31适配300mm成品丝杆）",
+          "orientation": "底面贴床 Z=0（三叶蛛形通孔防翘边 + 50/67mm 丝杆凸台 + 实底侧槽 DIN985 M6 防转，0 支撑）",
           "bbox_size_mm": [
-            246.0,
-            246.0,
-            31.0
+            229.0,
+            242.556,
+            65.0
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 2643,
-            "faces": 5294,
+            "verts": 3277,
+            "faces": 6574,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 578479.38,
-            "self_intersections": 0
+            "volume_mm3": 405679.06,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 6472,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 405.7,
+            "sliced_plastic_cm3": 172.6,
+            "estimated_sliced_mass_kg": 0.219,
+            "a1_eco_profile_mass_kg": 0.186,
+            "effective_density_g_cm3": 0.54,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 114,
-            "max_sloped_overhang_general_deg": 44.98,
+            "bed_contact_faces": 1135,
+            "max_sloped_overhang_general_deg": 45.0,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 3,
-            "bridge_islands_max_span_mm": 5.41,
+            "bridge_islands_count": 6,
+            "bridge_islands_max_span_mm": 10.35,
             "bridge_islands_sample": [
               {
-                "z_print_mm": 3.0,
-                "area_mm2": 353.21,
-                "bridge_span_mm": 5.41,
-                "max_dim_mm": 26.26,
+                "z_print_mm": 1.0,
+                "area_mm2": 237.58,
+                "bridge_span_mm": 4.81,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 20.6,
                 "pass": true
               },
               {
-                "z_print_mm": 3.0,
-                "area_mm2": 353.21,
-                "bridge_span_mm": 5.41,
-                "max_dim_mm": 26.26,
+                "z_print_mm": 26.9,
+                "area_mm2": 161.85,
+                "bridge_span_mm": 10.35,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 18.63,
                 "pass": true
               },
               {
-                "z_print_mm": 3.0,
-                "area_mm2": 353.21,
-                "bridge_span_mm": 5.41,
-                "max_dim_mm": 26.26,
+                "z_print_mm": 26.9,
+                "area_mm2": 161.85,
+                "bridge_span_mm": 10.35,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 18.63,
+                "pass": true
+              },
+              {
+                "z_print_mm": 26.9,
+                "area_mm2": 161.85,
+                "bridge_span_mm": 10.35,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 18.63,
+                "pass": true
+              },
+              {
+                "z_print_mm": 1.0,
+                "area_mm2": 237.58,
+                "bridge_span_mm": 4.81,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 20.6,
+                "pass": true
+              },
+              {
+                "z_print_mm": 1.0,
+                "area_mm2": 237.58,
+                "bridge_span_mm": 4.8,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 20.6,
                 "pass": true
               }
             ],
@@ -82,85 +130,133 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 130,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1070,
-            "min_wall_p02_mm": 4.0,
-            "min_wall_abs_mm": 4.0,
+            "samples": 1658,
+            "min_wall_p02_mm": 1.69,
+            "min_wall_abs_mm": 1.69,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "f4877b638fe0611ccfc52c638c7347471ab25689e39a38a0f594fff283f6cfbb",
+          "stl_sha256": "53841579bd87cb7ca2962e792c4cca1c838e67b01826efdb767bb37c225a0cf5",
           "part_pass": true
         },
-        "P02_seal_bellmouth": {
+        "P02_body_guard_vanes": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "密封面朝下贴热床 Z=0（2.5mm承托沿+44°锥坡r=55.5厚壁凸台+0.20mm牺牲膜）",
+          "orientation": "密封面贴床 Z=0（3×90° 底部 44° 拱形减重防翘边 + 一体倒角护栅 + r=119 直壁 + 15 导叶 + 3 侧窗 + 8 外耳，0 支撑）",
           "bbox_size_mm": [
-            246.0,
-            246.0,
-            25.0
+            250.0,
+            250.0,
+            164.5
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 8944,
-            "faces": 17908,
+            "verts": 28168,
+            "faces": 56844,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 524989.95,
-            "self_intersections": 0
+            "volume_mm3": 1103967.78,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 56772,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 1104.0,
+            "sliced_plastic_cm3": 662.3,
+            "estimated_sliced_mass_kg": 0.841,
+            "a1_eco_profile_mass_kg": 0.68,
+            "effective_density_g_cm3": 0.762,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 434,
-            "max_sloped_overhang_general_deg": 44.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 7,
-            "bridge_islands_max_span_mm": 3.97,
+            "bed_contact_faces": 3754,
+            "max_sloped_overhang_general_deg": 82.83,
+            "max_sloped_overhang_vane_deg": 44.87,
+            "bridge_islands_count": 8,
+            "bridge_islands_max_span_mm": 7.3,
             "bridge_islands_sample": [
               {
-                "z_print_mm": 7.59,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 3.2,
-                "area_mm2": 1008.92,
-                "bridge_span_mm": 2.9,
-                "max_dim_mm": 131.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.59,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.59,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.39,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.39,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               }
             ],
@@ -168,11 +264,22 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 329,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1011,
-            "min_wall_p02_mm": 1.8,
-            "min_wall_abs_mm": 1.8,
-            "wall_pass_ge_1_2mm": true
+            "samples": 1270,
+            "min_wall_p02_mm": 1.6,
+            "min_wall_abs_mm": 1.31,
+            "wall_pass_ge_1_2mm": true,
+            "vane_thickness_samples": 257,
+            "vane_thickness_p10_mm": 2.23,
+            "vane_thickness_median_mm": 2.36,
+            "vane_pass_ge_2_0mm": true
           },
           "flatness": {
             "mode": "bed",
@@ -181,217 +288,124 @@
               92.0
             ],
             "target_print_z_mm": 0.0,
-            "verts_checked": 288,
+            "verts_checked": 317,
             "flatness_error_mm": 0.0,
             "datum_offset_mm": 0.0,
             "pass": true
           },
-          "stl_sha256": "eff8242092d84faeb9f55618ba497c5624bb38a6de81e572bf85e904124ba2d6",
+          "stl_sha256": "a2295f112cdc67a05367febbed4c75b2be7f95aeb721f8862f141b766c631e1a",
           "part_pass": true
         },
-        "P02b_mesh_retainer": {
+        "P04_hub_grille": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "平放贴热床 Z=0（默认¥3 Ø130 0.5mm丝径304钢网1.4mm压环，1.8mm夹缝）",
+          "orientation": "倒放格栅顶面贴床 Z=0（r=119.3 顺流台阶 + 深锚 8 外耳 + 全高 ±12° 支板 + OD86 直筒 + 10.2 电机板 + S 弯压线槽，0 支撑）",
           "bbox_size_mm": [
-            130.4,
-            130.4,
-            1.4
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 666,
-            "faces": 1344,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 1920.64,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 126,
-            "max_sloped_overhang_general_deg": 0.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1164,
-            "min_wall_p02_mm": 1.4,
-            "min_wall_abs_mm": 1.4,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "f7f8a0d8ce1d7cc3b9225a93251d5e744c9a87ec0910d51a8c80be6b16325269",
-          "part_pass": true
-        },
-        "P02b_petg_guard_11spoke": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "平放贴热床 Z=0（备用11辐条重型防婴幼儿指护栅≤5.4mm）",
-          "bbox_size_mm": [
-            130.4,
-            130.4,
-            6.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 4806,
-            "faces": 10016,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 26901.7,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 1014,
-            "max_sloped_overhang_general_deg": 0.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1525,
-            "min_wall_p02_mm": 1.6,
-            "min_wall_abs_mm": 1.6,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "04972acf875b5116fac3af9c9fa35d48194a2391cb3b42a11ce0f3a2478e3e3f",
-          "part_pass": true
-        },
-        "P03_housing_vanes": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "正放底法兰贴热床 Z=0（内移1mm止口≥2.65mm壁/45°燕尾槽/15导叶）",
-          "bbox_size_mm": [
-            246.0,
-            246.0,
-            135.15
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 14650,
-            "faces": 29360,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 645938.53,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 291,
-            "max_sloped_overhang_general_deg": 43.99,
-            "max_sloped_overhang_vane_deg": 44.02,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1233,
-            "min_wall_p02_mm": 1.4,
-            "min_wall_abs_mm": 1.31,
-            "wall_pass_ge_1_2mm": true,
-            "vane_thickness_samples": 441,
-            "vane_thickness_p10_mm": 2.23,
-            "vane_thickness_median_mm": 2.35,
-            "vane_thickness_max_mm": 2.39,
-            "vane_pass_ge_2_0mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "f9778c1b13b91481f00766c611c1091e03f467183464660686d3b44ea594cb21",
-          "part_pass": true
-        },
-        "P04_grille_fairing_hub": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "倒放格栅顶面贴床 Z=0（6片下部45°加强筋/外装GX16+25mm腔/10.2mm M4槽/9.2×20窗/0.20mm膜）",
-          "bbox_size_mm": [
-            246.0,
-            246.0,
+            250.0,
+            250.0,
             128.5
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 13014,
-            "faces": 26552,
+            "verts": 15465,
+            "faces": 31458,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 968859.03,
-            "self_intersections": 0
+            "volume_mm3": 892344.07,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 30860,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 892.3,
+            "sliced_plastic_cm3": 723.4,
+            "estimated_sliced_mass_kg": 0.919,
+            "a1_eco_profile_mass_kg": 0.919,
+            "effective_density_g_cm3": 1.03,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "4w+15% (modal locked)"
+          },
           "overhang": {
-            "bed_contact_faces": 1321,
-            "max_sloped_overhang_general_deg": 44.0,
+            "bed_contact_faces": 4219,
+            "max_sloped_overhang_general_deg": 81.78,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 18,
-            "bridge_islands_max_span_mm": 3.5,
+            "bridge_islands_count": 13,
+            "bridge_islands_max_span_mm": 10.4,
             "bridge_islands_sample": [
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 7.0,
+                "area_mm2": 481.06,
+                "bridge_span_mm": 10.39,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 74.33,
                 "pass": true
               },
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 29.0,
-                "area_mm2": 0.49,
-                "bridge_span_mm": 0.43,
-                "max_dim_mm": 2.29,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 22.6,
-                "area_mm2": 19.01,
-                "bridge_span_mm": 0.0,
-                "max_dim_mm": 6.21,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
+                "pass": true
+              },
+              {
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
+                "pass": true
+              },
+              {
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               }
             ],
@@ -399,17 +413,24 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 257,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1112,
+            "samples": 1222,
             "min_wall_p02_mm": 1.2,
-            "min_wall_abs_mm": 1.2,
+            "min_wall_abs_mm": 0.89,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": {
             "mode": "top",
             "r_range_mm": [
               16.0,
-              40.5
+              42.0
             ],
             "target_print_z_mm": 128.5,
             "verts_checked": 261,
@@ -417,206 +438,187 @@
             "datum_offset_mm": 0.0,
             "pass": true
           },
-          "stl_sha256": "e55e407499caf73b7627234946db10e3af5f623f61df68464334616553e28d6b",
+          "stl_sha256": "c8e23273e99a80c30522199b9a43ed7aadf28991af51184188cfbafb4b0300b1",
           "part_pass": true
         },
-        "P05a_pod_base": {
+        "P05_pod_lid": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "底面朝下贴热床 Z=0（2.8mm实心底板/顶口Ø118.4敞口/r=50直通热熔柱/44°锁耳/双层百叶）",
+          "orientation": "顶面贴床 Z=0（0/110/235° 旋扣 + 55° 底部自由悬臂锁舌 + 贴床 0%/19-51%/85% 刻度 + 可掰断 85% 限位柱，0 支撑）",
           "bbox_size_mm": [
-            124.0,
-            124.0,
-            72.8
+            110.0,
+            110.0,
+            55.0
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 2312,
-            "faces": 4724,
+            "verts": 3070,
+            "faces": 6176,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 97891.37,
-            "self_intersections": 0
+            "volume_mm3": 84514.93,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 6176,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 84.5,
+            "sliced_plastic_cm3": 65.5,
+            "estimated_sliced_mass_kg": 0.083,
+            "a1_eco_profile_mass_kg": 0.08,
+            "effective_density_g_cm3": 0.985,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 108,
-            "max_sloped_overhang_general_deg": 44.0,
+            "bed_contact_faces": 715,
+            "max_sloped_overhang_general_deg": 49.02,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
+            "bridge_islands_count": 16,
+            "bridge_islands_max_span_mm": 5.51,
+            "bridge_islands_sample": [
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.52,
+                "bridge_span_mm": 1.31,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.75,
+                "pass": true
+              },
+              {
+                "z_print_mm": 3.2,
+                "area_mm2": 688.47,
+                "bridge_span_mm": 5.51,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 46.0,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 11.25,
+                "bridge_span_mm": 1.5,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 7.65,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 11.25,
+                "bridge_span_mm": 1.57,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 7.65,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.25,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.21,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.24,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              }
+            ],
             "violation_count": 0,
             "violations_top5": [],
             "pass": true
           },
-          "thickness": {
-            "samples": 1406,
-            "min_wall_p02_mm": 2.01,
-            "min_wall_abs_mm": 2.01,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "ca66bb9b4bd35d6f6cd61490609657b0002920f337f0dae3c490b2493f741dcb",
-          "part_pass": true
-        },
-        "P05b_pod_lid": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "顶面朝下贴热床 Z=0（2mm分段止口/1.8mm轴壁+1.2mm防转槽/0.8mm均光壁+3.5mm绝缘隔裙）",
-          "bbox_size_mm": [
-            124.0,
-            124.0,
-            6.7
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 2276,
-            "faces": 4568,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 37924.27,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 112,
-            "max_sloped_overhang_general_deg": 44.99,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
+          "floating_islands_2d": {
+            "slices_checked": 110,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
             "pass": true
           },
           "thickness": {
-            "samples": 1650,
-            "min_wall_p02_mm": 1.25,
-            "min_wall_abs_mm": 1.25,
+            "samples": 1292,
+            "min_wall_p02_mm": 1.87,
+            "min_wall_abs_mm": 1.87,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "dbd1e2bbce886f65efb9f001fe4882bb4a817fc2d3d100d82ff5410d4b908261",
+          "stl_sha256": "c731af7bd9aa8fe52f43c225bed4e084f968137d517dc295103dc5023adca709",
           "part_pass": true
         },
-        "P05c_knob_D6": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "顶面朝下贴热床 Z=0（EC11 15/20mm轴双兼容 D 孔旋钮，对齐 Z=257）",
-          "bbox_size_mm": [
-            36.0,
-            36.0,
-            18.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 1037,
-            "faces": 2070,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 8369.07,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 144,
-            "max_sloped_overhang_general_deg": 39.41,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1554,
-            "min_wall_p02_mm": 2.46,
-            "min_wall_abs_mm": 2.46,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "08d83e7e58eb16a8b52489252300ed3dde00b57fea7e2dac23a7e9ed8a4c788f",
-          "part_pass": true
-        },
-        "P05c_knob_knurled6": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "顶面朝下贴热床 Z=0（Ø6.0通用梅花/圆轴+M3顶丝旋钮，对齐 Z=257）",
-          "bbox_size_mm": [
-            36.0,
-            36.0,
-            18.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 1206,
-            "faces": 2412,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 9186.4,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 144,
-            "max_sloped_overhang_general_deg": 44.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1591,
-            "min_wall_p02_mm": 2.46,
-            "min_wall_abs_mm": 2.03,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "8b13ac7582c31bc674a2c2da0e0cbb2572c5c68f2c6912a39628b5ec113be5e3",
-          "part_pass": true
-        },
-        "P06_bayonet_lug": {
+        "P06_rod_sleeve": {
           "qty": 3,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "侧放水平面贴床（高28mm/真1.2mm悬臂弹性卡槽/推荐旋90°沿A1 Y轴单独排盘）",
+          "orientation": "一体细长版（Ø16/Ø6.8×243.42 mm，需 8 mm 外裙边；A1 移动床推荐优先打两段式 P06_split_pair 防倒件）",
           "bbox_size_mm": [
-            38.938,
-            28.0,
-            91.668
+            16.0,
+            16.0,
+            243.42
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 997,
-            "faces": 2006,
+            "verts": 288,
+            "faces": 576,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 31467.83,
-            "self_intersections": 0
+            "volume_mm3": 39979.95,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 576,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 40.0,
+            "sliced_plastic_cm3": 30.9,
+            "estimated_sliced_mass_kg": 0.039,
+            "a1_eco_profile_mass_kg": 0.031,
+            "effective_density_g_cm3": 0.983,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 1,
-            "max_sloped_overhang_general_deg": 43.0,
+            "bed_contact_faces": 96,
+            "max_sloped_overhang_general_deg": 44.94,
             "max_sloped_overhang_vane_deg": 0.0,
             "bridge_islands_count": 0,
             "bridge_islands_max_span_mm": 0.0,
@@ -625,41 +627,145 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 486,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1541,
-            "min_wall_p02_mm": 1.8,
-            "min_wall_abs_mm": 0.99,
+            "samples": 384,
+            "min_wall_p02_mm": 4.59,
+            "min_wall_abs_mm": 4.59,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "a4c9f3f16ab58022ad9b34181068dd086ae8ead2b70c719bcd38d7b008b5f366",
+          "stl_sha256": "d3c1ae3f35e431cc45227b1426cc89bf90cab2f9cb4a33b02f2a5a0591183422",
           "part_pass": true
         },
-        "P07_tpu_foot": {
-          "qty": 3,
-          "material": "TPU 95A",
-          "orientation": "底面朝下贴热床 Z=0",
+        "P07_limit_knob": {
+          "qty": 1,
+          "optional_helper": false,
+          "material": "PETG",
+          "orientation": "顶面贴床 Z=0（Ø36×18 机械限位旋钮 + 18 齿 T18 防滑花键孔 + 4 瓣弹性夹头）",
           "bbox_size_mm": [
-            30.0,
-            30.0,
-            7.9
+            36.0,
+            39.8,
+            21.0
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 834,
-            "faces": 1664,
+            "verts": 1126,
+            "faces": 2248,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 4812.61,
-            "self_intersections": 0
+            "volume_mm3": 8295.64,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 2236,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 8.3,
+            "sliced_plastic_cm3": 7.5,
+            "estimated_sliced_mass_kg": 0.01,
+            "a1_eco_profile_mass_kg": 0.009,
+            "effective_density_g_cm3": 1.152,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
+          "overhang": {
+            "bed_contact_faces": 164,
+            "max_sloped_overhang_general_deg": 42.0,
+            "max_sloped_overhang_vane_deg": 0.0,
+            "bridge_islands_count": 1,
+            "bridge_islands_max_span_mm": 1.4,
+            "bridge_islands_sample": [
+              {
+                "z_print_mm": 1.0,
+                "area_mm2": 15.4,
+                "bridge_span_mm": 1.4,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 11.08,
+                "pass": true
+              }
+            ],
+            "violation_count": 0,
+            "violations_top5": [],
+            "pass": true
+          },
+          "floating_islands_2d": {
+            "slices_checked": 42,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
+          "thickness": {
+            "samples": 1589,
+            "min_wall_p02_mm": 2.46,
+            "min_wall_abs_mm": 1.8,
+            "wall_pass_ge_1_2mm": true
+          },
+          "flatness": null,
+          "stl_sha256": "c4796d43f1e45504a7481222c90121f4c8885769aa4a6a2adf166de52d744f4e",
+          "part_pass": true
+        },
+        "P06_rod_sleeve_split_pair": {
+          "qty": 0,
+          "optional_helper": true,
+          "material": "PETG",
+          "orientation": "A1 移动床默认推荐：两段 44° 阶梯插接柱套（单段 126.7 mm 防细高倒件，丝杆穿芯压紧后刚度无损）",
+          "bbox_size_mm": [
+            38.0,
+            16.0,
+            126.71
+          ],
+          "bbox_pass_le_250mm": true,
+          "topology": {
+            "verts": 768,
+            "faces": 1536,
+            "non_manifold_edges": 0,
+            "non_manifold_verts": 0,
+            "boundary_edges": 0,
+            "wire_edges": 0,
+            "is_watertight": true,
+            "volume_mm3": 39808.07,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 1536,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
+          },
+          "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 39.8,
+            "sliced_plastic_cm3": 31.3,
+            "estimated_sliced_mass_kg": 0.04,
+            "a1_eco_profile_mass_kg": 0.031,
+            "effective_density_g_cm3": 0.998,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
             "bed_contact_faces": 192,
-            "max_sloped_overhang_general_deg": 44.97,
+            "max_sloped_overhang_general_deg": 44.94,
             "max_sloped_overhang_vane_deg": 0.0,
             "bridge_islands_count": 0,
             "bridge_islands_max_span_mm": 0.0,
@@ -668,405 +774,186 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 253,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 832,
-            "min_wall_p02_mm": 4.4,
-            "min_wall_abs_mm": 4.4,
+            "samples": 1008,
+            "min_wall_p02_mm": 2.05,
+            "min_wall_abs_mm": 2.05,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "e41c518515e7822c988cef7523fcf8adf61a2feeec5408bab78a4080d7c8e9fa",
+          "stl_sha256": "7d4dcd4d7a23790f8397ecfa3b2eece81861a98b90c3eb853a4eb2f7506d218b",
           "part_pass": true
         },
-        "P08_interlock_bracket": {
-          "qty": 1,
+        "P00_fit_test_coupons": {
+          "qty": 0,
+          "optional_helper": true,
           "material": "PETG",
-          "orientation": "顶安装面朝下贴热床 Z=0（径向壁支撑KW11触及r=96）",
+          "orientation": "打大件前先打：15 分钟 4 合 1 公差试块（同深外耳槽/旋扣+贴床钥匙/6mm 侧窗板/倒放压线槽）",
           "bbox_size_mm": [
-            15.2,
-            30.0,
-            16.0
+            94.0,
+            68.0,
+            14.5
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 240,
-            "faces": 492,
+            "verts": 527,
+            "faces": 1054,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 2104.12,
-            "self_intersections": 0
+            "volume_mm3": 27576.48,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 1054,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 27.6,
+            "sliced_plastic_cm3": 19.5,
+            "estimated_sliced_mass_kg": 0.025,
+            "a1_eco_profile_mass_kg": 0.022,
+            "effective_density_g_cm3": 0.897,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 3,
-            "max_sloped_overhang_general_deg": 44.0,
+            "bed_contact_faces": 137,
+            "max_sloped_overhang_general_deg": 43.84,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
+            "bridge_islands_count": 2,
+            "bridge_islands_max_span_mm": 9.96,
+            "bridge_islands_sample": [
+              {
+                "z_print_mm": 7.0,
+                "area_mm2": 260.0,
+                "bridge_span_mm": 9.96,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 40.52,
+                "pass": true
+              },
+              {
+                "z_print_mm": 10.3,
+                "area_mm2": 103.99,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 16.05,
+                "pass": true
+              }
+            ],
             "violation_count": 0,
             "violations_top5": [],
             "pass": true
           },
-          "thickness": {
-            "samples": 381,
-            "min_wall_p02_mm": 1.58,
-            "min_wall_abs_mm": 1.57,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "a723a1d6af9e81f664138e15fe0b99f33042e1f5e7d350f802fdd10a5097e60b",
-          "part_pass": true
-        },
-        "P09_wire_cover": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "宽底面平放贴热床 Z=0（45°燕尾滑插0.18mm间隙/r=122.9平齐外壳/0°悬垂）",
-          "bbox_size_mm": [
-            184.6,
-            7.231,
-            1.42
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 8,
-            "faces": 12,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 1523.22,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 1,
-            "max_sloped_overhang_general_deg": 0.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
+          "floating_islands_2d": {
+            "slices_checked": 29,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
             "pass": true
           },
           "thickness": {
-            "samples": 8,
-            "min_wall_p02_mm": 1.42,
-            "min_wall_abs_mm": 1.42,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "97714d4be80afb798d024b8483aa610617840fb294cede3064ecd51e40743928",
-          "part_pass": true
-        },
-        "P10_module_tray": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "平放贴热床 Z=0（Ø116×2.0mm 顶口直落双层托盘/r=50孔/对流散热槽）",
-          "bbox_size_mm": [
-            115.344,
-            116.0,
-            2.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 1386,
-            "faces": 2860,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 17399.89,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 176,
-            "max_sloped_overhang_general_deg": 43.99,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 2040,
+            "samples": 714,
             "min_wall_p02_mm": 2.0,
-            "min_wall_abs_mm": 1.44,
+            "min_wall_abs_mm": 1.7,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "f250e35f8790acbbc050f7dece9cfa8ad26432ab4f91fadb82e50957fe08d82b",
+          "stl_sha256": "ea475455c588ae3bf8d41a191679505da0a2729d6b4da26dbebaaa0334416847",
           "part_pass": true
         }
       },
       "assembly": {
-        "pairs_broadphase_checked": 64,
+        "pairs_broadphase_checked": 30,
         "nominal_collision_count": 0,
         "nominal_collisions": [],
         "tolerance_0_3mm_collision_count": 0,
         "tolerance_0_3mm_collisions": [],
-        "bayonet_dynamic_sweep": {
-          "steps": [
-            {
-              "alpha_deg": 0.0,
-              "dz_mm": 2.0,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 5.0,
-              "dz_mm": 1.5,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 10.0,
-              "dz_mm": 1.0,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 15.0,
-              "dz_mm": 0.5,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 20.0,
-              "dz_mm": 0.0,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            }
-          ],
-          "collision_count": 0,
-          "collisions": [],
-          "pass": true
-        },
         "clearance_pairs_summary": [
           {
             "pair": [
-              "P02_seal_bellmouth",
-              "P09_wire_cover"
-            ],
-            "min_gap_mm": 0.5,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P02_seal_bellmouth",
+              "P02_body_guard_vanes",
               "REF_fan_FLH175P"
             ],
-            "min_gap_mm": 2.437,
+            "min_gap_mm": 2.426,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P02_seal_bellmouth",
-              "REF_interlock_wire"
+              "P05_pod_lid",
+              "P07_limit_knob"
             ],
-            "min_gap_mm": 0.581,
+            "min_gap_mm": 1.0,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P02_seal_bellmouth",
-              "REF_kw11_switch"
-            ],
-            "min_gap_mm": 0.82,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P02b_mesh_retainer",
-              "P06_bayonet_lug_3"
-            ],
-            "min_gap_mm": 36.796,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P02b_mesh_retainer",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 44.504,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P03_housing_vanes",
-              "P09_wire_cover"
-            ],
-            "min_gap_mm": 0.18,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "sliding_fit_0_18mm": true,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P03_housing_vanes",
+              "P05_pod_lid",
               "REF_fan_FLH175P"
             ],
-            "min_gap_mm": 24.446,
+            "min_gap_mm": 27.002,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P03_housing_vanes",
-              "REF_interlock_wire"
+              "P06_rod_sleeve",
+              "REF_rods_M6"
             ],
-            "min_gap_mm": 0.381,
+            "min_gap_mm": 0.4,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P04_grille_fairing_hub",
-              "P09_wire_cover"
-            ],
-            "min_gap_mm": 0.18,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "sliding_fit_0_18mm": true,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P04_grille_fairing_hub",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 0.381,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P05a_pod_base",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 5.145,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P06_bayonet_lug",
+              "P06_rod_sleeve_2",
               "REF_filter"
             ],
-            "min_gap_mm": 1.996,
+            "min_gap_mm": 5.0,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P06_bayonet_lug",
+              "P06_rod_sleeve_2",
               "REF_rods_M6"
             ],
-            "min_gap_mm": 0.498,
+            "min_gap_mm": 0.4,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P06_bayonet_lug_2",
+              "P06_rod_sleeve_3",
               "REF_filter"
             ],
-            "min_gap_mm": 1.996,
+            "min_gap_mm": 5.0,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P06_bayonet_lug_2",
+              "P06_rod_sleeve_3",
               "REF_rods_M6"
             ],
-            "min_gap_mm": 0.498,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P06_bayonet_lug_3",
-              "REF_filter"
-            ],
-            "min_gap_mm": 1.996,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P06_bayonet_lug_3",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 0.498,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P07_tpu_foot",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 83.422,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P07_tpu_foot_3",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 83.422,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P08_interlock_bracket",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 1.464,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P09_wire_cover",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 0.461,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_fan_FLH175P",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 30.115,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_filter",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 6.653,
+            "min_gap_mm": 0.4,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
@@ -1075,25 +962,7 @@
               "REF_filter",
               "REF_rods_M6"
             ],
-            "min_gap_mm": 5.9,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_interlock_wire",
-              "REF_kw11_switch"
-            ],
-            "min_gap_mm": 2.0,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_interlock_wire",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 87.181,
+            "min_gap_mm": 7.226,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           }
@@ -1101,200 +970,172 @@
         "critical_clearances": {
           "bellmouth_to_lip_radial_mm": {
             "measured": 2.5,
-            "target": 2.5,
+            "requirement": "target 2.5 +- 0.15",
             "pass": true
           },
           "bellmouth_axial_overlap_mm": {
             "measured": 2.5,
-            "target": 2.5,
+            "requirement": "target 2.5 +- 0.15",
             "pass": true
           },
-          "impeller_tip_to_wall_min_mm": {
-            "measured": 28.211,
-            "requirement": ">= 22.0",
+          "fan_to_p02_min_static_clear_mm": {
+            "measured": 2.426,
+            "requirement": ">= 2.30 (nozzle gap 2.5mm; tip-to-wall 31mm)",
             "pass": true
           },
-          "vane_outer_le_above_backplate_mm": {
-            "measured": 5.08,
-            "requirement": "> 0.0 (P0-1 clears Z=70.5 backplate)",
+          "v6_gate1_annular_min_area_mm2": {
+            "measured": 16132.1,
+            "requirement": ">= 16000 mm2 across z=76..180 every 1mm (P0-1 zero choke!)",
             "pass": true
           },
-          "vane_inner_ring_to_backplate_z_mm": {
-            "measured": 28.885,
-            "requirement": ">= 8.0",
+          "v6_gate2_p02_sliced_mass_kg": {
+            "measured": 0.841,
+            "requirement": "<= 0.95 kg (single 1kg PETG spool, 4w + 15% gyroid)",
             "pass": true
           },
-          "fan_to_p03_min_static_clear_mm": {
-            "measured": 24.446,
-            "requirement": ">= 5.0",
+          "v6_gate3_guard_max_gap_mm": {
+            "measured": 4.65,
+            "requirement": "<= 4.80 mm & reach >= 25mm & 0.4x45 chamfer",
             "pass": true
           },
-          "p01_ring_to_filter_radial_mm": {
-            "measured": 1.5,
-            "requirement": ">= 0.30 (tol)",
+          "v6_gate4_side_window_min_wall_mm": {
+            "measured": 2.751,
+            "requirement": ">= 2.40 mm & DIN 467 Ø24x6 nut full axial+radial sweep 0 coll & P01 floor >=19.5mm",
             "pass": true
           },
-          "p04_bore_to_p05_radial_mm": {
-            "measured": 0.7,
-            "requirement": ">= 0.30 (tol)",
+          "v6_gate5_ph2_and_m4x16_mm": {
+            "measured": 3.95,
+            "requirement": "PH2x150/100 0 coll, plate >=10.1mm, pen <=4.5mm (<6.0 no-washer), ear prot >=1.5mm, 23 films",
             "pass": true
           },
-          "spigot_p02_p03_radial_mm": {
-            "measured": 0.35,
-            "requirement": ">= 0.30 (tol)",
-            "pass": true
-          },
-          "spigot_p03_p04_radial_mm": {
-            "measured": 0.35,
-            "requirement": ">= 0.30 (tol)",
-            "pass": true
-          },
-          "p01_post_boss_height_mm": {
-            "measured": 31.0,
-            "requirement": ">= 22.0 (v5 31mm double-nut)",
-            "pass": true
-          },
-          "p03_m3_insert_outer_wall_mm": {
-            "measured": 4.9,
-            "requirement": ">= 3.80 (v5 PCD 232)",
-            "pass": true
-          },
-          "interlock_wire_min_gap_mm": {
-            "measured": 0.381,
-            "requirement": ">= 0.30 (harness)",
-            "pass": true
-          },
-          "bayonet_sweep_0_to_20deg_collisions": {
-            "measured": 0.0,
-            "requirement": "== 0 (helical sweep + KW11)",
-            "pass": true
-          },
-          "p03_wire_fairing_max_slope_deg": {
-            "measured": 7.385,
-            "requirement": "<= 9.50 (1:6.5 smooth fairing)",
-            "pass": true
-          },
-          "v5_gate1_p04_wrench_leaks_and_backwall_mm": {
-            "measured": 3.5,
-            "requirement": "0 leaks & backwall >= 3.2 mm (P0-6 raycast)",
-            "pass": true
-          },
-          "v5_gate2_p04_gx16_wall_and_rear_cavity_mm": {
-            "measured": 25.1,
-            "requirement": "4.0mm wall, 2xM3 flange, >=24.5mm rear cavity, 8x10 spoke & 10x8 motor slot clear",
-            "pass": true
-          },
-          "v5_gate3_p02b_11spoke_real_mesh_max_gap_mm": {
-            "measured": 5.2,
-            "requirement": "<= 5.50 mm & reach >= 15.0 mm & clamp >= 1.60 mm",
-            "pass": true
-          },
-          "v5_gate4_p05ab_3d_packing_drop_and_iron_mm": {
-            "measured": 3.26,
-            "requirement": "ESP32(62x28x22)+EC11(31x19)+WS2812B 0 coll, P10 drop 0, Ø7 iron 0, 0.8mm diff, 3.5mm skirt",
-            "pass": true
-          },
-          "v5_gate5_p06_com_margin_and_m4_depth_mm": {
-            "measured": 6.74,
-            "requirement": "11 fastener groups, CoM > 5.0mm, cav >= 15.0mm, M4 <= 5.0mm, KW11 r=96, rod >= 1.2mm",
-            "pass": true
-          },
-          "v5_gate6_v52_manufacturability_and_dovetail_mm": {
-            "measured": 10.2,
-            "requirement": "M4 >= 10.0mm, win >= 9.0x18.0mm, GX16 >= 24.0mm, P09 dovetail r <= 123.0, 0.20mm films, 6 gussets, P06 cantilever",
+          "v6_gate6_p05_twist_and_dc5525_mm": {
+            "measured": 18.0,
+            "requirement": "Free cantilever tab, debossed dial, 229.5° T18 knob, 0..20° 0 coll, S-channel floor >=17.5mm",
             "pass": true
           }
         },
-        "v5_hard_mesh_gates": {
-          "gate1_p04_wrench_windows_raycast": {
-            "rays_cast": 1064,
-            "leak_rays_into_duct": 0,
-            "min_solid_backwall_mm": 3.5,
+        "v6_hard_mesh_gates": {
+          "gate1_annular_1mm_area_sweep": {
+            "z_range_mm": [
+              76,
+              180
+            ],
+            "slices_checked": 105,
+            "min_annular_clear_area_mm2": 16132.1,
+            "min_area_at_z_mm": 125,
+            "area_at_p02_p04_joint_z133_mm2": 18922.7,
+            "true_2d_slice_z125p5_vane_solid_mm2": 778.1,
+            "true_2d_slice_z125p5_net_free_mm2": 15357.2,
+            "true_2d_slice_z133p5_net_free_mm2": 19152.6,
+            "key_z_samples": [
+              {
+                "z_mm": 76,
+                "r_in_mm": 0.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 44481.9
+              },
+              {
+                "z_mm": 88,
+                "r_in_mm": 43.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 38673.9
+              },
+              {
+                "z_mm": 108,
+                "r_in_mm": 43.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 38673.9
+              },
+              {
+                "z_mm": 128,
+                "r_in_mm": 43.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 38673.9
+              },
+              {
+                "z_mm": 130,
+                "r_in_mm": 92.99,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 17314.0
+              },
+              {
+                "z_mm": 133,
+                "r_in_mm": 90.59,
+                "r_out_mm": 119.29,
+                "annular_area_mm2": 18922.7
+              },
+              {
+                "z_mm": 155,
+                "r_in_mm": 72.99,
+                "r_out_mm": 119.29,
+                "annular_area_mm2": 27967.2
+              },
+              {
+                "z_mm": 180,
+                "r_in_mm": 48.5,
+                "r_out_mm": 122.49,
+                "annular_area_mm2": 39748.1
+              }
+            ],
             "pass": true
           },
-          "gate2_p04_gx16_and_motor_slot_raycast": {
-            "gx16_bore_rays": 161,
-            "gx16_bore_blocked": 0,
-            "gx16_front_wall_mm": 4.0,
-            "gx16_collar_sealed_slit_leaks": 0,
-            "gx16_flange_2xM3_min_depth_mm": 6.7,
-            "gx16_flange_2xM3_min_d_mm": 3.996,
-            "gx16_rear_cavity_depth_mm": 25.1,
-            "gx16_rear_cavity_blocked": 0,
-            "wire_spoke_8x10_blocked": 0,
-            "motor_wire_slot_blocked": 0,
+          "gate2_p02_single_spool_mass": {
+            "solid_volume_cm3": 1104.0,
+            "sliced_plastic_cm3": 662.3,
+            "estimated_sliced_mass_kg": 0.841,
+            "a1_eco_profile_mass_kg": 0.68,
+            "effective_density_g_cm3": 0.762,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)",
+            "limit_kg": 0.95,
             "pass": true
           },
-          "gate3_p02b_guard_real_mesh_gap": {
+          "gate3_integrated_guard_real_mesh": {
             "azimuths_scanned": 56,
-            "measured_max_radial_gap_mm": 5.2,
-            "guard_to_impeller_z_mm": 16.5,
-            "p02_vs_backup_guard_collision_mm3": 0.0,
-            "p02_recess_max_r_mm": 65.5,
-            "p02_recess_h_mm": 3.2,
-            "p02b_retainer_t_mm": 1.4,
-            "steel_mesh_clamp_gap_mm": 1.8,
+            "measured_max_radial_gap_mm": 4.65,
+            "guard_height_mm": 6.0,
+            "guard_to_impeller_lip_z_mm": 30.5,
+            "bed_windward_chamfer_drop_per_ring_mm": 0.661,
             "pass": true
           },
-          "gate4_p05_upper_tier_3d_packing": {
-            "packing_max_collision_mm3": 0.0,
-            "esp32_62x28x22_min_clearance_mm": 3.26,
-            "ws2812b_to_ec11_pcb_gap_mm": 1.77,
-            "p10_vertical_drop_max_collision_mm3": 0.0,
-            "soldering_iron_d7_vertical_max_collision_mm3": 0.0,
-            "p05a_solid_floor_t_mm": 2.8,
-            "top_shaft_wall_t_mm": 1.8,
-            "led_diffuser_t_mm": 0.8,
-            "led_insulating_skirt_h_mm": 3.5,
-            "antirotation_notch_open": true,
-            "top_shaft_cb_d_min_mm": 20.1,
-            "ec11_12p4_corner_radial_clear_mm": 1.282,
-            "wh148_17_radial_clear_mm": 1.55,
-            "standoff_insert_hole_d_mm": 4.0,
-            "lid_boss_insert_hole_d_mm": 4.0,
-            "louver_upper_open_z_min_mm": 230.5,
-            "louver_lower_open_z_max_mm": 214.7,
-            "p10_z_range_mm": [
-              218.0,
-              220.0
-            ],
+          "gate4_side_window_wall_and_knurled_nut": {
+            "side_window_to_duct_min_solid_wall_mm": 2.751,
+            "knurled_nut_d24x6_full_axial_radial_sweep_collision_mm3": 0.0,
+            "knurled_nut_lifted_off_rod_roof_clearance_mm": 0.938,
+            "p06_sleeve_len_mm": 243.42,
+            "rod_top_above_load_plate_mm": 8.08,
+            "rod_protrude_above_knurled_nut_mm": 0.48,
+            "p01_solid_floor_under_rod_mm": 20.5,
+            "p01_m6_sacrificial_films_0p2mm_ok": true,
             "pass": true
           },
-          "gate5_fasteners_kw11_p06_stability": {
-            "fastener_schedule_groups": 11,
-            "m4_motor_penetration_mm": 3.1,
-            "kw11_body_min_r_mm": 101.84,
-            "kw11_roller_min_r_mm": 93.765,
-            "kw11_roller_to_cap_z_gap_mm": 0.02,
-            "kw11_max_collision_mm3": 0.0,
-            "p06_com_print_mm": [
-              2.81,
-              0.66,
-              44.85
-            ],
-            "p06_com_edge_margin_mm": 6.74,
-            "p06_detent_cavity_min_h_mm": 15.55,
-            "rod_bot_margin_mm": 1.21,
-            "rod_top_margin_mm": 1.21,
+          "gate5_ph2_screwdriver_and_m4x16_safety": {
+            "ph2_150mm_motor_screws_collision_mm3": 0.0,
+            "ph2_100mm_motor_screws_collision_mm3": 0.0,
+            "ph2_outer_ears_collision_mm3": 0.0,
+            "motor_plate_thickness_measured_mm": 10.2,
+            "m4x16_motor_penetration_with_washer_mm": 3.95,
+            "m4x16_motor_penetration_no_washer_mm": 5.8,
+            "outer_ear_m4x16_din985_protrusion_mm": 1.9,
+            "sacrificial_films_0p2mm_ok": {
+              "p01_m6_slots_3x": true,
+              "p02_outer_ears_8x": true,
+              "p04_outer_ears_8x": true,
+              "p04_motor_slots_4x": true
+            },
             "pass": true
           },
-          "gate6_v52_assembly_manufacturability": {
-            "p04_m4_washer_slot_min_w_mm": 10.2,
-            "p04_m4_sacrificial_film_0p2mm_ok": true,
-            "p04_flange_window_min_w_mm": 9.2,
-            "p04_flange_window_min_h_mm": 20.414,
-            "p04_flange_sacrificial_film_0p2mm_ok": true,
-            "p04_gx16_rear_depth_mm": 25.1,
-            "p04_lower_6_gusset_ribs_ok": 6,
-            "p09_dovetail_interlock_mm": 2.531,
-            "p09_slide_gap_p03_mm": 0.18,
-            "p09_slide_gap_p04_mm": 0.18,
-            "p09_max_r_mm": 122.92,
-            "p02_guard_boss_inner_wall_mm": 3.5,
-            "p02_guard_sacrificial_film_0p2mm_ok": true,
-            "p03_insert_to_spigot_wall_mm": 2.65,
-            "p06_elastic_beam_t_mm": 2.65,
-            "p06_elastic_relief_slot_h_mm": 1.2,
+          "gate6_p05_twist_lock_and_dc5525_channel": {
+            "p05_55deg_cantilever_slits_and_bottom_free_ok": true,
+            "p05_debossed_dial_marks_0_19to51_85_ok": true,
+            "p07_net_clockwise_travel_deg": 229.47,
+            "p07_t18_spline_bore_ok": true,
+            "p05_twist_lock_0_to_20deg_max_collision_mm3": 0.0,
+            "dc5525_channel_air_duct_leak_rays": 0,
+            "dc5525_channel_min_floor_wall_mm": 18.0,
+            "dc5525_channel_mouth_w_mm": 5.4,
+            "dc5525_channel_inner_w_mm": 6.5,
+            "cny_fa5_pro_collision_mm3": 0.0,
             "pass": true
           },
           "all_hard_gates_pass": true
@@ -1306,73 +1147,121 @@
     },
     "h310": {
       "filter_h_mm": 310.0,
-      "params_sha256": "f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce",
+      "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
       "out_dir": "stl/h310",
       "datums": {
-        "z_seal": -14.5,
-        "z_p01_bot": -337.92,
-        "z_p03_top": 133.0,
+        "z_seal": -28.5,
+        "z_p01_bot": -351.92,
+        "z_p01_boss_top": -269.92,
+        "p01_total_h_mm": 82.0,
+        "z_p02_joint": 133.0,
+        "p02_total_h_mm": 164.5,
         "z_motor_face": 76.5,
+        "z_motor_seat": 86.7,
         "z_grille_top": 205.0,
-        "total_height_to_p05_mm": 598.92,
-        "total_height_to_knob_mm": 617.92,
-        "rod_installed_len_mm": 317.0,
-        "rod_max_room_mm": 319.42,
-        "rod_bot_margin_mm": 1.21,
-        "rod_top_margin_mm": 1.21,
-        "rod_cut_min_mm": 316,
-        "rod_cut_recommended_mm": 317,
-        "rod_stock_len_mm": 400.0
+        "p04_total_h_mm": 128.5,
+        "total_height_to_p05_mm": 590.92,
+        "total_height_to_knob_mm": 609.92,
+        "sleeve_len_mm": 243.42,
+        "rod_len_mm": 300.0,
+        "z_rod_bot_mm": -314.42,
+        "z_rod_top_mm": -14.42
       },
       "parts": {
         "P01_base": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "底面朝下贴热床（座高15/柱高31适配300mm成品丝杆）",
+          "orientation": "底面贴床 Z=0（三叶蛛形通孔防翘边 + 50/67mm 丝杆凸台 + 实底侧槽 DIN985 M6 防转，0 支撑）",
           "bbox_size_mm": [
-            246.0,
-            246.0,
-            31.0
+            229.0,
+            242.556,
+            82.0
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 2643,
-            "faces": 5294,
+            "verts": 3277,
+            "faces": 6574,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 578479.38,
-            "self_intersections": 0
+            "volume_mm3": 422535.73,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 6472,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 422.5,
+            "sliced_plastic_cm3": 180.3,
+            "estimated_sliced_mass_kg": 0.229,
+            "a1_eco_profile_mass_kg": 0.193,
+            "effective_density_g_cm3": 0.542,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 114,
-            "max_sloped_overhang_general_deg": 44.98,
+            "bed_contact_faces": 1135,
+            "max_sloped_overhang_general_deg": 45.0,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 3,
-            "bridge_islands_max_span_mm": 5.41,
+            "bridge_islands_count": 6,
+            "bridge_islands_max_span_mm": 10.35,
             "bridge_islands_sample": [
               {
-                "z_print_mm": 3.0,
-                "area_mm2": 353.21,
-                "bridge_span_mm": 5.41,
-                "max_dim_mm": 26.26,
+                "z_print_mm": 1.0,
+                "area_mm2": 237.58,
+                "bridge_span_mm": 4.81,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 20.6,
                 "pass": true
               },
               {
-                "z_print_mm": 3.0,
-                "area_mm2": 353.21,
-                "bridge_span_mm": 5.41,
-                "max_dim_mm": 26.26,
+                "z_print_mm": 43.9,
+                "area_mm2": 161.85,
+                "bridge_span_mm": 10.35,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 18.63,
                 "pass": true
               },
               {
-                "z_print_mm": 3.0,
-                "area_mm2": 353.21,
-                "bridge_span_mm": 5.41,
-                "max_dim_mm": 26.26,
+                "z_print_mm": 43.9,
+                "area_mm2": 161.85,
+                "bridge_span_mm": 10.35,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 18.63,
+                "pass": true
+              },
+              {
+                "z_print_mm": 43.9,
+                "area_mm2": 161.85,
+                "bridge_span_mm": 10.35,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 18.63,
+                "pass": true
+              },
+              {
+                "z_print_mm": 1.0,
+                "area_mm2": 237.58,
+                "bridge_span_mm": 4.81,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 20.6,
+                "pass": true
+              },
+              {
+                "z_print_mm": 1.0,
+                "area_mm2": 237.58,
+                "bridge_span_mm": 4.8,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 20.6,
                 "pass": true
               }
             ],
@@ -1380,85 +1269,133 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 164,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1071,
-            "min_wall_p02_mm": 4.0,
-            "min_wall_abs_mm": 4.0,
+            "samples": 1654,
+            "min_wall_p02_mm": 1.69,
+            "min_wall_abs_mm": 1.69,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "e9676f4a84c05259325e691702c6d30cc332d4f00d9e14841c71956790310add",
+          "stl_sha256": "20a9a2d949daf83b233a5acbdd1913e1ef7459f1c4c27b9ae0cdd6bf2186c70d",
           "part_pass": true
         },
-        "P02_seal_bellmouth": {
+        "P02_body_guard_vanes": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "密封面朝下贴热床 Z=0（2.5mm承托沿+44°锥坡r=55.5厚壁凸台+0.20mm牺牲膜）",
+          "orientation": "密封面贴床 Z=0（3×90° 底部 44° 拱形减重防翘边 + 一体倒角护栅 + r=119 直壁 + 15 导叶 + 3 侧窗 + 8 外耳，0 支撑）",
           "bbox_size_mm": [
-            246.0,
-            246.0,
-            25.0
+            250.0,
+            250.0,
+            164.5
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 8944,
-            "faces": 17908,
+            "verts": 28168,
+            "faces": 56844,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 524989.95,
-            "self_intersections": 0
+            "volume_mm3": 1103967.78,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 56772,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 1104.0,
+            "sliced_plastic_cm3": 662.3,
+            "estimated_sliced_mass_kg": 0.841,
+            "a1_eco_profile_mass_kg": 0.68,
+            "effective_density_g_cm3": 0.762,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 434,
-            "max_sloped_overhang_general_deg": 44.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 7,
-            "bridge_islands_max_span_mm": 3.97,
+            "bed_contact_faces": 3754,
+            "max_sloped_overhang_general_deg": 82.83,
+            "max_sloped_overhang_vane_deg": 44.87,
+            "bridge_islands_count": 8,
+            "bridge_islands_max_span_mm": 7.3,
             "bridge_islands_sample": [
               {
-                "z_print_mm": 7.59,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 3.2,
-                "area_mm2": 1008.92,
-                "bridge_span_mm": 2.9,
-                "max_dim_mm": 131.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.59,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.59,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.39,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               },
               {
-                "z_print_mm": 7.39,
-                "area_mm2": 12.46,
-                "bridge_span_mm": 3.97,
-                "max_dim_mm": 4.0,
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 158.3,
+                "area_mm2": 79.6,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 12.56,
                 "pass": true
               }
             ],
@@ -1466,11 +1403,22 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 329,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1011,
-            "min_wall_p02_mm": 1.8,
-            "min_wall_abs_mm": 1.8,
-            "wall_pass_ge_1_2mm": true
+            "samples": 1270,
+            "min_wall_p02_mm": 1.6,
+            "min_wall_abs_mm": 1.31,
+            "wall_pass_ge_1_2mm": true,
+            "vane_thickness_samples": 257,
+            "vane_thickness_p10_mm": 2.23,
+            "vane_thickness_median_mm": 2.36,
+            "vane_pass_ge_2_0mm": true
           },
           "flatness": {
             "mode": "bed",
@@ -1479,217 +1427,124 @@
               92.0
             ],
             "target_print_z_mm": 0.0,
-            "verts_checked": 288,
+            "verts_checked": 317,
             "flatness_error_mm": 0.0,
             "datum_offset_mm": 0.0,
             "pass": true
           },
-          "stl_sha256": "eff8242092d84faeb9f55618ba497c5624bb38a6de81e572bf85e904124ba2d6",
+          "stl_sha256": "a2295f112cdc67a05367febbed4c75b2be7f95aeb721f8862f141b766c631e1a",
           "part_pass": true
         },
-        "P02b_mesh_retainer": {
+        "P04_hub_grille": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "平放贴热床 Z=0（默认¥3 Ø130 0.5mm丝径304钢网1.4mm压环，1.8mm夹缝）",
+          "orientation": "倒放格栅顶面贴床 Z=0（r=119.3 顺流台阶 + 深锚 8 外耳 + 全高 ±12° 支板 + OD86 直筒 + 10.2 电机板 + S 弯压线槽，0 支撑）",
           "bbox_size_mm": [
-            130.4,
-            130.4,
-            1.4
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 666,
-            "faces": 1344,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 1920.64,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 126,
-            "max_sloped_overhang_general_deg": 0.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1164,
-            "min_wall_p02_mm": 1.4,
-            "min_wall_abs_mm": 1.4,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "f7f8a0d8ce1d7cc3b9225a93251d5e744c9a87ec0910d51a8c80be6b16325269",
-          "part_pass": true
-        },
-        "P02b_petg_guard_11spoke": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "平放贴热床 Z=0（备用11辐条重型防婴幼儿指护栅≤5.4mm）",
-          "bbox_size_mm": [
-            130.4,
-            130.4,
-            6.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 4806,
-            "faces": 10016,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 26901.7,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 1014,
-            "max_sloped_overhang_general_deg": 0.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1525,
-            "min_wall_p02_mm": 1.6,
-            "min_wall_abs_mm": 1.6,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "04972acf875b5116fac3af9c9fa35d48194a2391cb3b42a11ce0f3a2478e3e3f",
-          "part_pass": true
-        },
-        "P03_housing_vanes": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "正放底法兰贴热床 Z=0（内移1mm止口≥2.65mm壁/45°燕尾槽/15导叶）",
-          "bbox_size_mm": [
-            246.0,
-            246.0,
-            135.15
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 14650,
-            "faces": 29360,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 645938.53,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 291,
-            "max_sloped_overhang_general_deg": 43.99,
-            "max_sloped_overhang_vane_deg": 44.02,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1233,
-            "min_wall_p02_mm": 1.4,
-            "min_wall_abs_mm": 1.31,
-            "wall_pass_ge_1_2mm": true,
-            "vane_thickness_samples": 441,
-            "vane_thickness_p10_mm": 2.23,
-            "vane_thickness_median_mm": 2.35,
-            "vane_thickness_max_mm": 2.39,
-            "vane_pass_ge_2_0mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "f9778c1b13b91481f00766c611c1091e03f467183464660686d3b44ea594cb21",
-          "part_pass": true
-        },
-        "P04_grille_fairing_hub": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "倒放格栅顶面贴床 Z=0（6片下部45°加强筋/外装GX16+25mm腔/10.2mm M4槽/9.2×20窗/0.20mm膜）",
-          "bbox_size_mm": [
-            246.0,
-            246.0,
+            250.0,
+            250.0,
             128.5
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 13014,
-            "faces": 26552,
+            "verts": 15465,
+            "faces": 31458,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 968859.03,
-            "self_intersections": 0
+            "volume_mm3": 892344.07,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 30860,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 892.3,
+            "sliced_plastic_cm3": 723.4,
+            "estimated_sliced_mass_kg": 0.919,
+            "a1_eco_profile_mass_kg": 0.919,
+            "effective_density_g_cm3": 1.03,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "4w+15% (modal locked)"
+          },
           "overhang": {
-            "bed_contact_faces": 1321,
-            "max_sloped_overhang_general_deg": 44.0,
+            "bed_contact_faces": 4219,
+            "max_sloped_overhang_general_deg": 81.78,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 18,
-            "bridge_islands_max_span_mm": 3.5,
+            "bridge_islands_count": 13,
+            "bridge_islands_max_span_mm": 10.4,
             "bridge_islands_sample": [
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 7.0,
+                "area_mm2": 481.06,
+                "bridge_span_mm": 10.39,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 74.33,
                 "pass": true
               },
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 29.0,
-                "area_mm2": 0.49,
-                "bridge_span_mm": 0.43,
-                "max_dim_mm": 2.29,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 22.6,
-                "area_mm2": 19.01,
-                "bridge_span_mm": 0.0,
-                "max_dim_mm": 6.21,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               },
               {
-                "z_print_mm": 123.5,
-                "area_mm2": 111.38,
-                "bridge_span_mm": 1.59,
-                "max_dim_mm": 13.2,
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
+                "pass": true
+              },
+              {
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
+                "pass": true
+              },
+              {
+                "z_print_mm": 68.0,
+                "area_mm2": 72.02,
+                "bridge_span_mm": 9.56,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 9.6,
                 "pass": true
               }
             ],
@@ -1697,17 +1552,24 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 257,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1112,
+            "samples": 1222,
             "min_wall_p02_mm": 1.2,
-            "min_wall_abs_mm": 1.2,
+            "min_wall_abs_mm": 0.89,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": {
             "mode": "top",
             "r_range_mm": [
               16.0,
-              40.5
+              42.0
             ],
             "target_print_z_mm": 128.5,
             "verts_checked": 261,
@@ -1715,206 +1577,187 @@
             "datum_offset_mm": 0.0,
             "pass": true
           },
-          "stl_sha256": "e55e407499caf73b7627234946db10e3af5f623f61df68464334616553e28d6b",
+          "stl_sha256": "c8e23273e99a80c30522199b9a43ed7aadf28991af51184188cfbafb4b0300b1",
           "part_pass": true
         },
-        "P05a_pod_base": {
+        "P05_pod_lid": {
           "qty": 1,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "底面朝下贴热床 Z=0（2.8mm实心底板/顶口Ø118.4敞口/r=50直通热熔柱/44°锁耳/双层百叶）",
+          "orientation": "顶面贴床 Z=0（0/110/235° 旋扣 + 55° 底部自由悬臂锁舌 + 贴床 0%/19-51%/85% 刻度 + 可掰断 85% 限位柱，0 支撑）",
           "bbox_size_mm": [
-            124.0,
-            124.0,
-            72.8
+            110.0,
+            110.0,
+            55.0
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 2312,
-            "faces": 4724,
+            "verts": 3070,
+            "faces": 6176,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 97891.37,
-            "self_intersections": 0
+            "volume_mm3": 84514.93,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 6176,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 84.5,
+            "sliced_plastic_cm3": 65.5,
+            "estimated_sliced_mass_kg": 0.083,
+            "a1_eco_profile_mass_kg": 0.08,
+            "effective_density_g_cm3": 0.985,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 108,
-            "max_sloped_overhang_general_deg": 44.0,
+            "bed_contact_faces": 715,
+            "max_sloped_overhang_general_deg": 49.02,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
+            "bridge_islands_count": 16,
+            "bridge_islands_max_span_mm": 5.51,
+            "bridge_islands_sample": [
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.52,
+                "bridge_span_mm": 1.31,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.75,
+                "pass": true
+              },
+              {
+                "z_print_mm": 3.2,
+                "area_mm2": 688.47,
+                "bridge_span_mm": 5.51,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 46.0,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 11.25,
+                "bridge_span_mm": 1.5,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 7.65,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 11.25,
+                "bridge_span_mm": 1.57,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 7.65,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.25,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.21,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              },
+              {
+                "z_print_mm": 0.6,
+                "area_mm2": 5.28,
+                "bridge_span_mm": 1.24,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 4.56,
+                "pass": true
+              }
+            ],
             "violation_count": 0,
             "violations_top5": [],
             "pass": true
           },
-          "thickness": {
-            "samples": 1406,
-            "min_wall_p02_mm": 2.01,
-            "min_wall_abs_mm": 2.01,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "ca66bb9b4bd35d6f6cd61490609657b0002920f337f0dae3c490b2493f741dcb",
-          "part_pass": true
-        },
-        "P05b_pod_lid": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "顶面朝下贴热床 Z=0（2mm分段止口/1.8mm轴壁+1.2mm防转槽/0.8mm均光壁+3.5mm绝缘隔裙）",
-          "bbox_size_mm": [
-            124.0,
-            124.0,
-            6.7
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 2276,
-            "faces": 4568,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 37924.27,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 112,
-            "max_sloped_overhang_general_deg": 44.99,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
+          "floating_islands_2d": {
+            "slices_checked": 110,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
             "pass": true
           },
           "thickness": {
-            "samples": 1650,
-            "min_wall_p02_mm": 1.25,
-            "min_wall_abs_mm": 1.25,
+            "samples": 1292,
+            "min_wall_p02_mm": 1.87,
+            "min_wall_abs_mm": 1.87,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "dbd1e2bbce886f65efb9f001fe4882bb4a817fc2d3d100d82ff5410d4b908261",
+          "stl_sha256": "c731af7bd9aa8fe52f43c225bed4e084f968137d517dc295103dc5023adca709",
           "part_pass": true
         },
-        "P05c_knob_D6": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "顶面朝下贴热床 Z=0（EC11 15/20mm轴双兼容 D 孔旋钮，对齐 Z=257）",
-          "bbox_size_mm": [
-            36.0,
-            36.0,
-            18.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 1037,
-            "faces": 2070,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 8369.07,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 144,
-            "max_sloped_overhang_general_deg": 39.41,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1554,
-            "min_wall_p02_mm": 2.46,
-            "min_wall_abs_mm": 2.46,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "08d83e7e58eb16a8b52489252300ed3dde00b57fea7e2dac23a7e9ed8a4c788f",
-          "part_pass": true
-        },
-        "P05c_knob_knurled6": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "顶面朝下贴热床 Z=0（Ø6.0通用梅花/圆轴+M3顶丝旋钮，对齐 Z=257）",
-          "bbox_size_mm": [
-            36.0,
-            36.0,
-            18.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 1206,
-            "faces": 2412,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 9186.4,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 144,
-            "max_sloped_overhang_general_deg": 44.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 1591,
-            "min_wall_p02_mm": 2.46,
-            "min_wall_abs_mm": 2.03,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "8b13ac7582c31bc674a2c2da0e0cbb2572c5c68f2c6912a39628b5ec113be5e3",
-          "part_pass": true
-        },
-        "P06_bayonet_lug": {
+        "P06_rod_sleeve": {
           "qty": 3,
+          "optional_helper": false,
           "material": "PETG",
-          "orientation": "侧放水平面贴床（高28mm/真1.2mm悬臂弹性卡槽/推荐旋90°沿A1 Y轴单独排盘）",
+          "orientation": "一体细长版（Ø16/Ø6.8×243.42 mm，需 8 mm 外裙边；A1 移动床推荐优先打两段式 P06_split_pair 防倒件）",
           "bbox_size_mm": [
-            38.938,
-            28.0,
-            91.668
+            16.0,
+            16.0,
+            243.42
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 997,
-            "faces": 2006,
+            "verts": 288,
+            "faces": 576,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 31467.83,
-            "self_intersections": 0
+            "volume_mm3": 39979.95,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 576,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 40.0,
+            "sliced_plastic_cm3": 30.9,
+            "estimated_sliced_mass_kg": 0.039,
+            "a1_eco_profile_mass_kg": 0.031,
+            "effective_density_g_cm3": 0.983,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 1,
-            "max_sloped_overhang_general_deg": 43.0,
+            "bed_contact_faces": 96,
+            "max_sloped_overhang_general_deg": 44.94,
             "max_sloped_overhang_vane_deg": 0.0,
             "bridge_islands_count": 0,
             "bridge_islands_max_span_mm": 0.0,
@@ -1923,41 +1766,145 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 486,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 1541,
-            "min_wall_p02_mm": 1.8,
-            "min_wall_abs_mm": 0.99,
+            "samples": 384,
+            "min_wall_p02_mm": 4.59,
+            "min_wall_abs_mm": 4.59,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "a4c9f3f16ab58022ad9b34181068dd086ae8ead2b70c719bcd38d7b008b5f366",
+          "stl_sha256": "d3c1ae3f35e431cc45227b1426cc89bf90cab2f9cb4a33b02f2a5a0591183422",
           "part_pass": true
         },
-        "P07_tpu_foot": {
-          "qty": 3,
-          "material": "TPU 95A",
-          "orientation": "底面朝下贴热床 Z=0",
+        "P07_limit_knob": {
+          "qty": 1,
+          "optional_helper": false,
+          "material": "PETG",
+          "orientation": "顶面贴床 Z=0（Ø36×18 机械限位旋钮 + 18 齿 T18 防滑花键孔 + 4 瓣弹性夹头）",
           "bbox_size_mm": [
-            30.0,
-            30.0,
-            7.9
+            36.0,
+            39.8,
+            21.0
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 834,
-            "faces": 1664,
+            "verts": 1126,
+            "faces": 2248,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 4812.61,
-            "self_intersections": 0
+            "volume_mm3": 8295.64,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 2236,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 8.3,
+            "sliced_plastic_cm3": 7.5,
+            "estimated_sliced_mass_kg": 0.01,
+            "a1_eco_profile_mass_kg": 0.009,
+            "effective_density_g_cm3": 1.152,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
+          "overhang": {
+            "bed_contact_faces": 164,
+            "max_sloped_overhang_general_deg": 42.0,
+            "max_sloped_overhang_vane_deg": 0.0,
+            "bridge_islands_count": 1,
+            "bridge_islands_max_span_mm": 1.4,
+            "bridge_islands_sample": [
+              {
+                "z_print_mm": 1.0,
+                "area_mm2": 15.4,
+                "bridge_span_mm": 1.4,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 11.08,
+                "pass": true
+              }
+            ],
+            "violation_count": 0,
+            "violations_top5": [],
+            "pass": true
+          },
+          "floating_islands_2d": {
+            "slices_checked": 42,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
+          "thickness": {
+            "samples": 1589,
+            "min_wall_p02_mm": 2.46,
+            "min_wall_abs_mm": 1.8,
+            "wall_pass_ge_1_2mm": true
+          },
+          "flatness": null,
+          "stl_sha256": "c4796d43f1e45504a7481222c90121f4c8885769aa4a6a2adf166de52d744f4e",
+          "part_pass": true
+        },
+        "P06_rod_sleeve_split_pair": {
+          "qty": 0,
+          "optional_helper": true,
+          "material": "PETG",
+          "orientation": "A1 移动床默认推荐：两段 44° 阶梯插接柱套（单段 126.7 mm 防细高倒件，丝杆穿芯压紧后刚度无损）",
+          "bbox_size_mm": [
+            38.0,
+            16.0,
+            126.71
+          ],
+          "bbox_pass_le_250mm": true,
+          "topology": {
+            "verts": 768,
+            "faces": 1536,
+            "non_manifold_edges": 0,
+            "non_manifold_verts": 0,
+            "boundary_edges": 0,
+            "wire_edges": 0,
+            "is_watertight": true,
+            "volume_mm3": 39808.07,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 1536,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
+          },
+          "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 39.8,
+            "sliced_plastic_cm3": 31.3,
+            "estimated_sliced_mass_kg": 0.04,
+            "a1_eco_profile_mass_kg": 0.031,
+            "effective_density_g_cm3": 0.998,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
             "bed_contact_faces": 192,
-            "max_sloped_overhang_general_deg": 44.97,
+            "max_sloped_overhang_general_deg": 44.94,
             "max_sloped_overhang_vane_deg": 0.0,
             "bridge_islands_count": 0,
             "bridge_islands_max_span_mm": 0.0,
@@ -1966,405 +1913,186 @@
             "violations_top5": [],
             "pass": true
           },
+          "floating_islands_2d": {
+            "slices_checked": 253,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
+            "pass": true
+          },
           "thickness": {
-            "samples": 832,
-            "min_wall_p02_mm": 4.4,
-            "min_wall_abs_mm": 4.4,
+            "samples": 1008,
+            "min_wall_p02_mm": 2.05,
+            "min_wall_abs_mm": 2.05,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "e41c518515e7822c988cef7523fcf8adf61a2feeec5408bab78a4080d7c8e9fa",
+          "stl_sha256": "7d4dcd4d7a23790f8397ecfa3b2eece81861a98b90c3eb853a4eb2f7506d218b",
           "part_pass": true
         },
-        "P08_interlock_bracket": {
-          "qty": 1,
+        "P00_fit_test_coupons": {
+          "qty": 0,
+          "optional_helper": true,
           "material": "PETG",
-          "orientation": "顶安装面朝下贴热床 Z=0（径向壁支撑KW11触及r=96）",
+          "orientation": "打大件前先打：15 分钟 4 合 1 公差试块（同深外耳槽/旋扣+贴床钥匙/6mm 侧窗板/倒放压线槽）",
           "bbox_size_mm": [
-            15.2,
-            30.0,
-            16.0
+            94.0,
+            68.0,
+            14.5
           ],
-          "bbox_pass_le_246mm": true,
+          "bbox_pass_le_250mm": true,
           "topology": {
-            "verts": 240,
-            "faces": 492,
+            "verts": 527,
+            "faces": 1054,
             "non_manifold_edges": 0,
             "non_manifold_verts": 0,
             "boundary_edges": 0,
             "wire_edges": 0,
             "is_watertight": true,
-            "volume_mm3": 2104.12,
-            "self_intersections": 0
+            "volume_mm3": 27576.48,
+            "self_intersections": 0,
+            "binary_stl_check": {
+              "stl_triangles": 1054,
+              "stl_non_manifold_edges": 0,
+              "stl_boundary_edges": 0,
+              "stl_orientation_mismatch_edges": 0,
+              "stl_duplicate_tris": 0,
+              "stl_degenerate_tris": 0,
+              "stl_watertight": true
+            }
           },
           "topology_pass": true,
+          "sliced_mass_estimate": {
+            "solid_volume_cm3": 27.6,
+            "sliced_plastic_cm3": 19.5,
+            "estimated_sliced_mass_kg": 0.025,
+            "a1_eco_profile_mass_kg": 0.022,
+            "effective_density_g_cm3": 0.897,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)"
+          },
           "overhang": {
-            "bed_contact_faces": 3,
-            "max_sloped_overhang_general_deg": 44.0,
+            "bed_contact_faces": 137,
+            "max_sloped_overhang_general_deg": 43.84,
             "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
+            "bridge_islands_count": 2,
+            "bridge_islands_max_span_mm": 9.96,
+            "bridge_islands_sample": [
+              {
+                "z_print_mm": 7.0,
+                "area_mm2": 260.0,
+                "bridge_span_mm": 9.96,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 40.52,
+                "pass": true
+              },
+              {
+                "z_print_mm": 10.3,
+                "area_mm2": 103.99,
+                "bridge_span_mm": 7.3,
+                "cantilever_mm": 0.0,
+                "max_dim_mm": 16.05,
+                "pass": true
+              }
+            ],
             "violation_count": 0,
             "violations_top5": [],
             "pass": true
           },
-          "thickness": {
-            "samples": 381,
-            "min_wall_p02_mm": 1.58,
-            "min_wall_abs_mm": 1.57,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "a723a1d6af9e81f664138e15fe0b99f33042e1f5e7d350f802fdd10a5097e60b",
-          "part_pass": true
-        },
-        "P09_wire_cover": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "宽底面平放贴热床 Z=0（45°燕尾滑插0.18mm间隙/r=122.9平齐外壳/0°悬垂）",
-          "bbox_size_mm": [
-            184.6,
-            7.231,
-            1.42
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 8,
-            "faces": 12,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 1523.22,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 1,
-            "max_sloped_overhang_general_deg": 0.0,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
+          "floating_islands_2d": {
+            "slices_checked": 29,
+            "slice_step_mm": 0.5,
+            "floating_island_count": 0,
+            "floating_islands_top5": [],
             "pass": true
           },
           "thickness": {
-            "samples": 8,
-            "min_wall_p02_mm": 1.42,
-            "min_wall_abs_mm": 1.42,
-            "wall_pass_ge_1_2mm": true
-          },
-          "flatness": null,
-          "stl_sha256": "97714d4be80afb798d024b8483aa610617840fb294cede3064ecd51e40743928",
-          "part_pass": true
-        },
-        "P10_module_tray": {
-          "qty": 1,
-          "material": "PETG",
-          "orientation": "平放贴热床 Z=0（Ø116×2.0mm 顶口直落双层托盘/r=50孔/对流散热槽）",
-          "bbox_size_mm": [
-            115.344,
-            116.0,
-            2.0
-          ],
-          "bbox_pass_le_246mm": true,
-          "topology": {
-            "verts": 1386,
-            "faces": 2860,
-            "non_manifold_edges": 0,
-            "non_manifold_verts": 0,
-            "boundary_edges": 0,
-            "wire_edges": 0,
-            "is_watertight": true,
-            "volume_mm3": 17399.89,
-            "self_intersections": 0
-          },
-          "topology_pass": true,
-          "overhang": {
-            "bed_contact_faces": 176,
-            "max_sloped_overhang_general_deg": 43.99,
-            "max_sloped_overhang_vane_deg": 0.0,
-            "bridge_islands_count": 0,
-            "bridge_islands_max_span_mm": 0.0,
-            "bridge_islands_sample": [],
-            "violation_count": 0,
-            "violations_top5": [],
-            "pass": true
-          },
-          "thickness": {
-            "samples": 2040,
+            "samples": 714,
             "min_wall_p02_mm": 2.0,
-            "min_wall_abs_mm": 1.44,
+            "min_wall_abs_mm": 1.7,
             "wall_pass_ge_1_2mm": true
           },
           "flatness": null,
-          "stl_sha256": "f250e35f8790acbbc050f7dece9cfa8ad26432ab4f91fadb82e50957fe08d82b",
+          "stl_sha256": "ea475455c588ae3bf8d41a191679505da0a2729d6b4da26dbebaaa0334416847",
           "part_pass": true
         }
       },
       "assembly": {
-        "pairs_broadphase_checked": 64,
+        "pairs_broadphase_checked": 30,
         "nominal_collision_count": 0,
         "nominal_collisions": [],
         "tolerance_0_3mm_collision_count": 0,
         "tolerance_0_3mm_collisions": [],
-        "bayonet_dynamic_sweep": {
-          "steps": [
-            {
-              "alpha_deg": 0.0,
-              "dz_mm": 2.0,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 5.0,
-              "dz_mm": 1.5,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 10.0,
-              "dz_mm": 1.0,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 15.0,
-              "dz_mm": 0.5,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            },
-            {
-              "alpha_deg": 20.0,
-              "dz_mm": 0.0,
-              "max_intersection_vol_mm3": 0.0,
-              "pass": true
-            }
-          ],
-          "collision_count": 0,
-          "collisions": [],
-          "pass": true
-        },
         "clearance_pairs_summary": [
           {
             "pair": [
-              "P02_seal_bellmouth",
-              "P09_wire_cover"
-            ],
-            "min_gap_mm": 0.5,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P02_seal_bellmouth",
+              "P02_body_guard_vanes",
               "REF_fan_FLH175P"
             ],
-            "min_gap_mm": 2.437,
+            "min_gap_mm": 2.426,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P02_seal_bellmouth",
-              "REF_interlock_wire"
+              "P05_pod_lid",
+              "P07_limit_knob"
             ],
-            "min_gap_mm": 0.581,
+            "min_gap_mm": 1.0,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P02_seal_bellmouth",
-              "REF_kw11_switch"
-            ],
-            "min_gap_mm": 0.82,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P02b_mesh_retainer",
-              "P06_bayonet_lug_3"
-            ],
-            "min_gap_mm": 36.796,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P02b_mesh_retainer",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 44.504,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P03_housing_vanes",
-              "P09_wire_cover"
-            ],
-            "min_gap_mm": 0.18,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "sliding_fit_0_18mm": true,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P03_housing_vanes",
+              "P05_pod_lid",
               "REF_fan_FLH175P"
             ],
-            "min_gap_mm": 24.446,
+            "min_gap_mm": 27.002,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P03_housing_vanes",
-              "REF_interlock_wire"
+              "P06_rod_sleeve",
+              "REF_rods_M6"
             ],
-            "min_gap_mm": 0.381,
+            "min_gap_mm": 0.4,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P04_grille_fairing_hub",
-              "P09_wire_cover"
-            ],
-            "min_gap_mm": 0.18,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "sliding_fit_0_18mm": true,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P04_grille_fairing_hub",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 0.381,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P05a_pod_base",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 5.145,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P06_bayonet_lug",
+              "P06_rod_sleeve_2",
               "REF_filter"
             ],
-            "min_gap_mm": 1.996,
+            "min_gap_mm": 5.0,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P06_bayonet_lug",
+              "P06_rod_sleeve_2",
               "REF_rods_M6"
             ],
-            "min_gap_mm": 0.498,
+            "min_gap_mm": 0.4,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P06_bayonet_lug_2",
+              "P06_rod_sleeve_3",
               "REF_filter"
             ],
-            "min_gap_mm": 1.996,
+            "min_gap_mm": 5.0,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
           {
             "pair": [
-              "P06_bayonet_lug_2",
+              "P06_rod_sleeve_3",
               "REF_rods_M6"
             ],
-            "min_gap_mm": 0.498,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P06_bayonet_lug_3",
-              "REF_filter"
-            ],
-            "min_gap_mm": 1.996,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P06_bayonet_lug_3",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 0.498,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P07_tpu_foot",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 83.422,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P07_tpu_foot_3",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 83.422,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P08_interlock_bracket",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 1.464,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "P09_wire_cover",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 0.461,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_fan_FLH175P",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 30.115,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_filter",
-              "REF_interlock_wire"
-            ],
-            "min_gap_mm": 6.653,
+            "min_gap_mm": 0.4,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           },
@@ -2373,25 +2101,7 @@
               "REF_filter",
               "REF_rods_M6"
             ],
-            "min_gap_mm": 5.9,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_interlock_wire",
-              "REF_kw11_switch"
-            ],
-            "min_gap_mm": 2.0,
-            "tol_0_3mm_vol_mm3": 0.0,
-            "pass": true
-          },
-          {
-            "pair": [
-              "REF_interlock_wire",
-              "REF_rods_M6"
-            ],
-            "min_gap_mm": 87.181,
+            "min_gap_mm": 7.226,
             "tol_0_3mm_vol_mm3": 0.0,
             "pass": true
           }
@@ -2399,200 +2109,172 @@
         "critical_clearances": {
           "bellmouth_to_lip_radial_mm": {
             "measured": 2.5,
-            "target": 2.5,
+            "requirement": "target 2.5 +- 0.15",
             "pass": true
           },
           "bellmouth_axial_overlap_mm": {
             "measured": 2.5,
-            "target": 2.5,
+            "requirement": "target 2.5 +- 0.15",
             "pass": true
           },
-          "impeller_tip_to_wall_min_mm": {
-            "measured": 28.211,
-            "requirement": ">= 22.0",
+          "fan_to_p02_min_static_clear_mm": {
+            "measured": 2.426,
+            "requirement": ">= 2.30 (nozzle gap 2.5mm; tip-to-wall 31mm)",
             "pass": true
           },
-          "vane_outer_le_above_backplate_mm": {
-            "measured": 5.08,
-            "requirement": "> 0.0 (P0-1 clears Z=70.5 backplate)",
+          "v6_gate1_annular_min_area_mm2": {
+            "measured": 16132.1,
+            "requirement": ">= 16000 mm2 across z=76..180 every 1mm (P0-1 zero choke!)",
             "pass": true
           },
-          "vane_inner_ring_to_backplate_z_mm": {
-            "measured": 28.885,
-            "requirement": ">= 8.0",
+          "v6_gate2_p02_sliced_mass_kg": {
+            "measured": 0.841,
+            "requirement": "<= 0.95 kg (single 1kg PETG spool, 4w + 15% gyroid)",
             "pass": true
           },
-          "fan_to_p03_min_static_clear_mm": {
-            "measured": 24.446,
-            "requirement": ">= 5.0",
+          "v6_gate3_guard_max_gap_mm": {
+            "measured": 4.65,
+            "requirement": "<= 4.80 mm & reach >= 25mm & 0.4x45 chamfer",
             "pass": true
           },
-          "p01_ring_to_filter_radial_mm": {
-            "measured": 1.5,
-            "requirement": ">= 0.30 (tol)",
+          "v6_gate4_side_window_min_wall_mm": {
+            "measured": 2.751,
+            "requirement": ">= 2.40 mm & DIN 467 Ø24x6 nut full axial+radial sweep 0 coll & P01 floor >=19.5mm",
             "pass": true
           },
-          "p04_bore_to_p05_radial_mm": {
-            "measured": 0.7,
-            "requirement": ">= 0.30 (tol)",
+          "v6_gate5_ph2_and_m4x16_mm": {
+            "measured": 3.95,
+            "requirement": "PH2x150/100 0 coll, plate >=10.1mm, pen <=4.5mm (<6.0 no-washer), ear prot >=1.5mm, 23 films",
             "pass": true
           },
-          "spigot_p02_p03_radial_mm": {
-            "measured": 0.35,
-            "requirement": ">= 0.30 (tol)",
-            "pass": true
-          },
-          "spigot_p03_p04_radial_mm": {
-            "measured": 0.35,
-            "requirement": ">= 0.30 (tol)",
-            "pass": true
-          },
-          "p01_post_boss_height_mm": {
-            "measured": 31.0,
-            "requirement": ">= 22.0 (v5 31mm double-nut)",
-            "pass": true
-          },
-          "p03_m3_insert_outer_wall_mm": {
-            "measured": 4.9,
-            "requirement": ">= 3.80 (v5 PCD 232)",
-            "pass": true
-          },
-          "interlock_wire_min_gap_mm": {
-            "measured": 0.381,
-            "requirement": ">= 0.30 (harness)",
-            "pass": true
-          },
-          "bayonet_sweep_0_to_20deg_collisions": {
-            "measured": 0.0,
-            "requirement": "== 0 (helical sweep + KW11)",
-            "pass": true
-          },
-          "p03_wire_fairing_max_slope_deg": {
-            "measured": 7.385,
-            "requirement": "<= 9.50 (1:6.5 smooth fairing)",
-            "pass": true
-          },
-          "v5_gate1_p04_wrench_leaks_and_backwall_mm": {
-            "measured": 3.5,
-            "requirement": "0 leaks & backwall >= 3.2 mm (P0-6 raycast)",
-            "pass": true
-          },
-          "v5_gate2_p04_gx16_wall_and_rear_cavity_mm": {
-            "measured": 25.1,
-            "requirement": "4.0mm wall, 2xM3 flange, >=24.5mm rear cavity, 8x10 spoke & 10x8 motor slot clear",
-            "pass": true
-          },
-          "v5_gate3_p02b_11spoke_real_mesh_max_gap_mm": {
-            "measured": 5.2,
-            "requirement": "<= 5.50 mm & reach >= 15.0 mm & clamp >= 1.60 mm",
-            "pass": true
-          },
-          "v5_gate4_p05ab_3d_packing_drop_and_iron_mm": {
-            "measured": 3.26,
-            "requirement": "ESP32(62x28x22)+EC11(31x19)+WS2812B 0 coll, P10 drop 0, Ø7 iron 0, 0.8mm diff, 3.5mm skirt",
-            "pass": true
-          },
-          "v5_gate5_p06_com_margin_and_m4_depth_mm": {
-            "measured": 6.74,
-            "requirement": "11 fastener groups, CoM > 5.0mm, cav >= 15.0mm, M4 <= 5.0mm, KW11 r=96, rod >= 1.2mm",
-            "pass": true
-          },
-          "v5_gate6_v52_manufacturability_and_dovetail_mm": {
-            "measured": 10.2,
-            "requirement": "M4 >= 10.0mm, win >= 9.0x18.0mm, GX16 >= 24.0mm, P09 dovetail r <= 123.0, 0.20mm films, 6 gussets, P06 cantilever",
+          "v6_gate6_p05_twist_and_dc5525_mm": {
+            "measured": 18.0,
+            "requirement": "Free cantilever tab, debossed dial, 229.5° T18 knob, 0..20° 0 coll, S-channel floor >=17.5mm",
             "pass": true
           }
         },
-        "v5_hard_mesh_gates": {
-          "gate1_p04_wrench_windows_raycast": {
-            "rays_cast": 1064,
-            "leak_rays_into_duct": 0,
-            "min_solid_backwall_mm": 3.5,
+        "v6_hard_mesh_gates": {
+          "gate1_annular_1mm_area_sweep": {
+            "z_range_mm": [
+              76,
+              180
+            ],
+            "slices_checked": 105,
+            "min_annular_clear_area_mm2": 16132.1,
+            "min_area_at_z_mm": 125,
+            "area_at_p02_p04_joint_z133_mm2": 18922.7,
+            "true_2d_slice_z125p5_vane_solid_mm2": 778.1,
+            "true_2d_slice_z125p5_net_free_mm2": 15357.2,
+            "true_2d_slice_z133p5_net_free_mm2": 19152.6,
+            "key_z_samples": [
+              {
+                "z_mm": 76,
+                "r_in_mm": 0.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 44481.9
+              },
+              {
+                "z_mm": 88,
+                "r_in_mm": 43.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 38673.9
+              },
+              {
+                "z_mm": 108,
+                "r_in_mm": 43.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 38673.9
+              },
+              {
+                "z_mm": 128,
+                "r_in_mm": 43.0,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 38673.9
+              },
+              {
+                "z_mm": 130,
+                "r_in_mm": 92.99,
+                "r_out_mm": 118.99,
+                "annular_area_mm2": 17314.0
+              },
+              {
+                "z_mm": 133,
+                "r_in_mm": 90.59,
+                "r_out_mm": 119.29,
+                "annular_area_mm2": 18922.7
+              },
+              {
+                "z_mm": 155,
+                "r_in_mm": 72.99,
+                "r_out_mm": 119.29,
+                "annular_area_mm2": 27967.2
+              },
+              {
+                "z_mm": 180,
+                "r_in_mm": 48.5,
+                "r_out_mm": 122.49,
+                "annular_area_mm2": 39748.1
+              }
+            ],
             "pass": true
           },
-          "gate2_p04_gx16_and_motor_slot_raycast": {
-            "gx16_bore_rays": 161,
-            "gx16_bore_blocked": 0,
-            "gx16_front_wall_mm": 4.0,
-            "gx16_collar_sealed_slit_leaks": 0,
-            "gx16_flange_2xM3_min_depth_mm": 6.7,
-            "gx16_flange_2xM3_min_d_mm": 3.996,
-            "gx16_rear_cavity_depth_mm": 25.1,
-            "gx16_rear_cavity_blocked": 0,
-            "wire_spoke_8x10_blocked": 0,
-            "motor_wire_slot_blocked": 0,
+          "gate2_p02_single_spool_mass": {
+            "solid_volume_cm3": 1104.0,
+            "sliced_plastic_cm3": 662.3,
+            "estimated_sliced_mass_kg": 0.841,
+            "a1_eco_profile_mass_kg": 0.68,
+            "effective_density_g_cm3": 0.762,
+            "slicer_profile": "4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3",
+            "a1_eco_profile_note": "3w (1.26mm)+12% gyroid (non-modal A1 2-spool eco profile)",
+            "limit_kg": 0.95,
             "pass": true
           },
-          "gate3_p02b_guard_real_mesh_gap": {
+          "gate3_integrated_guard_real_mesh": {
             "azimuths_scanned": 56,
-            "measured_max_radial_gap_mm": 5.2,
-            "guard_to_impeller_z_mm": 16.5,
-            "p02_vs_backup_guard_collision_mm3": 0.0,
-            "p02_recess_max_r_mm": 65.5,
-            "p02_recess_h_mm": 3.2,
-            "p02b_retainer_t_mm": 1.4,
-            "steel_mesh_clamp_gap_mm": 1.8,
+            "measured_max_radial_gap_mm": 4.65,
+            "guard_height_mm": 6.0,
+            "guard_to_impeller_lip_z_mm": 30.5,
+            "bed_windward_chamfer_drop_per_ring_mm": 0.661,
             "pass": true
           },
-          "gate4_p05_upper_tier_3d_packing": {
-            "packing_max_collision_mm3": 0.0,
-            "esp32_62x28x22_min_clearance_mm": 3.26,
-            "ws2812b_to_ec11_pcb_gap_mm": 1.77,
-            "p10_vertical_drop_max_collision_mm3": 0.0,
-            "soldering_iron_d7_vertical_max_collision_mm3": 0.0,
-            "p05a_solid_floor_t_mm": 2.8,
-            "top_shaft_wall_t_mm": 1.8,
-            "led_diffuser_t_mm": 0.8,
-            "led_insulating_skirt_h_mm": 3.5,
-            "antirotation_notch_open": true,
-            "top_shaft_cb_d_min_mm": 20.1,
-            "ec11_12p4_corner_radial_clear_mm": 1.282,
-            "wh148_17_radial_clear_mm": 1.55,
-            "standoff_insert_hole_d_mm": 4.0,
-            "lid_boss_insert_hole_d_mm": 4.0,
-            "louver_upper_open_z_min_mm": 230.5,
-            "louver_lower_open_z_max_mm": 214.7,
-            "p10_z_range_mm": [
-              218.0,
-              220.0
-            ],
+          "gate4_side_window_wall_and_knurled_nut": {
+            "side_window_to_duct_min_solid_wall_mm": 2.751,
+            "knurled_nut_d24x6_full_axial_radial_sweep_collision_mm3": 0.0,
+            "knurled_nut_lifted_off_rod_roof_clearance_mm": 0.938,
+            "p06_sleeve_len_mm": 243.42,
+            "rod_top_above_load_plate_mm": 8.08,
+            "rod_protrude_above_knurled_nut_mm": 0.48,
+            "p01_solid_floor_under_rod_mm": 37.5,
+            "p01_m6_sacrificial_films_0p2mm_ok": true,
             "pass": true
           },
-          "gate5_fasteners_kw11_p06_stability": {
-            "fastener_schedule_groups": 11,
-            "m4_motor_penetration_mm": 3.1,
-            "kw11_body_min_r_mm": 101.84,
-            "kw11_roller_min_r_mm": 93.765,
-            "kw11_roller_to_cap_z_gap_mm": 0.02,
-            "kw11_max_collision_mm3": 0.0,
-            "p06_com_print_mm": [
-              2.81,
-              0.66,
-              44.85
-            ],
-            "p06_com_edge_margin_mm": 6.74,
-            "p06_detent_cavity_min_h_mm": 15.55,
-            "rod_bot_margin_mm": 1.21,
-            "rod_top_margin_mm": 1.21,
+          "gate5_ph2_screwdriver_and_m4x16_safety": {
+            "ph2_150mm_motor_screws_collision_mm3": 0.0,
+            "ph2_100mm_motor_screws_collision_mm3": 0.0,
+            "ph2_outer_ears_collision_mm3": 0.0,
+            "motor_plate_thickness_measured_mm": 10.2,
+            "m4x16_motor_penetration_with_washer_mm": 3.95,
+            "m4x16_motor_penetration_no_washer_mm": 5.8,
+            "outer_ear_m4x16_din985_protrusion_mm": 1.9,
+            "sacrificial_films_0p2mm_ok": {
+              "p01_m6_slots_3x": true,
+              "p02_outer_ears_8x": true,
+              "p04_outer_ears_8x": true,
+              "p04_motor_slots_4x": true
+            },
             "pass": true
           },
-          "gate6_v52_assembly_manufacturability": {
-            "p04_m4_washer_slot_min_w_mm": 10.2,
-            "p04_m4_sacrificial_film_0p2mm_ok": true,
-            "p04_flange_window_min_w_mm": 9.2,
-            "p04_flange_window_min_h_mm": 20.414,
-            "p04_flange_sacrificial_film_0p2mm_ok": true,
-            "p04_gx16_rear_depth_mm": 25.1,
-            "p04_lower_6_gusset_ribs_ok": 6,
-            "p09_dovetail_interlock_mm": 2.531,
-            "p09_slide_gap_p03_mm": 0.18,
-            "p09_slide_gap_p04_mm": 0.18,
-            "p09_max_r_mm": 122.92,
-            "p02_guard_boss_inner_wall_mm": 3.5,
-            "p02_guard_sacrificial_film_0p2mm_ok": true,
-            "p03_insert_to_spigot_wall_mm": 2.65,
-            "p06_elastic_beam_t_mm": 2.65,
-            "p06_elastic_relief_slot_h_mm": 1.2,
+          "gate6_p05_twist_lock_and_dc5525_channel": {
+            "p05_55deg_cantilever_slits_and_bottom_free_ok": true,
+            "p05_debossed_dial_marks_0_19to51_85_ok": true,
+            "p07_net_clockwise_travel_deg": 229.47,
+            "p07_t18_spline_bore_ok": true,
+            "p05_twist_lock_0_to_20deg_max_collision_mm3": 0.0,
+            "dc5525_channel_air_duct_leak_rays": 0,
+            "dc5525_channel_min_floor_wall_mm": 18.0,
+            "dc5525_channel_mouth_w_mm": 5.4,
+            "dc5525_channel_inner_w_mm": 6.5,
+            "cny_fa5_pro_collision_mm3": 0.0,
             "pass": true
           },
           "all_hard_gates_pass": true

@@ -1,0 +1,202 @@
+{
+  "schema_version": "6.0.0",
+  "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+  "solver": "Gmsh 5.0 OpenCASCADE (1:1 CAD C3D10, HighOrderOptimize=0 straight-sided) + 14-pt All-Positive Degree-4 Quadrature + Exact 2x2 Schur Complement + SuiteSparse CHOLMOD Direct Sparse Cholesky + ARPACK eigsh",
+  "benchmark_vs_calculix_v3": {
+    "ccx_v3_worst_hz": 140.17,
+    "ccx_v3_nominal_hz": 150.54,
+    "python_c3d10_worst_hz": 141.53,
+    "python_c3d10_nominal_hz": 151.98,
+    "rel_err_worst_pct": 0.97,
+    "rel_err_nominal_pct": 0.96,
+    "max_rel_res6": 5.07e-12,
+    "n_nodes": 61054,
+    "n_tets": 30132,
+    "pass_lt_4pct": true
+  },
+  "v6_p04_geometry": {
+    "housing_od_mm": 245.0,
+    "p04_inner_r_mm": 119.3,
+    "has_inner_flange": false,
+    "has_real_3p5mm_tongue_groove": true,
+    "has_real_42deg_tapered_ears": true,
+    "has_real_9_rings_1p2mm": true,
+    "has_real_full_height_skew_struts_to_z205": true,
+    "has_real_motor_washer_and_bayonet_cutouts": true,
+    "motor_flange_clamp_r_mm": 37.2,
+    "joint_belt_od_mm": 250.0,
+    "outer_ears_n": 8,
+    "outer_ear_bolt_r_mm": 129.0,
+    "hub_tube_od_mm": 86.0,
+    "hub_inner_r_mm": 36.0,
+    "hub_wall_mm": 7.0,
+    "motor_plate_t_mm": 10.2,
+    "fairing_wall_mm": 3.5,
+    "fairing_internal_ribs": 6,
+    "hub_lower_gusset_ribs": 6,
+    "fairing_diffuser_struts": 6,
+    "fairing_diffuser_strut_skew_deg": 12.0,
+    "fan_mass_kg": 0.85,
+    "pod_payload_mass_kg": 0.15
+  },
+  "v6_p04_base_mesh": {
+    "n_nodes": 91625,
+    "n_tets": 46114,
+    "petg_worst_with_pod": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 91625,
+      "n_free_dofs": 271260,
+      "max_rel_res6": 6.93e-12,
+      "elapsed_s": 3.03,
+      "freqs_hz": [
+        158.08,
+        169.95,
+        174.19,
+        293.54,
+        376.98,
+        428.51
+      ],
+      "f1_hz": 158.08
+    },
+    "petg_nominal_with_pod": {
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 91625,
+      "n_free_dofs": 271260,
+      "max_rel_res6": 5.76e-12,
+      "elapsed_s": 2.94,
+      "freqs_hz": [
+        169.76,
+        182.98,
+        186.09,
+        317.08,
+        411.72,
+        469.01
+      ],
+      "f1_hz": 169.76
+    },
+    "petg_stiff_with_pod": {
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.05,
+      "n_nodes": 91625,
+      "n_free_dofs": 271260,
+      "max_rel_res6": 6e-12,
+      "elapsed_s": 2.96,
+      "freqs_hz": [
+        180.75,
+        195.44,
+        197.34,
+        339.52,
+        445.5,
+        508.4
+      ],
+      "f1_hz": 180.75
+    },
+    "petg_worst_bare_no_pod": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 91625,
+      "n_free_dofs": 271260,
+      "max_rel_res6": 8.02e-12,
+      "elapsed_s": 3.4,
+      "freqs_hz": [
+        160.5,
+        174.39,
+        175.07,
+        306.38,
+        408.7,
+        461.64
+      ],
+      "f1_hz": 160.5
+    },
+    "petg_worst_8ears_only_ultra_conservative": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 91625,
+      "n_free_dofs": 271260,
+      "max_rel_res6": 6.65e-12,
+      "elapsed_s": 3.07,
+      "freqs_hz": [
+        152.18,
+        163.81,
+        166.19,
+        268.04,
+        354.74,
+        419.88
+      ],
+      "f1_hz": 152.18
+    }
+  },
+  "v6_p04_fine_mesh": {
+    "n_nodes": 114472,
+    "n_tets": 57332,
+    "petg_worst_with_pod": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 114472,
+      "n_free_dofs": 339045,
+      "max_rel_res6": 4.37e-12,
+      "elapsed_s": 4.73,
+      "freqs_hz": [
+        155.85,
+        167.31,
+        172.82,
+        290.17,
+        372.83,
+        423.92
+      ],
+      "f1_hz": 155.85
+    },
+    "petg_nominal_with_pod": {
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 114472,
+      "n_free_dofs": 339045,
+      "max_rel_res6": 1.15e-11,
+      "elapsed_s": 4.59,
+      "freqs_hz": [
+        167.45,
+        180.09,
+        184.64,
+        313.45,
+        407.21,
+        464.08
+      ],
+      "f1_hz": 167.45
+    },
+    "petg_worst_8ears_only_ultra_conservative": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 114472,
+      "n_free_dofs": 339045,
+      "max_rel_res6": 4.52e-12,
+      "elapsed_s": 4.09,
+      "freqs_hz": [
+        150.22,
+        162.34,
+        163.2,
+        264.76,
+        349.99,
+        415.45
+      ],
+      "f1_hz": 150.22
+    },
+    "mesh_diff_worst_pct": 1.43,
+    "mesh_diff_nominal_pct": 1.38,
+    "mesh_diff_8ears_only_pct": 1.3,
+    "mesh_independence_pass_lt_3pct": true
+  },
+  "criteria": {
+    "f1_worst_petg_conservative_hz": 155.85,
+    "f1_nominal_petg_conservative_hz": 167.45,
+    "f1_worst_8ears_only_hz": 150.22,
+    "opus_v6_gate_f1_ge_150hz": true,
+    "safe_rpm_cap_rpm": 3350.0,
+    "f1_req_for_3350rpm_2p5x_hz": 139.58,
+    "pass_safe_cap_3350rpm": true,
+    "f1_req_for_3900rpm_2p5x_hz": 162.5,
+    "pass_full_3900rpm_isotropic_petg": false,
+    "fdm_anisotropy_caution": "1:1 CAD-faithful isotropic PETG fine-mesh C3D10 f1_worst=155.85 Hz (>150 Hz v6.0 gate & >139.6 Hz 3350 RPM 2.5x gate; 8-ears-only fine=150.22 Hz) and f1_nom=167.45 Hz (>162.5 Hz), but FDM printed PETG has 0.65-0.80x lower Z-layer interlaminar stiffness; keep the P05 breakaway 85% mechanical stop (3315 RPM) & Phase-2 <=3350 RPM cap until a real printed P04 passes phyphox tap test >= 162.5 Hz."
+  }
+}

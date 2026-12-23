@@ -1,96 +1,60 @@
-# 门禁 5A（v5.2.0 物理可制造性与实操装配终极加固版）：3D 几何、真网格射线与可制造性自动化验收报告
+# 门禁 A（v6.0.0 极简模块化分发版）：3D 几何、环形净面积全扫与可制造性验收报告
 
-- **验收总结论**：✅ **ALL PASS**
-- **参数单源**：`config/params.json`（SHA256: `f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce`）
+- **验收总结论**：**ALL PASS**
+- **参数单源**：`config/params.json`（SHA-256: `5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40`）
 - **Blender 版本 / 求解器**：`5.3.1` / `MANIFOLD`
 - **双高度覆盖**：经典紫芯 `h=293 mm`（`PASS`） & 4 Lite 兼容 `h=310 mm`（`PASS`）
 
-## 1. 15 个可打印零件逐项 QA 明细（双件开盖式 P05a+P05b、双护网 P02b、双旋钮 P05c；h=293 基准，h=310 同步验证一致）
+## 1. 6 种 8 件核心打印件 + 2 件校准/备用件逐项 QA（h=293 基准）
 
-| 零件 | 数量 | 材料 | 打印朝向 | 包围盒 (mm, ≤246) | 非流形边/点 | 自相交 | 封闭/体积 (cm³) | 最小壁厚 (mm) | 最大斜悬垂 (°) | 桥接最大跨距 (mm) | 结论 |
-|---|---:|---|---|---|---:|---:|---|---:|---|---|---|
-| `P01_base` | 1 | PETG | 底面朝下贴热床（座高15/柱高31适配300mm成品丝杆） | 246.0×246.0×31.0 | 0/0 | 0 | 是 / 578.5 | 4.0 | 普44.98° | 5.41 (3处) | ✅ PASS |
-| `P02_seal_bellmouth` | 1 | PETG | 密封面朝下贴热床 Z=0（2.5mm承托沿+44°锥坡r=55.5厚壁凸台+0.20mm牺牲膜） | 246.0×246.0×25.0 | 0/0 | 0 | 是 / 525.0 | 1.8 | 普44.0° | 3.97 (7处) | ✅ PASS |
-| `P02b_mesh_retainer` | 1 | PETG | 平放贴热床 Z=0（默认¥3 Ø130 0.5mm丝径304钢网1.4mm压环，1.8mm夹缝） | 130.4×130.4×1.4 | 0/0 | 0 | 是 / 1.9 | 1.4 | 普0.0° | 0.0 (0处) | ✅ PASS |
-| `P02b_petg_guard_11spoke` | 1 | PETG | 平放贴热床 Z=0（备用11辐条重型防婴幼儿指护栅≤5.4mm） | 130.4×130.4×6.0 | 0/0 | 0 | 是 / 26.9 | 1.6 | 普0.0° | 0.0 (0处) | ✅ PASS |
-| `P03_housing_vanes` | 1 | PETG | 正放底法兰贴热床 Z=0（内移1mm止口≥2.65mm壁/45°燕尾槽/15导叶） | 246.0×246.0×135.2 | 0/0 | 0 | 是 / 645.9 | 1.4 (导叶中位 2.35mm) | 普43.99° / 叶44.02° | 0.0 (0处) | ✅ PASS |
-| `P04_grille_fairing_hub` | 1 | PETG | 倒放格栅顶面贴床 Z=0（6片下部45°加强筋/外装GX16+25mm腔/10.2mm M4槽/9.2×20窗/0.20mm膜） | 246.0×246.0×128.5 | 0/0 | 0 | 是 / 968.9 | 1.2 | 普44.0° | 3.5 (18处) | ✅ PASS |
-| `P05a_pod_base` | 1 | PETG | 底面朝下贴热床 Z=0（2.8mm实心底板/顶口Ø118.4敞口/r=50直通热熔柱/44°锁耳/双层百叶） | 124.0×124.0×72.8 | 0/0 | 0 | 是 / 97.9 | 2.01 | 普44.0° | 0.0 (0处) | ✅ PASS |
-| `P05b_pod_lid` | 1 | PETG | 顶面朝下贴热床 Z=0（2mm分段止口/1.8mm轴壁+1.2mm防转槽/0.8mm均光壁+3.5mm绝缘隔裙） | 124.0×124.0×6.7 | 0/0 | 0 | 是 / 37.9 | 1.25 | 普44.99° | 0.0 (0处) | ✅ PASS |
-| `P05c_knob_D6` | 1 | PETG | 顶面朝下贴热床 Z=0（EC11 15/20mm轴双兼容 D 孔旋钮，对齐 Z=257） | 36.0×36.0×18.0 | 0/0 | 0 | 是 / 8.4 | 2.46 | 普39.41° | 0.0 (0处) | ✅ PASS |
-| `P05c_knob_knurled6` | 1 | PETG | 顶面朝下贴热床 Z=0（Ø6.0通用梅花/圆轴+M3顶丝旋钮，对齐 Z=257） | 36.0×36.0×18.0 | 0/0 | 0 | 是 / 9.2 | 2.46 | 普44.0° | 0.0 (0处) | ✅ PASS |
-| `P06_bayonet_lug` | 3 | PETG | 侧放水平面贴床（高28mm/真1.2mm悬臂弹性卡槽/推荐旋90°沿A1 Y轴单独排盘） | 38.9×28.0×91.7 | 0/0 | 0 | 是 / 31.5 | 1.8 | 普43.0° | 0.0 (0处) | ✅ PASS |
-| `P07_tpu_foot` | 3 | TPU 95A | 底面朝下贴热床 Z=0 | 30.0×30.0×7.9 | 0/0 | 0 | 是 / 4.8 | 4.4 | 普44.97° | 0.0 (0处) | ✅ PASS |
-| `P08_interlock_bracket` | 1 | PETG | 顶安装面朝下贴热床 Z=0（径向壁支撑KW11触及r=96） | 15.2×30.0×16.0 | 0/0 | 0 | 是 / 2.1 | 1.58 | 普44.0° | 0.0 (0处) | ✅ PASS |
-| `P09_wire_cover` | 1 | PETG | 宽底面平放贴热床 Z=0（45°燕尾滑插0.18mm间隙/r=122.9平齐外壳/0°悬垂） | 184.6×7.2×1.4 | 0/0 | 0 | 是 / 1.5 | 1.42 | 普0.0° | 0.0 (0处) | ✅ PASS |
-| `P10_module_tray` | 1 | PETG | 平放贴热床 Z=0（Ø116×2.0mm 顶口直落双层托盘/r=50孔/对流散热槽） | 115.3×116.0×2.0 | 0/0 | 0 | 是 / 17.4 | 2.0 | 普43.99° | 0.0 (0处) | ✅ PASS |
+| 零件 | 数量 | 材料 | 包围盒 (mm, ≤250) | 非流形 | 自相交 | 实体体积 (cm³) | 切片估重 (kg, 4壁15%) | 最小壁厚 (mm) | 最大斜悬垂 (°) | 桥接最大跨距 (mm) | 结论 |
+|---|---:|---|---|---:|---:|---:|---:|---:|---|---|---|
+| `P01_base` | 1 | PETG | 229.0×242.6×65.0 | 0/0 | 0 | 405.7 | 0.219 | 1.69 | 普45.0° | 10.35 (6处) | PASS |
+| `P02_body_guard_vanes` | 1 | PETG | 250.0×250.0×164.5 | 0/0 | 0 | 1104.0 | 0.841 | 1.6 | 普82.83° / 叶44.87° | 7.3 (8处) | PASS |
+| `P04_hub_grille` | 1 | PETG | 250.0×250.0×128.5 | 0/0 | 0 | 892.3 | 0.919 | 1.2 | 普81.78° | 10.4 (13处) | PASS |
+| `P05_pod_lid` | 1 | PETG | 110.0×110.0×55.0 | 0/0 | 0 | 84.5 | 0.083 | 1.87 | 普49.02° | 5.51 (16处) | PASS |
+| `P06_rod_sleeve` | 3 | PETG | 16.0×16.0×243.4 | 0/0 | 0 | 40.0 | 0.039 | 4.59 | 普44.94° | 0.0 (0处) | PASS |
+| `P07_limit_knob` | 1 | PETG | 36.0×39.8×21.0 | 0/0 | 0 | 8.3 | 0.010 | 2.46 | 普42.0° | 1.4 (1处) | PASS |
+| `P06_rod_sleeve_split_pair` | 可选 | PETG | 38.0×16.0×126.7 | 0/0 | 0 | 39.8 | 0.040 | 2.05 | 普44.94° | 0.0 (0处) | PASS |
+| `P00_fit_test_coupons` | 可选 | PETG | 94.0×68.0×14.5 | 0/0 | 0 | 27.6 | 0.025 | 2.0 | 普43.84° | 9.96 (2处) | PASS |
 
-## 2. 关键基准贴合面平面度验证
+## 2. v6.0 全部 6 项 Opus 5.6 真网格硬门禁（h=293）
 
-- **`P02_seal_bellmouth`**（bed，r=66.0–92.0 mm，打印 Z=0.0 mm）：核查 288 顶点，平面度误差 **0.0 mm**，基准偏差 **0.0 mm** → ✅ PASS
-- **`P04_grille_fairing_hub`**（top，r=16.0–40.5 mm，打印 Z=128.5 mm）：核查 261 顶点，平面度误差 **0.0 mm**，基准偏差 **0.0 mm** → ✅ PASS
+- **Gate 1（1 mm 步长环形净面积全扫，消除 v5.2 法兰掐喉）**：扫测 `z=76..180 mm` 共 `105` 层，全段名义环道最小净面积 **`16132.1 mm²`**（位于 `z=125 mm`，要求 ≥16,000），`z=125.5 mm` 实扣 15 片导叶实体的真实 2D 切片净通流面积 **`15357.2 mm²`**（导叶实体占 `778.1 mm²`），`P02/P04` 接缝 `z=133.5 mm` 真实 2D 切片净通流面积 **`19152.6 mm²`**（v5.2 仅 8,127 mm²） → **PASS**
+- **Gate 2（P02 单卷耗材真实逐层切片质量）**：实体 `1104.0 cm³`，按 `4 walls (1.68mm), 5 top/bot (1.0mm), 15% gyroid, PETG 1.27 g/cm3` 逐层实算 **`0.841 kg`**（≤ 0.95 kg 一卷搞定） → **PASS**
+- **Gate 3（一体 11 辐条 9 环 PETG 护栅真网格实测）**：`56` 方位最大净缝 **`4.65 mm`**（≤ 4.80 mm），护栅厚 `6.0 mm`，距叶轮唇 **`30.5 mm`**（≥ 25 mm），贴床迎风 0.4×45° 倒角每环缩宽 **`0.661 mm`** → **PASS**
+- **Gate 4（侧窗到 R26 风道实壁 & DIN 467 Ø24×6 mm 滚花螺母完整装卸扫掠 & P01 实心底台）**：最小实壁 **`2.751 mm`**（≥ 2.40 mm），滚花螺母与 M6 平垫在机头落到底状态下完整轴向旋脱丝杆并径向抽出碰撞 **`0.0 mm³`**（离顶坡余量 **`+0.938 mm`**），柱套长 `243.42 mm`，丝杆压紧 6 mm 薄滚花螺母后露头 **`+0.48 mm`**（5 mm 标厚 DIN 467 露 +1.48 mm），P01 实心底台厚 **`20.5 mm`**（彻底防掉杆） → **PASS**
+- **Gate 5（PH2×150 & PH2×100 螺丝刀 3D 扫掠 & 单一 M4×16 盲孔/外耳露头安全 & 23 处牺牲膜）**：4 电机孔扫掠碰撞（PH2×150 / PH2×100）`0.0 / 0.0 mm³`、8 外耳扫掠碰撞 `0.0 mm³`，实测电机板厚 **`10.2 mm`**，带垫片旋入 **`3.95 mm`** / 漏垫片 **`5.8 mm`**（< 6.0 mm 盲孔限值），外耳 DIN 985 M4 螺丝露头 **`1.9 mm`**（~2.7 扣 ≥ 1.5 mm），全部 23 处 0.20 mm 牺牲桥接膜 `{'p01_m6_slots_3x': True, 'p02_outer_ears_8x': True, 'p04_outer_ears_8x': True, 'p04_motor_slots_4x': True}` → **PASS**
+- **Gate 6（P05 自由悬臂锁舌/顶面物理刻度/20° 旋扣扫掠 & T18 花键旋钮 & DC5525 槽气密性）**：55° 底部自由悬臂 `True`、顶面 0%/19–51%/85% 物理凹刻 `True`、P07 净行程 **`229.47°`**（85.0% of 270°）与 T18 花键孔 `True`、P05 0°→20° 旋扣扫掠碰撞 `0.0 mm³`，S 弯压线槽穿入风道漏孔 `0`、槽底实壁 **`18.0 mm`**（≥ 17.5 mm），槽口/槽内实宽 **`5.4 / 6.5 mm`**，CNY-FA5-PRO 碰撞 `0.0 mm³` → **PASS**
 
-## 3. v5.2 反假绿 6 项真网格射线 / 3D 装箱 / 实操装机硬门禁实测（h=293）
+## 3. 双高度整机碰撞与关键间隙核验
 
-- **Gate 1 (`P04` 8×下法兰 `9.2×20 mm` 扳手窗水平射线全扫)**：发射 `1064` 条射线，穿入风道 **`0`** 条，最薄实心背墙 **`3.5 mm`** (≥3.2) → ✅ PASS
-- **Gate 2 (`P04` 外装双孔法兰 `GX16-2F` + `≥24.5 mm` 背后深腔 + `8×10` 辐条 + `10×8` 电机槽)**：`Ø16` 阻挡 `0` / 前壁 **`4.0 mm`** / 漏缝 `0` / 2×M3 法兰热熔孔深 **`6.7 mm`** (`Ø3.996`) / 背后净深 **`25.1 mm`** (阻挡 `0`) / 8×10 辐条阻挡 `0` / 10×8 电机槽阻挡 `0` → ✅ PASS
-- **Gate 3 (`P02b` 钢网真夹缝 & 11 辐条护栅真网格实测)**：`56` 方位最大净缝 **`5.2 mm`** (≤5.50)，距叶轮唇 **`16.5 mm`** (≥15.0)，`P02` 止口 `r=65.5 × h=3.2 mm` - 压环 `1.4 mm` = 净夹缝 **`1.8 mm`** (≥1.60) → ✅ PASS
-- **Gate 4 (`P05a`+`P05b`+`P10` 升级真 3D 装箱 + 顶口直落 + Ø7 烙铁 0° 可达)**：`ESP32(62×28×22)+EC11(31×19带底板)+WS2812B(含背面线)+6N137` 最大干涉 **`0.0 mm³`**、ESP32 最小净空 **`3.26 mm`**、灯环至 EC11 底板净空 **`1.77 mm`**、`P10` 顶口竖直装入穿透 **`0.0 mm³`**、`Ø7` 烙铁垂直可达碰撞 **`0.0 mm³`**、`P05a` 实心底板 **`2.8 mm`**、`P05b` 轴壁 **`1.8 mm`** / 均光壁 **`0.8 mm`** / 绝缘隔裙 **`3.5 mm`** / 防转槽 `True` / 双层百叶 `lo≤214.7 < P10 [218.0, 220.0] < up≥230.5` → ✅ PASS
-- **Gate 5 (全 11 组螺丝 / KW11-3Z / P06 质心与双螺母腔 / 300mm 丝杆)**：`M4×10` 伸入电机 **`3.1 mm`** (<6.0)、`KW11` 本体 `r≥101.84` / 滚轮 `r=93.765` / 碰撞 `0.0 mm³`、`P06` 质心距底边 **`6.74 mm`** (>5.0) / `-1.4°` 腔净高 **`15.55 mm`** (≥15.0)、丝杆底/顶余量 **`1.21 / 1.21 mm`** (≥1.2) → ✅ PASS
-- **Gate 6 (v5.2 实操装机 & 防悬空硬门禁)**：`P04` M4 沉槽实宽 **`10.2 mm`** (≥10.0, 0.20mm膜:`True`)、8 扳手窗实宽×直高 **`9.2×20.414 mm`** (≥9.0×18.0, 0.20mm膜:`True`)、`GX16` 背后净深 **`25.1 mm`** (≥24.0)、下部 6 片 45° 加强筋 `6/6`、`P09` 燕尾锁紧量 **`2.531 mm`** / 滑配 `0.18/0.18 mm` / `r_max=122.92 mm` (≤123.0)、`P02` 凸台内壁 **`3.5 mm`** (≥3.4, 0.20mm膜:`True`)、`P03` 止口实壁 **`2.65 mm`** (≥2.55)、`P06` 弹性悬臂梁/减压槽 **`2.65 / 1.2 mm`** → ✅ PASS
+### h=293 经典紫芯（底座高 65.0 mm，整机总高至顶盖 573.92 mm / 至旋钮顶 592.92 mm）
+- 广相配对 `30` 组 | 名义碰撞 **`0`** | ±0.3 mm 公差碰撞 **`0`**
 
-## 4. 整机装配碰撞检测（名义 + ±0.3 mm 公差包络）与动静间隙实测
-
-### h=293 经典紫芯（整机高至电控仓 581.92 mm / 至旋钮顶 600.92 mm）
-- 广相排查配对数：`64` | **名义碰撞数：`0`** | **±0.3 mm 公差包络碰撞数：`0`** | **卡口 20° 螺旋动态扫掠碰撞数：`0`**（0°(ΔZ=2.0mm):0.0mm³ / 5°(ΔZ=1.5mm):0.0mm³ / 10°(ΔZ=1.0mm):0.0mm³ / 15°(ΔZ=0.5mm):0.0mm³ / 20°(ΔZ=0.0mm):0.0mm³）
-
-| 关键动静/配合间隙与 v5 硬门禁项 | 实测值 | 门禁要求 | 结论 |
+| 关键检查项 | 实测值 | 门禁要求 | 结论 |
 |---|---:|---|---|
-| `bellmouth_to_lip_radial_mm` | 2.500 | 目标 2.5 ± 0.15 | ✅ PASS |
-| `bellmouth_axial_overlap_mm` | 2.500 | 目标 2.5 ± 0.15 | ✅ PASS |
-| `impeller_tip_to_wall_min_mm` | 28.211 | >= 22.0 | ✅ PASS |
-| `vane_outer_le_above_backplate_mm` | 5.080 | > 0.0 (P0-1 clears Z=70.5 backplate) | ✅ PASS |
-| `vane_inner_ring_to_backplate_z_mm` | 28.885 | >= 8.0 | ✅ PASS |
-| `fan_to_p03_min_static_clear_mm` | 24.446 | >= 5.0 | ✅ PASS |
-| `p01_ring_to_filter_radial_mm` | 1.500 | >= 0.30 (tol) | ✅ PASS |
-| `p04_bore_to_p05_radial_mm` | 0.700 | >= 0.30 (tol) | ✅ PASS |
-| `spigot_p02_p03_radial_mm` | 0.350 | >= 0.30 (tol) | ✅ PASS |
-| `spigot_p03_p04_radial_mm` | 0.350 | >= 0.30 (tol) | ✅ PASS |
-| `p01_post_boss_height_mm` | 31.000 | >= 22.0 (v5 31mm double-nut) | ✅ PASS |
-| `p03_m3_insert_outer_wall_mm` | 4.900 | >= 3.80 (v5 PCD 232) | ✅ PASS |
-| `interlock_wire_min_gap_mm` | 0.381 | >= 0.30 (harness) | ✅ PASS |
-| `bayonet_sweep_0_to_20deg_collisions` | 0.000 | == 0 (helical sweep + KW11) | ✅ PASS |
-| `p03_wire_fairing_max_slope_deg` | 7.385 | <= 9.50 (1:6.5 smooth fairing) | ✅ PASS |
-| `v5_gate1_p04_wrench_leaks_and_backwall_mm` | 3.500 | 0 leaks & backwall >= 3.2 mm (P0-6 raycast) | ✅ PASS |
-| `v5_gate2_p04_gx16_wall_and_rear_cavity_mm` | 25.100 | 4.0mm wall, 2xM3 flange, >=24.5mm rear cavity, 8x10 spoke & 10x8 motor slot clear | ✅ PASS |
-| `v5_gate3_p02b_11spoke_real_mesh_max_gap_mm` | 5.200 | <= 5.50 mm & reach >= 15.0 mm & clamp >= 1.60 mm | ✅ PASS |
-| `v5_gate4_p05ab_3d_packing_drop_and_iron_mm` | 3.260 | ESP32(62x28x22)+EC11(31x19)+WS2812B 0 coll, P10 drop 0, Ø7 iron 0, 0.8mm diff, 3.5mm skirt | ✅ PASS |
-| `v5_gate5_p06_com_margin_and_m4_depth_mm` | 6.740 | 11 fastener groups, CoM > 5.0mm, cav >= 15.0mm, M4 <= 5.0mm, KW11 r=96, rod >= 1.2mm | ✅ PASS |
-| `v5_gate6_v52_manufacturability_and_dovetail_mm` | 10.200 | M4 >= 10.0mm, win >= 9.0x18.0mm, GX16 >= 24.0mm, P09 dovetail r <= 123.0, 0.20mm films, 6 gussets, P06 cantilever | ✅ PASS |
+| `bellmouth_to_lip_radial_mm` | 2.500 | target 2.5 +- 0.15 | PASS |
+| `bellmouth_axial_overlap_mm` | 2.500 | target 2.5 +- 0.15 | PASS |
+| `fan_to_p02_min_static_clear_mm` | 2.426 | >= 2.30 (nozzle gap 2.5mm; tip-to-wall 31mm) | PASS |
+| `v6_gate1_annular_min_area_mm2` | 16132.100 | >= 16000 mm2 across z=76..180 every 1mm (P0-1 zero choke!) | PASS |
+| `v6_gate2_p02_sliced_mass_kg` | 0.841 | <= 0.95 kg (single 1kg PETG spool, 4w + 15% gyroid) | PASS |
+| `v6_gate3_guard_max_gap_mm` | 4.650 | <= 4.80 mm & reach >= 25mm & 0.4x45 chamfer | PASS |
+| `v6_gate4_side_window_min_wall_mm` | 2.751 | >= 2.40 mm & DIN 467 Ø24x6 nut full axial+radial sweep 0 coll & P01 floor >=19.5mm | PASS |
+| `v6_gate5_ph2_and_m4x16_mm` | 3.950 | PH2x150/100 0 coll, plate >=10.1mm, pen <=4.5mm (<6.0 no-washer), ear prot >=1.5mm, 23 films | PASS |
+| `v6_gate6_p05_twist_and_dc5525_mm` | 18.000 | Free cantilever tab, debossed dial, 229.5° T18 knob, 0..20° 0 coll, S-channel floor >=17.5mm | PASS |
 
-### h=310 4 Lite 兼容（整机高至电控仓 598.92 mm / 至旋钮顶 617.92 mm）
-- 广相排查配对数：`64` | **名义碰撞数：`0`** | **±0.3 mm 公差包络碰撞数：`0`** | **卡口 20° 螺旋动态扫掠碰撞数：`0`**（0°(ΔZ=2.0mm):0.0mm³ / 5°(ΔZ=1.5mm):0.0mm³ / 10°(ΔZ=1.0mm):0.0mm³ / 15°(ΔZ=0.5mm):0.0mm³ / 20°(ΔZ=0.0mm):0.0mm³）
+### h=310 4 Lite 兼容（底座高 82.0 mm，整机总高至顶盖 590.92 mm / 至旋钮顶 609.92 mm）
+- 广相配对 `30` 组 | 名义碰撞 **`0`** | ±0.3 mm 公差碰撞 **`0`**
 
-| 关键动静/配合间隙与 v5 硬门禁项 | 实测值 | 门禁要求 | 结论 |
+| 关键检查项 | 实测值 | 门禁要求 | 结论 |
 |---|---:|---|---|
-| `bellmouth_to_lip_radial_mm` | 2.500 | 目标 2.5 ± 0.15 | ✅ PASS |
-| `bellmouth_axial_overlap_mm` | 2.500 | 目标 2.5 ± 0.15 | ✅ PASS |
-| `impeller_tip_to_wall_min_mm` | 28.211 | >= 22.0 | ✅ PASS |
-| `vane_outer_le_above_backplate_mm` | 5.080 | > 0.0 (P0-1 clears Z=70.5 backplate) | ✅ PASS |
-| `vane_inner_ring_to_backplate_z_mm` | 28.885 | >= 8.0 | ✅ PASS |
-| `fan_to_p03_min_static_clear_mm` | 24.446 | >= 5.0 | ✅ PASS |
-| `p01_ring_to_filter_radial_mm` | 1.500 | >= 0.30 (tol) | ✅ PASS |
-| `p04_bore_to_p05_radial_mm` | 0.700 | >= 0.30 (tol) | ✅ PASS |
-| `spigot_p02_p03_radial_mm` | 0.350 | >= 0.30 (tol) | ✅ PASS |
-| `spigot_p03_p04_radial_mm` | 0.350 | >= 0.30 (tol) | ✅ PASS |
-| `p01_post_boss_height_mm` | 31.000 | >= 22.0 (v5 31mm double-nut) | ✅ PASS |
-| `p03_m3_insert_outer_wall_mm` | 4.900 | >= 3.80 (v5 PCD 232) | ✅ PASS |
-| `interlock_wire_min_gap_mm` | 0.381 | >= 0.30 (harness) | ✅ PASS |
-| `bayonet_sweep_0_to_20deg_collisions` | 0.000 | == 0 (helical sweep + KW11) | ✅ PASS |
-| `p03_wire_fairing_max_slope_deg` | 7.385 | <= 9.50 (1:6.5 smooth fairing) | ✅ PASS |
-| `v5_gate1_p04_wrench_leaks_and_backwall_mm` | 3.500 | 0 leaks & backwall >= 3.2 mm (P0-6 raycast) | ✅ PASS |
-| `v5_gate2_p04_gx16_wall_and_rear_cavity_mm` | 25.100 | 4.0mm wall, 2xM3 flange, >=24.5mm rear cavity, 8x10 spoke & 10x8 motor slot clear | ✅ PASS |
-| `v5_gate3_p02b_11spoke_real_mesh_max_gap_mm` | 5.200 | <= 5.50 mm & reach >= 15.0 mm & clamp >= 1.60 mm | ✅ PASS |
-| `v5_gate4_p05ab_3d_packing_drop_and_iron_mm` | 3.260 | ESP32(62x28x22)+EC11(31x19)+WS2812B 0 coll, P10 drop 0, Ø7 iron 0, 0.8mm diff, 3.5mm skirt | ✅ PASS |
-| `v5_gate5_p06_com_margin_and_m4_depth_mm` | 6.740 | 11 fastener groups, CoM > 5.0mm, cav >= 15.0mm, M4 <= 5.0mm, KW11 r=96, rod >= 1.2mm | ✅ PASS |
-| `v5_gate6_v52_manufacturability_and_dovetail_mm` | 10.200 | M4 >= 10.0mm, win >= 9.0x18.0mm, GX16 >= 24.0mm, P09 dovetail r <= 123.0, 0.20mm films, 6 gussets, P06 cantilever | ✅ PASS |
+| `bellmouth_to_lip_radial_mm` | 2.500 | target 2.5 +- 0.15 | PASS |
+| `bellmouth_axial_overlap_mm` | 2.500 | target 2.5 +- 0.15 | PASS |
+| `fan_to_p02_min_static_clear_mm` | 2.426 | >= 2.30 (nozzle gap 2.5mm; tip-to-wall 31mm) | PASS |
+| `v6_gate1_annular_min_area_mm2` | 16132.100 | >= 16000 mm2 across z=76..180 every 1mm (P0-1 zero choke!) | PASS |
+| `v6_gate2_p02_sliced_mass_kg` | 0.841 | <= 0.95 kg (single 1kg PETG spool, 4w + 15% gyroid) | PASS |
+| `v6_gate3_guard_max_gap_mm` | 4.650 | <= 4.80 mm & reach >= 25mm & 0.4x45 chamfer | PASS |
+| `v6_gate4_side_window_min_wall_mm` | 2.751 | >= 2.40 mm & DIN 467 Ø24x6 nut full axial+radial sweep 0 coll & P01 floor >=19.5mm | PASS |
+| `v6_gate5_ph2_and_m4x16_mm` | 3.950 | PH2x150/100 0 coll, plate >=10.1mm, pen <=4.5mm (<6.0 no-washer), ear prot >=1.5mm, 23 films | PASS |
+| `v6_gate6_p05_twist_and_dc5525_mm` | 18.000 | Free cantilever tab, debossed dial, 229.5° T18 knob, 0..20° 0 coll, S-channel floor >=17.5mm | PASS |

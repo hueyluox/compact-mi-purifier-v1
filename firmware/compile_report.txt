@@ -1,19 +1,35 @@
-# ESPHome v5.2 Configuration & C++ Codegen Validation Report
-# Generated locally: 2026-12-21T06:55:53Z
-# params.json SHA-256: f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce
+# ESPHome v6.0.0 Configuration & C++ Codegen Validation Report
+# Generated locally: 2026-12-23T05:23:33Z (test_state_machine transcript appended on frozen YAML)
+# params.json SHA-256: 5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40
+# purifier.yaml SHA-256: e432aafe7c07d1286e53c08a79213fbce987d24bba55f5157bb0808ee7c71170
 # ESPHome Version: Version: 2026.12.2
-# Note: Full ESP-IDF binary link (firmware.factory.bin) was verified in v3 Colab; this v5.2 report verifies full schema validation (esphome config) + full C++ code generation (esphome compile --only-generate) + sync_params.py --check + 37/37 Gate C unit tests.
+# Validation Scope: esphome config RC=0 + esphome compile --only-generate RC=0 (C++ source codegen verified; full ESP-IDF toolchain binary link is performed on the builder's flash machine) + sync_params --check RC=0 + 37/37 Gate C unit tests PASS
 
-=== [1/4] esphome config firmware/purifier.yaml (RC=0) ===
+=== [1/4] sync_params.py --check ===
+OK: firmware/purifier.yaml is in sync with config/params.json (sha256=5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40)
+
+=== [2/4] esphome compile --only-generate (RC=0) ===
+INFO ESPHome 2026.12.2
+INFO Reading configuration firmware/purifier.yaml...
+WARNING 'ota' password wastes significant flash and RAM; using 'encryption' instead is recommended - see https://esphome.io/components/ota/esphome/#configuration-variables
+INFO Core config or version changed, cleaning build files...
+INFO Generating C++ source...
+INFO Setting CONFIG_LWIP_MAX_SOCKETS to 19 (TCP=11 [api=3, captive_portal=3, web_server=5], UDP=5 [captive_portal=1, mdns=2, web_server_idf=2], TCP_LISTEN=3 [api=1, ota=1, web_server_base=1])
+INFO Successfully generated source code.
+
+=== [3/4] esphome config firmware/purifier.yaml (RC=0) ===
+INFO ESPHome 2026.12.2
+INFO Reading configuration firmware/purifier.yaml...
+WARNING 'ota' password wastes significant flash and RAM; using 'encryption' instead is recommended - see https://esphome.io/components/ota/esphome/#configuration-variables
 substitutions:
   device_name: compact-air-purifier
   friendly_name: Compact Air Purifier
-  params_sha256: f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce
+  params_sha256: 5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40
   selected_fan_model: FLH175P-DC24V-A2
-  pwm_sleep_min: '17'
-  pwm_sleep: '28'
-  pwm_low: '48'
-  pwm_mid: '62'
+  pwm_sleep_min: '15'
+  pwm_sleep: '17'
+  pwm_low: '53'
+  pwm_mid: '64'
   pwm_high: '76'
   pwm_boost: '85'
   pwm_freq_hz: '25000'
@@ -22,10 +38,10 @@ substitutions:
   fan_rated_rpm: '3900'
   fan_max_safe_rpm: '3350'
   fan_overcurrent_a: '3.6'
-  avoid_rpm_min: '600'
-  avoid_rpm_max: '960'
-  avoid2_rpm_min: '1200'
-  avoid2_rpm_max: '1760'
+  avoid_rpm_min: '720'
+  avoid_rpm_max: '1020'
+  avoid2_rpm_min: '1040'
+  avoid2_rpm_max: '1980'
   bedtime_purge_ms: '900000'
   clog_power_drop_ratio: '0.90'
   bearing_power_rise_ratio: '1.10'
@@ -34,7 +50,7 @@ substitutions:
 esphome:
   name: compact-air-purifier
   friendly_name: Compact Air Purifier
-  comment: compact-mi-purifier-v1 | fan=FLH175P-DC24V-A2 | params_sha256=f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce
+  comment: compact-mi-purifier-v1 | fan=FLH175P-DC24V-A2 | params_sha256=5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40
   min_version: 2025.5.0
   on_boot:
     - priority: 800.0
@@ -67,29 +83,29 @@ esphome:
             if (id(g_saved_on)) {
               // Restore pre-outage mode & speed (honor P2-1 sleep floor pwm_sleep_min; cap Boost -> High)
               float sp = id(g_saved_speed);
-              if (sp < 17.0f) sp = 62.0f;
+              if (sp < 15.0f) sp = 64.0f;
               if (sp > 76.0f) sp = 76.0f;
-              // R2-P1-3 + v5.2 Dual-Band: 4-point calibrated interpolation + Band 1 [590,980] & Band 2 [1180,1760]
+              // v6.0 Dual-Band: 4-point resonance-free calibrated interpolation {53,64,76,top_p} + Band 1 [720,1020] & Band 2 [1040,1980]
               auto pred_rpm = [&](float d) -> float {
                 if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
-                  const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
-                  const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
-                  int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+                  const float top_p = (id(g_base_top_pwm) >= 79.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+                  const float pts[4] = {53.0f, 64.0f, 76.0f, top_p};
+                  int seg = (d <= 64.0f) ? 0 : ((d <= 76.0f) ? 1 : 2);
                   float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
                   return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
                 }
                 return (d / 100.0f) * 3900.0f;
               };
               auto in_avoid_band = [&](float r, float margin) -> bool {
-                const float b1_lo = 600.0f, b1_hi = 960.0f;
-                const float b2_lo = 1200.0f, b2_hi = 1760.0f;
+                const float b1_lo = 720.0f, b1_hi = 1020.0f;
+                const float b2_lo = 1040.0f, b2_hi = 1980.0f;
                 bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
                 bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
                 return in1 || in2;
               };
               if (in_avoid_band(pred_rpm(sp), 0.0f)) {
                 float dn = -1.0f, up = -1.0f;
-                for (int d = (int) floorf(sp); d >= 17; d--) {
+                for (int d = (int) floorf(sp); d >= 15; d--) {
                   if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
                 }
                 for (int d = (int) ceilf(sp); d <= 85; d++) {
@@ -332,7 +348,7 @@ globals:
   - id: g_last_manual_pwm
     type: float
     restore_value: false
-    initial_value: '62.0'
+    initial_value: '64.0'
   - id: g_auto_mode
     type: bool
     restore_value: false
@@ -405,7 +421,7 @@ globals:
   - id: g_saved_speed
     type: float
     restore_value: true
-    initial_value: '62.0'
+    initial_value: '64.0'
     update_interval: 1s
   - id: g_saved_mode
     type: int
@@ -1019,13 +1035,13 @@ fan:
               id(g_overspeed_since_ms) = 0;
               id(g_rpm_cap_active_alarm) = false;
               id(g_want_run) = true;
-              if (id(g_target_pwm) < 17.0f) {
-                id(g_target_pwm) = id(g_last_manual_pwm) >= 17.0f ? id(g_last_manual_pwm) : 62.0f;
+              if (id(g_target_pwm) < 15.0f) {
+                id(g_target_pwm) = id(g_last_manual_pwm) >= 15.0f ? id(g_last_manual_pwm) : 64.0f;
               }
               const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : 85.0f;
               if (id(g_target_pwm) > max_pwm) id(g_target_pwm) = max_pwm;
-              // P1-5: Restore sleep mode flag when turning back on at Sleep speed (17..28%)
-              id(g_sleep_mode) = (!id(g_auto_mode) && id(g_target_pwm) <= 28.0f);
+              // P1-5: Restore sleep mode flag when turning back on at Sleep speed (15..17%)
+              id(g_sleep_mode) = (!id(g_auto_mode) && id(g_target_pwm) <= 17.0f);
               if (id(g_sleep_mode)) id(g_last_step_dir) = -1;
               // FW-P1-2: Restore Boost 30-min auto step-down timer when resuming at >= Boost PWM
               id(g_boost_start_ms) = (!id(g_auto_mode) && id(g_target_pwm) >= 85.0f) ? now : 0;
@@ -1076,7 +1092,7 @@ fan:
               } else {
                 const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : 85.0f;
                 float pct = (float) x;
-                if (pct < 17.0f) pct = 17.0f;
+                if (pct < 15.0f) pct = 15.0f;
                 if (pct > max_pwm) {
                   pct = max_pwm;
                   if (!id(g_rpm_cap_unlocked)) id(g_rpm_cap_active_alarm) = true;
@@ -1085,24 +1101,24 @@ fan:
                 id(g_last_step_dir) = (pct >= ref_pwm) ? 1 : -1;
                 auto pred_rpm = [&](float d) -> float {
                   if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
-                    const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
-                    const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
-                    int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+                    const float top_p = (id(g_base_top_pwm) >= 79.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+                    const float pts[4] = {53.0f, 64.0f, 76.0f, top_p};
+                    int seg = (d <= 64.0f) ? 0 : ((d <= 76.0f) ? 1 : 2);
                     float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
                     return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
                   }
                   return (d / 100.0f) * 3900.0f;
                 };
                 auto in_avoid_band = [&](float r, float margin) -> bool {
-                  const float b1_lo = 600.0f, b1_hi = 960.0f;
-                  const float b2_lo = 1200.0f, b2_hi = 1760.0f;
+                  const float b1_lo = 720.0f, b1_hi = 1020.0f;
+                  const float b2_lo = 1040.0f, b2_hi = 1980.0f;
                   bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
                   bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
                   return in1 || in2;
                 };
                 if (in_avoid_band(pred_rpm(pct), 0.0f)) {
                   float dn = -1.0f, up = -1.0f;
-                  for (int d = (int) floorf(pct); d >= 17; d--) {
+                  for (int d = (int) floorf(pct); d >= 15; d--) {
                     if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
                   }
                   for (int d = (int) ceilf(pct); d <= (int) max_pwm; d++) {
@@ -1115,7 +1131,7 @@ fan:
                 id(g_want_run) = true;
                 id(g_target_pwm) = pct;
                 id(g_last_manual_pwm) = pct;
-                id(g_sleep_mode) = (pct <= 28.0f);
+                id(g_sleep_mode) = (pct <= 17.0f);
                 id(g_boost_start_ms) = (pct >= 85.0f) ? (millis() ? millis() : 1UL) : 0;
               }
           - script.execute:
@@ -1179,10 +1195,10 @@ button:
               id(g_cal_sum_p) = 0.0f;
               id(g_cal_sum_rpm) = 0.0f;
               id(g_cal_samples) = 0;
-              id(g_target_pwm) = 30.0f;
+              id(g_target_pwm) = 53.0f;
               id(g_filter_clog_alarm) = false;
               id(g_bearing_fault_alarm) = false;
-              ESP_LOGW("cal", "Started 4-point baseline learning (30/50/70/%.0f%% x 20s)", id(g_cal_top_pwm));
+              ESP_LOGW("cal", "Started 4-point resonance-free baseline learning (53/64/76/%.0f%% x 20s)", id(g_cal_top_pwm));
     disabled_by_default: false
   - platform: template
     id: btn_reset_filter_life
@@ -1245,17 +1261,17 @@ script:
           id(g_bedtime_purge_start_ms) = 0;
           id(g_overspeed_since_ms) = 0;
           id(g_rpm_cap_active_alarm) = false;
-          float pct = 62.0f;
+          float pct = 64.0f;
           int dir_pref = 0;
           if (preset_mode == "Sleep") {
-            pct = 28.0f;
+            pct = 17.0f;
             id(g_sleep_mode) = true;
             id(g_last_step_dir) = -1;  // P2-1: Sleep prefers downward escape to pwm_sleep_min first
             dir_pref = -1;
           } else if (preset_mode == "Low") {
-            pct = 48.0f;
+            pct = 53.0f;
           } else if (preset_mode == "Mid") {
-            pct = 62.0f;
+            pct = 64.0f;
           } else if (preset_mode == "High") {
             pct = 76.0f;
           } else if (preset_mode == "Boost") {
@@ -1266,31 +1282,31 @@ script:
             id(g_bedtime_purge_start_ms) = now;
           } else if (preset_mode == "Auto") {
             id(g_auto_mode) = true;
-            pct = 48.0f;
+            pct = 53.0f;
           }
           // Front-end cap + dual-band pred_rpm resonance avoidance on preset selection
           const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : 85.0f;
           if (pct > max_pwm) pct = max_pwm;
           auto pred_rpm = [&](float d) -> float {
             if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
-              const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
-              const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
-              int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+              const float top_p = (id(g_base_top_pwm) >= 79.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+              const float pts[4] = {53.0f, 64.0f, 76.0f, top_p};
+              int seg = (d <= 64.0f) ? 0 : ((d <= 76.0f) ? 1 : 2);
               float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
               return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
             }
             return (d / 100.0f) * 3900.0f;
           };
           auto in_avoid_band = [&](float r, float margin) -> bool {
-            const float b1_lo = 600.0f, b1_hi = 960.0f;
-            const float b2_lo = 1200.0f, b2_hi = 1760.0f;
+            const float b1_lo = 720.0f, b1_hi = 1020.0f;
+            const float b2_lo = 1040.0f, b2_hi = 1980.0f;
             bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
             bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
             return in1 || in2;
           };
           if (in_avoid_band(pred_rpm(pct), 0.0f)) {
             float dn = -1.0f, up = -1.0f;
-            for (int d = (int) floorf(pct); d >= 17; d--) {
+            for (int d = (int) floorf(pct); d >= 15; d--) {
               if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
             }
             for (int d = (int) ceilf(pct); d <= (int) max_pwm; d++) {
@@ -1332,7 +1348,7 @@ script:
           id(g_saved_on) = id(g_want_run);
           if (id(g_want_run)) {
             float sp = id(g_target_pwm);
-            if (sp < 17.0f) sp = 62.0f;
+            if (sp < 15.0f) sp = 64.0f;
             id(g_saved_speed) = sp;
             id(g_saved_mode) = id(g_auto_mode) ? 1 : (id(g_sleep_mode) ? 2 : 0);
           }
@@ -1393,11 +1409,11 @@ script:
             id(g_want_run) = true;
             id(g_bedtime_purge_start_ms) = 0;
             id(g_sleep_shifted_up) = false;
-            id(g_target_pwm) = id(g_last_manual_pwm) >= 17.0f ? id(g_last_manual_pwm) : 62.0f;
+            id(g_target_pwm) = id(g_last_manual_pwm) >= 15.0f ? id(g_last_manual_pwm) : 64.0f;
             // FW-P1-2: Enforce max_pwm clamp + restore Boost 30-min timer on EC11 power-on
             const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : 85.0f;
             if (id(g_target_pwm) > max_pwm) id(g_target_pwm) = max_pwm;
-            id(g_sleep_mode) = (id(g_target_pwm) <= 28.0f);
+            id(g_sleep_mode) = (id(g_target_pwm) <= 17.0f);
             if (id(g_sleep_mode)) id(g_last_step_dir) = -1;
             id(g_boost_start_ms) = (id(g_target_pwm) >= 85.0f) ? now : 0;
           }
@@ -1424,13 +1440,13 @@ script:
           id(g_auto_fg_nudge_pct) = 0.0f;
           if (id(g_auto_mode)) {
             id(g_auto_mode) = false;
-            id(g_last_manual_pwm) = id(g_target_pwm) >= 17.0f ? id(g_target_pwm) : 62.0f;
+            id(g_last_manual_pwm) = id(g_target_pwm) >= 15.0f ? id(g_target_pwm) : 64.0f;
           } else {
             id(g_want_run) = true;
             id(g_auto_mode) = true;
             // P1-3: Double-clicking Auto from OFF must immediately spin up at pwm_low
-            if (id(g_target_pwm) < 17.0f) {
-              id(g_target_pwm) = 48.0f;
+            if (id(g_target_pwm) < 15.0f) {
+              id(g_target_pwm) = 53.0f;
             }
           }
       - script.execute:
@@ -1484,9 +1500,9 @@ script:
           id(g_overspeed_since_ms) = 0;
           id(g_rpm_cap_active_alarm) = false;
           const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : 85.0f;
-          float base = id(g_want_run) ? id(g_target_pwm) : 28.0f;
+          float base = id(g_want_run) ? id(g_target_pwm) : 17.0f;
           float next_pct = base + (float) delta_pct;
-          if (next_pct < 17.0f) next_pct = 17.0f;
+          if (next_pct < 15.0f) next_pct = 15.0f;
           if (next_pct > max_pwm) {
             next_pct = max_pwm;
             if (!id(g_rpm_cap_unlocked) && (base + (float) delta_pct) > max_pwm) id(g_rpm_cap_active_alarm) = true;
@@ -1494,24 +1510,24 @@ script:
           id(g_last_step_dir) = (delta_pct >= 0) ? 1 : -1;
           auto pred_rpm = [&](float d) -> float {
             if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
-              const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
-              const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
-              int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+              const float top_p = (id(g_base_top_pwm) >= 79.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+              const float pts[4] = {53.0f, 64.0f, 76.0f, top_p};
+              int seg = (d <= 64.0f) ? 0 : ((d <= 76.0f) ? 1 : 2);
               float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
               return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
             }
             return (d / 100.0f) * 3900.0f;
           };
           auto in_avoid_band = [&](float r, float margin) -> bool {
-            const float b1_lo = 600.0f, b1_hi = 960.0f;
-            const float b2_lo = 1200.0f, b2_hi = 1760.0f;
+            const float b1_lo = 720.0f, b1_hi = 1020.0f;
+            const float b2_lo = 1040.0f, b2_hi = 1980.0f;
             bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
             bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
             return in1 || in2;
           };
           if (in_avoid_band(pred_rpm(next_pct), 0.0f)) {
             float dn = -1.0f, up = -1.0f;
-            for (int d = (int) floorf(next_pct); d >= 17; d--) {
+            for (int d = (int) floorf(next_pct); d >= 15; d--) {
               if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
             }
             for (int d = (int) ceilf(next_pct); d <= (int) max_pwm; d++) {
@@ -1520,13 +1536,13 @@ script:
             if (delta_pct >= 0) {
               next_pct = (up > 0.0f) ? up : ((dn > 0.0f) ? dn : max_pwm);
             } else {
-              next_pct = (dn > 0.0f) ? dn : ((up > 0.0f) ? up : 17.0f);
+              next_pct = (dn > 0.0f) ? dn : ((up > 0.0f) ? up : 15.0f);
             }
           }
           id(g_want_run) = true;
           id(g_target_pwm) = next_pct;
           id(g_last_manual_pwm) = next_pct;
-          id(g_sleep_mode) = (next_pct <= 28.0f);
+          id(g_sleep_mode) = (next_pct <= 17.0f);
           id(g_boost_start_ms) = (next_pct >= 85.0f) ? (millis() ? millis() : 1UL) : 0;
       - script.execute:
           id: save_user_state
@@ -1548,8 +1564,8 @@ script:
             if (id(g_bedtime_purge_start_ms) != 0) desired_preset = "Bedtime 15m";
             else if (id(g_auto_mode)) desired_preset = "Auto";
             else if (id(g_sleep_mode)) desired_preset = "Sleep";
-            else if (spd == 48) desired_preset = "Low";
-            else if (spd == 62) desired_preset = "Mid";
+            else if (spd == 53) desired_preset = "Low";
+            else if (spd == 64) desired_preset = "Mid";
             else if (spd == 76) desired_preset = "High";
             else if (spd == 85 && !id(g_rpm_cap_active_alarm)) desired_preset = "Boost";
           }
@@ -1568,7 +1584,7 @@ script:
             if (!should_be_on) {
               // FW-P0-1: In ESPHome 2026.12.2, Fan::apply_preset_mode_ clears preset_mode_ when speed is set
               // without preset_mode; this publishes state=false, clears preset_mode_, and resets last_preset!
-              int keep_spd = (f->speed >= 1 && f->speed <= 100) ? f->speed : (int) roundf(id(g_last_manual_pwm) >= 17.0f ? id(g_last_manual_pwm) : 62.0f);
+              int keep_spd = (f->speed >= 1 && f->speed <= 100) ? f->speed : (int) roundf(id(g_last_manual_pwm) >= 15.0f ? id(g_last_manual_pwm) : 64.0f);
               if (keep_spd < 1) keep_spd = 1;
               if (keep_spd > 100) keep_spd = 100;
               auto call = f->make_call();
@@ -1672,17 +1688,17 @@ interval:
           // FW-P1-4: Accelerated 6.0%/200ms (30%/s) step ONLY while crossing Band 1/2 toward the far side
           auto pred_rpm_ramp = [&](float d) -> float {
             if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
-              const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
-              const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
-              int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+              const float top_p = (id(g_base_top_pwm) >= 79.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+              const float pts[4] = {53.0f, 64.0f, 76.0f, top_p};
+              int seg = (d <= 64.0f) ? 0 : ((d <= 76.0f) ? 1 : 2);
               float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
               return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
             }
             return (d / 100.0f) * 3900.0f;
           };
           auto is_crossing_band = [&](float cur_d, float tgt_d, bool up) -> bool {
-            const float b1_lo = 600.0f, b1_hi = 960.0f;
-            const float b2_lo = 1200.0f, b2_hi = 1760.0f;
+            const float b1_lo = 720.0f, b1_hi = 1020.0f;
+            const float b2_lo = 1040.0f, b2_hi = 1980.0f;
             const float r_est = pred_rpm_ramp(cur_d);
             const float r_tgt = pred_rpm_ramp(tgt_d);
             auto check_r = [&](float r_c) -> bool {
@@ -1777,7 +1793,7 @@ interval:
               id(fan_pwm_out)->set_level(0.0f);
               id(motor_power_sw).turn_off();
               id(g_applied_pwm) = 0.0f;
-              if (id(g_want_run) && id(g_target_pwm) >= 17.0f) {
+              if (id(g_want_run) && id(g_target_pwm) >= 15.0f) {
                 id(motor_power_sw).turn_on();
                 id(g_fsm_state) = 2;  // STARTING
                 id(g_state_enter_ms) = now;
@@ -1909,7 +1925,7 @@ interval:
               id(fan_pwm_out)->set_level(0.0f);
               id(motor_power_sw).turn_off();
               id(g_applied_pwm) = 0.0f;
-              if (id(g_want_run) && id(g_target_pwm) >= 17.0f) {
+              if (id(g_want_run) && id(g_target_pwm) >= 15.0f) {
                 id(motor_power_sw).turn_on();
                 id(g_fsm_state) = 2;  // User restarted during coast-down
                 id(g_state_enter_ms) = now;
@@ -1962,7 +1978,7 @@ interval:
             id(g_pms_offline_flag) = true;
             if (id(g_auto_mode)) {
               id(g_auto_mode) = false;
-              if (id(g_target_pwm) < 17.0f) id(g_target_pwm) = 48.0f;
+              if (id(g_target_pwm) < 15.0f) id(g_target_pwm) = 53.0f;
               id(g_last_manual_pwm) = id(g_target_pwm);
               id(g_saved_mode) = 0;
               id(g_saved_speed) = id(g_target_pwm);
@@ -1983,28 +1999,28 @@ interval:
               id(g_auto_fg_nudge_pct) = 0.0f;
             }
             const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : 85.0f;
-            const float tier_pwm[4] = {28.0f, 48.0f, 62.0f, 76.0f};
+            const float tier_pwm[4] = {17.0f, 53.0f, 64.0f, 76.0f};
             float auto_pct = tier_pwm[tier];
             auto pred_rpm = [&](float d) -> float {
               if (id(g_base_valid) && id(g_base_rpm)[0] > 50.0f && id(g_base_rpm)[3] > id(g_base_rpm)[0]) {
-                const float top_p = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
-                const float pts[4] = {30.0f, 50.0f, 70.0f, top_p};
-                int seg = (d <= 50.0f) ? 0 : ((d <= 70.0f) ? 1 : 2);
+                const float top_p = (id(g_base_top_pwm) >= 79.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+                const float pts[4] = {53.0f, 64.0f, 76.0f, top_p};
+                int seg = (d <= 64.0f) ? 0 : ((d <= 76.0f) ? 1 : 2);
                 float t = (d - pts[seg]) / (pts[seg + 1] - pts[seg]);
                 return fmaxf(0.0f, id(g_base_rpm)[seg] + t * (id(g_base_rpm)[seg + 1] - id(g_base_rpm)[seg]));
               }
               return (d / 100.0f) * 3900.0f;
             };
             auto in_avoid_band = [&](float r, float margin) -> bool {
-              const float b1_lo = 600.0f, b1_hi = 960.0f;
-              const float b2_lo = 1200.0f, b2_hi = 1760.0f;
+              const float b1_lo = 720.0f, b1_hi = 1020.0f;
+              const float b2_lo = 1040.0f, b2_hi = 1980.0f;
               bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= (b1_lo - margin) && r <= (b1_hi + margin));
               bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= (b2_lo - margin) && r <= (b2_hi + margin));
               return in1 || in2;
             };
             if (in_avoid_band(pred_rpm(auto_pct), 0.0f)) {
               float dn = -1.0f, up = -1.0f;
-              for (int d = (int) floorf(auto_pct); d >= 17; d--) {
+              for (int d = (int) floorf(auto_pct); d >= 15; d--) {
                 if (!in_avoid_band(pred_rpm((float) d), 0.5f)) { dn = (float) d; break; }
               }
               for (int d = (int) ceilf(auto_pct); d <= (int) max_pwm; d++) {
@@ -2014,22 +2030,22 @@ interval:
               else if (up > 0.0f) auto_pct = up;
               else if (dn > 0.0f) auto_pct = dn;
             }
-            auto_pct = fmaxf(17.0f, fminf(max_pwm, auto_pct + id(g_auto_fg_nudge_pct)));
+            auto_pct = fmaxf(15.0f, fminf(max_pwm, auto_pct + id(g_auto_fg_nudge_pct)));
             id(g_target_pwm) = auto_pct;
             id(g_sleep_mode) = false;
           }
 
           // 1b. R2-P1-3 + P2-1 + P2-2 + P1-5 + v5.2 Dual-Band Real-Time FG RPM Closed-Loop Resonance Escape
           // Monitors BOTH Band 1 [avoid_rpm_min, avoid_rpm_max] and Band 2 [avoid2_rpm_min, avoid2_rpm_max]:
-          //   - In Sleep mode: tries downward first down to pwm_sleep_min (17%) so drift into Band 2 drops cleanly
-          //     back to ~1100 RPM and drift into Band 1 tries 17..24% first before shifting upward!
+          //   - In Sleep mode: tries downward first down to pwm_sleep_min (15%) so drift into Band 1 drops cleanly
+          //     below 720 RPM before shifting upward!
           //   - Low-RPM stall guard: if Sleep probe below pwm_sleep slows to 100..350 RPM, abort & shift UP!
           //   - In Auto mode: accumulates into g_auto_fg_nudge_pct so 1s Auto loop never overwrites it!
           {
             const float max_pwm = id(g_rpm_cap_unlocked) ? 100.0f : 85.0f;
             auto in_avoid_band = [&](float r) -> bool {
-              const float b1_lo = 600.0f, b1_hi = 960.0f;
-              const float b2_lo = 1200.0f, b2_hi = 1760.0f;
+              const float b1_lo = 720.0f, b1_hi = 1020.0f;
+              const float b2_lo = 1040.0f, b2_hi = 1980.0f;
               bool in1 = (b1_hi > b1_lo && b1_lo > 0.0f && r >= b1_lo && r <= b1_hi);
               bool in2 = (b2_hi > b2_lo && b2_lo > 0.0f && r >= b2_lo && r <= b2_hi);
               return in1 || in2;
@@ -2037,11 +2053,11 @@ interval:
             if (!id(g_cal_active) && id(g_fsm_state) == 3 && id(fan_rpm).has_state()) {
               float r_meas = id(fan_rpm).state;
               // P1-5 low-RPM stall guard while probing Sleep below nominal pwm_sleep
-              if (id(g_sleep_mode) && !id(g_sleep_shifted_up) && id(g_applied_pwm) < 28.0f &&
+              if (id(g_sleep_mode) && !id(g_sleep_shifted_up) && id(g_applied_pwm) < 17.0f &&
                   !isnan(r_meas) && r_meas >= 100.0f && r_meas < 350.0f) {
                 id(g_last_step_dir) = 1;
                 id(g_sleep_shifted_up) = true;
-                float safe_up = fminf(max_pwm, 28.0f + 3.0f);
+                float safe_up = fminf(max_pwm, 17.0f + 3.0f);
                 id(g_target_pwm) = safe_up;
                 id(g_last_manual_pwm) = safe_up;
                 id(g_res_dwell_since_ms) = 0;
@@ -2051,7 +2067,7 @@ interval:
                          !isnan(r_meas) && in_avoid_band(r_meas)) {
                 if (id(g_res_dwell_since_ms) == 0) id(g_res_dwell_since_ms) = now;
                 if ((now - id(g_res_dwell_since_ms)) >= 3000UL) {
-                  const float floor_pwm = id(g_sleep_mode) ? 17.0f : 28.0f;
+                  const float floor_pwm = id(g_sleep_mode) ? 15.0f : 17.0f;
                   float step = (id(g_last_step_dir) >= 0) ? 3.0f : -3.0f;
                   if (id(g_sleep_mode) && !id(g_sleep_shifted_up)) {
                     step = -3.0f;  // P2-1: always attempt quieter downward escape first in Sleep
@@ -2059,12 +2075,12 @@ interval:
                   float nudged = id(g_target_pwm) + step;
                   if (step < 0.0f && nudged < floor_pwm) {
                     if (id(g_target_pwm) > floor_pwm + 0.5f) {
-                      // P1-5: clamp to floor_pwm (17%) so we ACTUALLY try 17% before reversing!
+                      // P1-5: clamp to floor_pwm (15%) so we ACTUALLY try 15% before reversing!
                       nudged = floor_pwm;
                     } else {
                       id(g_last_step_dir) = 1;
                       if (id(g_sleep_mode)) {
-                        nudged = fminf(max_pwm, fmaxf(id(g_target_pwm), 28.0f) + 3.0f);
+                        nudged = fminf(max_pwm, fmaxf(id(g_target_pwm), 17.0f) + 3.0f);
                         id(g_sleep_shifted_up) = true;
                         ESP_LOGW("safety", "P2-1 Sleep floor %.0f%% tested & still in band -> shifting Sleep UP to %.0f%% (LED notice)",
                                  floor_pwm, nudged);
@@ -2114,23 +2130,23 @@ interval:
                   float excess_pct = ceilf((r_meas - 3350.0f) / (3900.0f / 100.0f));
                   float step_dn = fmaxf(2.0f, fminf(10.0f, excess_pct + 1.0f));
                   float base_cap = fminf(id(g_target_pwm), id(g_applied_pwm));
-                  float capped = fmaxf(17.0f, base_cap - step_dn);
+                  float capped = fmaxf(15.0f, base_cap - step_dn);
                   if (id(g_cal_active)) {
-                    // FW-P1-3: Only trim cal_top_pwm at step 3 (>76%); abort calibration safely on step 0-2 or <=76% overspeed!
-                    if (id(g_cal_step) == 3 && id(g_cal_top_pwm) > 76.0f) {
-                      id(g_cal_top_pwm) = fmaxf(76.0f, fminf(id(g_cal_top_pwm) - 1.0f, capped));
+                    // FW-P1-3 (v6.0): Only trim cal_top_pwm at step 3 (>79%, keeping >=3% spacing above step 2 = 76%); abort safely otherwise!
+                    if (id(g_cal_step) == 3 && id(g_cal_top_pwm) > 79.0f) {
+                      id(g_cal_top_pwm) = fmaxf(79.0f, fminf(id(g_cal_top_pwm) - 1.0f, capped));
                       id(g_target_pwm) = id(g_cal_top_pwm);
                       id(g_cal_step_start_ms) = 0;
                       ESP_LOGW("safety", "Modal cap (cal step 3): FG %.0f > %d RPM -> trimming cal_top_pwm to %.0f%%",
                                r_meas, 3350, id(g_cal_top_pwm));
-                    } else if (id(g_cal_step) == 3 && id(g_applied_pwm) > 76.5f) {
-                      // Waiting for applied_pwm to finish ramping down to 76% floor before judging abort
-                      id(g_target_pwm) = 76.0f;
+                    } else if (id(g_cal_step) == 3 && id(g_applied_pwm) > 79.5f) {
+                      // Waiting for applied_pwm to finish ramping down to 79% floor before judging abort
+                      id(g_target_pwm) = 79.0f;
                       id(g_cal_step_start_ms) = 0;
                     } else {
                       id(g_cal_active) = false;
                       id(g_cal_step_start_ms) = 0;
-                      id(g_target_pwm) = fminf(62.0f, capped);
+                      id(g_target_pwm) = fminf(64.0f, capped);
                       id(g_last_manual_pwm) = id(g_target_pwm);
                       ESP_LOGE("safety", "Modal cap ABORTED calibration: FG %.0f > %d RPM at step=%d (top=%.0f%%); dropping to %.0f%%",
                                r_meas, 3350, id(g_cal_step), id(g_cal_top_pwm), id(g_target_pwm));
@@ -2170,8 +2186,8 @@ interval:
             }
           }
 
-          // 3. 4-Point Baseline Calibration (30/50/70/84% when locked, 30/50/70/90% when unlocked; 20s hold)
-          const float cal_pts[4] = {30.0f, 50.0f, 70.0f, id(g_cal_top_pwm)};
+          // 3. 4-Point Resonance-Free Baseline Calibration (53/64/76/84% locked, 53/64/76/90% unlocked; all > Band 2 1980 RPM!)
+          const float cal_pts[4] = {53.0f, 64.0f, 76.0f, id(g_cal_top_pwm)};
           if (id(g_cal_active) && id(g_fsm_state) == 3) {
             float target = cal_pts[id(g_cal_step)];
             id(g_target_pwm) = target;
@@ -2198,25 +2214,25 @@ interval:
                   id(g_base_top_pwm) = id(g_cal_top_pwm);
                   id(g_base_valid) = true;
                   id(g_cal_active) = false;
-                  id(g_target_pwm) = 62.0f;
+                  id(g_target_pwm) = 64.0f;
                   ESP_LOGW("cal", "4-point baseline calibration complete (top=%.0f%%)", id(g_base_top_pwm));
                 }
               }
             }
           }
 
-          // 4. Dual-Variable Health Monitor (30s steady gate -> 10min persistence; strictly inside [30%, g_base_top_pwm])
-          const float hm_top = (id(g_base_top_pwm) >= 75.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
-          const float hm_pts[4] = {30.0f, 50.0f, 70.0f, hm_top};
+          // 4. Dual-Variable Health Monitor (30s steady gate -> 10min persistence; strictly inside [52%, g_base_top_pwm])
+          const float hm_top = (id(g_base_top_pwm) >= 79.0f && id(g_base_top_pwm) <= 95.0f) ? id(g_base_top_pwm) : 84.0f;
+          const float hm_pts[4] = {53.0f, 64.0f, 76.0f, hm_top};
           if (!id(g_cal_active) && id(g_base_valid) && id(g_fsm_state) == 3 &&
               fabsf(id(g_applied_pwm) - id(g_target_pwm)) <= 1.0f &&
-              id(g_applied_pwm) >= 30.0f && id(g_applied_pwm) <= hm_top &&
+              id(g_applied_pwm) >= 52.0f && id(g_applied_pwm) <= hm_top &&
               id(motor_power).has_state() && id(fan_rpm).has_state()) {
             if (id(g_steady_since_ms) == 0) id(g_steady_since_ms) = now;
             if ((now - id(g_steady_since_ms)) >= 30000UL) {
               float d = id(g_applied_pwm);
-              // Piecewise linear interpolation across [30, 50, 70, hm_top]
-              int seg = (d < 50.0f) ? 0 : ((d < 70.0f) ? 1 : 2);
+              // Piecewise linear interpolation across [53, 64, 76, hm_top]
+              int seg = (d < 64.0f) ? 0 : ((d < 76.0f) ? 1 : 2);
               float t = (d - hm_pts[seg]) / (hm_pts[seg + 1] - hm_pts[seg]);
               if (t < 0.0f) t = 0.0f;
               if (t > 1.0f) t = 1.0f;
@@ -2262,22 +2278,7 @@ interval:
           id: update_status_led
     startup_delay: 0s
 
-INFO ESPHome 2026.12.2
-INFO Reading configuration firmware/purifier.yaml...
-WARNING 'ota' password wastes significant flash and RAM; using 'encryption' instead is recommended - see https://esphome.io/components/ota/esphome/#configuration-variables
 INFO Configuration is valid!
-
-=== [2/4] esphome compile --only-generate firmware/purifier.yaml (RC=0) ===
-INFO ESPHome 2026.12.2
-INFO Reading configuration firmware/purifier.yaml...
-WARNING 'ota' password wastes significant flash and RAM; using 'encryption' instead is recommended - see https://esphome.io/components/ota/esphome/#configuration-variables
-INFO Core config or version changed, cleaning build files...
-INFO Generating C++ source...
-INFO Setting CONFIG_LWIP_MAX_SOCKETS to 19 (TCP=11 [api=3, captive_portal=3, web_server=5], UDP=5 [captive_portal=1, mdns=2, web_server_idf=2], TCP_LISTEN=3 [api=1, ota=1, web_server_base=1])
-INFO Successfully generated source code.
-
-=== [3/4] python3 firmware/sync_params.py --check (RC=0) ===
-OK: firmware/purifier.yaml is in sync with config/params.json (sha256=f57a7e8ac2902cfd07704c52fd808796846727c27481f0d6bf55e9ccf235a4ce)
 
 === [4/4] python3 firmware/test_state_machine.py (RC=0) ===
 test_tc10_dual_variable_health_monitor (__main__.TestGateCStateMachine.test_tc10_dual_variable_health_monitor) ... ok
@@ -2291,12 +2292,12 @@ test_tc15_v5_bedtime_purge_15m_auto_complete_off (__main__.TestGateCStateMachine
 test_tc16_p2_1_sleep_downward_escape_then_shift_up_alert (__main__.TestGateCStateMachine.test_tc16_p2_1_sleep_downward_escape_then_shift_up_alert) ... ok
 test_tc17_p2_2_auto_mode_no_tug_of_war_with_fg_escape (__main__.TestGateCStateMachine.test_tc17_p2_2_auto_mode_no_tug_of_war_with_fg_escape) ... ok
 test_tc18_p0_7_sleep_28_pct_15min_never_false_clog_alarm (__main__.TestGateCStateMachine.test_tc18_p0_7_sleep_28_pct_15min_never_false_clog_alarm)
-[P0-7 Regression] Fresh filter running Sleep (28%) for 15+ min MUST NOT trigger clog alarm. ... ok
+[P0-7 Regression] Fresh filter running Sleep (17%) for 15+ min MUST NOT trigger clog alarm. ... ok
 test_tc19_v5_3350_rpm_closed_loop_cap_and_unlock (__main__.TestGateCStateMachine.test_tc19_v5_3350_rpm_closed_loop_cap_and_unlock)
 [Opus 5.5 P0-1] Closed-loop 3350 RPM cap handles overspeeding fan even at <=85%, unlocks after phyphox. ... ok
 test_tc1_tc2_interlock_open_boot_and_safe_close (__main__.TestGateCStateMachine.test_tc1_tc2_interlock_open_boot_and_safe_close) ... ok
 test_tc20_p1_1_sleep_17_to_27_survives_power_loss_without_jumping_to_mid (__main__.TestGateCStateMachine.test_tc20_p1_1_sleep_17_to_27_survives_power_loss_without_jumping_to_mid)
-[P1-1 Regression] Sleep speeds in 17-27% MUST NOT jump to Mid on reboot or turn_on. ... ok
+[P1-1 Regression] Sleep speeds in 15-17% MUST NOT jump to Mid on reboot or turn_on. ... ok
 test_tc21_p1_2_bedtime_cleared_on_fault_lockout_unlock_and_learn (__main__.TestGateCStateMachine.test_tc21_p1_2_bedtime_cleared_on_fault_lockout_unlock_and_learn)
 [P1-2 Regression] Bedtime 15m timer cleared on fault/unlock/learn_baseline/turn_on. ... ok
 test_tc22_p1_3_double_click_auto_from_off_starts_immediately (__main__.TestGateCStateMachine.test_tc22_p1_3_double_click_auto_from_off_starts_immediately)
@@ -2304,13 +2305,13 @@ test_tc22_p1_3_double_click_auto_from_off_starts_immediately (__main__.TestGateC
 test_tc23_p1_4_median3_startup_and_p1_5_true_17_pct_probe (__main__.TestGateCStateMachine.test_tc23_p1_4_median3_startup_and_p1_5_true_17_pct_probe)
 [P1-4 & P1-5 Regression] 1s median(3) + 2.5s EC soft-start passes 12s STARTING; Sleep tests 17%. ... ok
 test_tc24_v5_1_dual_resonance_bands_avoidance (__main__.TestGateCStateMachine.test_tc24_v5_1_dual_resonance_bands_avoidance)
-[Codex P0-1 / Verifier P1-1] Band 1 [590,980] & Band 2 [1180,1760] avoided cleanly. ... ok
+[v6.0] Shifted Band 1 [720,1020] & Band 2 [1040,1980] avoided cleanly by 17/53/64/76/85%. ... ok
 test_tc25_v5_1_frontend_clamp_prevents_3900_spike_and_boost_85_clean (__main__.TestGateCStateMachine.test_tc25_v5_1_frontend_clamp_prevents_3900_spike_and_boost_85_clean)
 [Verifier P1-2a/b] Locked mode front-end clamps 100% -> 85% immediately; Boost 85% zero false alarm. ... ok
 test_tc26_v5_1_calibration_respects_3350_cap_and_top_pwm (__main__.TestGateCStateMachine.test_tc26_v5_1_calibration_respects_3350_cap_and_top_pwm)
 [Verifier P1-2c] Learn Baseline 4th point uses 84% when locked (90% unlocked) & never exceeds 3350 RPM. ... ok
 test_tc27_verifier_p1_5_ha_on_turn_on_restores_sleep_mode (__main__.TestGateCStateMachine.test_tc27_verifier_p1_5_ha_on_turn_on_restores_sleep_mode)
-[Verifier P1-5 Regression] HA on_turn_on restoring 17-28% MUST restore sleep_mode (LED OFF & 17% floor). ... ok
+[Verifier P1-5 Regression] HA on_turn_on restoring 15-17% MUST restore sleep_mode (LED OFF & 15% floor). ... ok
 test_tc28_fw_p0_1_second_night_bedtime_15m_and_auto_reselection (__main__.TestGateCStateMachine.test_tc28_fw_p0_1_second_night_bedtime_15m_and_auto_reselection)
 [FW-P0-1] Second-night re-selection of 'Bedtime 15m' & 'Auto' works on real ESPHome TemplateFan. ... ok
 test_tc29_fw_p1_2_boost_30m_timer_on_power_restore_and_clamp (__main__.TestGateCStateMachine.test_tc29_fw_p1_2_boost_30m_timer_on_power_restore_and_clamp)
@@ -2334,6 +2335,6 @@ test_v5_1_hardened_safety_and_anti_regression_gates (__main__.TestGateCStaticAud
 test_zero_forbidden_esp32_gpios (__main__.TestGateCStaticAudit.test_zero_forbidden_esp32_gpios) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 0.454s
+Ran 37 tests in 0.405s
 
 OK

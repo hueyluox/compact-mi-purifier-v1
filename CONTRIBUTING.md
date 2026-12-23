@@ -1,8 +1,8 @@
-# Contributing & Remix Guide — `compact-mi-purifier-v1`
+# Contributing & Remix Guide — `compact-mi-purifier-v1` (v6.0.0)
 
 欢迎对这个项目做二次开发、机型适配、结构改进或补充台架实测数据。
 
-整套模型、仿真与固件由 [`config/params.json`](config/params.json) 统一驱动：修改参数后，可通过脚本重新生成 STL、运行几何检查、重算 1D 阻力网络与 3×M6 塔身模态，并将参数同步进 ESPHome 固件。
+整套模型、仿真与固件由 [`config/params.json`](config/params.json) 统一驱动（v6.0.0 SHA-256：`5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40`）：修改参数后，可通过脚本重新生成全部 STL、运行 6 项几何门禁、重算气动与 3D 模态仿真，并将参数同步进二期 ESPHome 固件。
 
 ---
 
@@ -12,116 +12,88 @@
 
 ### 环境前提
 - **Blender `5.x`**（本项目冻结验证版本：`5.3.1`，使用 `MANIFOLD` 布尔求解器）
-- **Python `3.10+`** 与 **[`uv`](https://docs.astral.sh/uv/)**（无需全局安装包，按需拉起 `numpy / scipy / matplotlib`）
-- *(可选，仅改固件时)* **ESPHome `2026.12+`**
+- **Python `3.10+`** 与 **[`uv`](https://docs.astral.sh/uv/)**（无需全局安装包，按需拉起 `numpy / scipy / matplotlib / gmsh / cvxopt`）
+- *(可选，仅改二期固件时)* **ESPHome `2026.12+`**
 
 ### 完整 5 步重导与自检命令（仓库根目录执行）
 
 ```bash
-# 1. 修改 config/params.json 后，重导双高度全免支撑 15 件 STL（h=293 经典紫芯 & h=310 4 Lite）
-blender --background --python cad/generate_purifier.py -- \
-  --params config/params.json --filter-h 293 --out-dir stl/h293 --save-blend cad/purifier_assembly.blend
-blender --background --python cad/generate_purifier.py -- \
-  --params config/params.json --filter-h 310 --out-dir stl/h310
-
-# 2. 几何检查：流形/自相交/壁厚/悬垂 + 6 项射线/装箱检查 + ±0.3 mm 公差与 20° 扫掠碰撞
+# 1. 重导双高度免支撑 8 件 STL（6 种主件 + 2 件辅助件，h=293 经典紫芯 & h=310 4 Lite）并运行 6 项几何门禁
 blender --background --python cad/verify_geometry.py -- --params config/params.json
 
-# 3. 重算气动阻力网络（先标定版更新主图，再先验版交叉校核 295 Pa 筛选线）与 3×M6 塔身 12-DOF 模态 FEM
+# 2. 重算 1D 气动阻力网络（标定版更新主图 + 先验版校核 >=320 Pa @ 480 m3/h 门禁）
 uv run --with numpy --with scipy --with matplotlib python3 sim/sim1_network_pq.py \
   --params config/params.json --cfd-json sim/sim2_results.json --use-params-pwms --out-dir sim
 uv run --with numpy --with scipy --with matplotlib python3 sim/sim1_network_pq.py \
   --params config/params.json --use-params-pwms --out-dir sim
-uv run --with numpy --with scipy python3 sim/sim3_tower_v5_beam_fem.py \
-  --params config/params.json --stl-dir stl/h293
 
-# 4. 将新 params.json SHA-256 与风速/脉冲/避振带同步回 ESPHome 固件，并跑齐 37 项状态机单元测试
+# 3. 重算整机 3×M6 丝杆 + 3×P06 柱套 12-DOF 复合梁模态 FEM
+uv run --with numpy --with scipy python3 sim/sim3_tower_v6_beam_fem.py
+
+# 4. 重算 P04 真实 3D C3D10 二次四面体模态 FEM（含 v3 CalculiX 对标与细网无关性检验）
+uv run --with gmsh --with numpy --with scipy --with cvxopt --with matplotlib python3 sim/sim3_p04_v6_fem.py
+
+# 5. 将最新 params.json SHA-256 与风速/避振带同步回二期 ESPHome 固件，并跑齐 37 项单测
 python3 firmware/sync_params.py --apply
 python3 firmware/sync_params.py --check
 python3 firmware/test_state_machine.py
-
-# 5. *(可选)* 验证 ESPHome 配置与 C++ 代码生成（无需真机）
-esphome config firmware/purifier.yaml
 ```
-
-> **提示**：如果你只改了某一个子系统的非几何内容（例如纯文档或纯固件逻辑），仍建议运行 `firmware/sync_params.py --check` 与 `firmware/test_state_machine.py` 确认参数一致。
 
 ---
 
-## 二、外接口尺寸约定
+## 二、对外冻结接口尺寸（方便社区改件通用）
 
-为了方便不同改件（电控仓、旋钮、外罩、传感器支架或底座）互相通用，以下外接口尺寸尽量保持不变：
+以下外接口尺寸在 v6.0.0 冻结，改件（二期智能顶盖、自定义外罩、其他电机板）只要遵守这些尺寸，就能免重打主壳体直接互换：
 
-| 接口边界 | 尺寸与紧固说明（对应 `config/params.json` v5.2.0） | 原因 |
+| 接口边界 | v6.0.0 冻结尺寸 | 用途 |
 |---|---|---|
-| **`P05a → P04`（电控仓对机头）** | 下沉段外径 `Ø95.6 mm`、下沉深 `25.0 mm`（对 `P04` 中心孔径向间隙 `0.70 mm`）；仓体外径 `Ø124.0 mm`、内径 `Ø118.4 mm`、总高 `76.0 mm`（净内深 `70.4 mm`）；底部 **4× `M3×10` 锁耳** 锁紧在 `P04`；内柱分布圆 `r = 50.0 mm` 配 `Ø4.0 mm` 热熔孔供 `P10`（`Ø116 mm`）顶口直落 | 保证一期纯旋钮与二期 ESP32 仓体、以及自定义 Matter / 屏幕顶盖可以不用重打 `P04` 直接互换 |
-| **`P09 → P03`（互锁走线压盖对筒体）** | 45° 燕尾滑插槽（两侧滑配间隙 `0.18 mm`，锁紧量 `2.53 mm`），盖板外缘 `r_max = 122.92 ≤ 123.0 mm` 与 `P03` 外壁平齐，平放 `0°` 悬垂 | 保证 `r = 123.0 mm` 外圆轮廓齐平，不干涉后续外置装饰罩或吸音罩滑入 |
-| **`P06 → M6`（卡口座对三通丝杆）** | 3 根 M6 通丝杆均布于 **`r = 113.0 mm`**（120°）；`P06` 钥匙孔 **`Ø16.4 mm`**、弧槽宽 `7.0 mm`、旋转 **`20°`** / 螺旋坡 `2.0 mm` + `-1.4°` 弹性悬臂卡点；顶部螺母腔净高 `≥ 15.0 mm`（实测 `15.55 mm`）；**顶部仅允许使用光滑无齿 `DIN 6923` M6 法兰螺母（`OD 14.2 mm`）+ `DIN 985` 尼龙防松螺母** | `Ø18 DIN 9021` 大垫片放顶部会直接卡死 `Ø16.4` 钥匙孔；保持 `r = 113 mm` 可兼容 `h=293`（成品 `300 mm` 杆）与 `h=310`（`317 mm` 杆）双高度滤芯 |
-| **`P07 → P01`（脚垫对底座）** | `P01` 底座外径 `Ø246.0 mm`，座高 `base_seat_z = 15.0 mm`、立柱凸台高 `31.0 mm`（`DIN 9021 Ø18` 大垫片仅装在 `P01` 上下两面）；3× 脚垫槽 **`Ø30.0 × 8.0 mm`** | 保证底座丝杆底端缩进 `1.21 mm` 不刮桌面，同时可用打印 TPU 95A 或 ¥3 成品 `Ø30 mm` 硅胶脚垫直替 |
-| **外罩静区 & 法兰止口** | 外筒外径 `Ø246.0 mm`（`r = 123.0 mm`），保留 **`r = 118..123 mm` 外罩静区**；`P02↔P03↔P04` 统一采用 8×M3 法兰 **`PCD 232.0 mm`** + `3.0 mm` 高止口（`0.35 mm` 径向间隙）+ `Ø1.5 mm` 实心硅胶条槽 | 方便社区直接夹装金属冲孔/布艺静音外罩，或把 `P04` 替换成自定义静音扩压风帽 |
+| **`P05 → P04`（顶盖旋扣接口）** | 仓口内径 **`Ø97.0 mm`**、深 **`25.0 mm`**、仓壁厚 `4.5 mm`；3 个不等分旋扣卡耳角度 **`0° / 110° / 235°`**、顺时针旋转 **`20°`** 锁紧 + `55°` 按压锁舌；仓内预留 `≥ 120 mm` 电源与风机线长 | 一期纯旋钮顶盖与二期 ESP32 / ESP32-C6 (Matter) / 圆形屏顶盖直接互换，不重打 `P04` |
+| **`P04 ↔ P02`（壳体外耳与舌榫）** | 内壁直通 `r = 119.0 mm` (`P02`) → `119.3 mm` (`P04`)；舌榫 `r = 121.4..123.0 mm`、高 `3.0 mm`；8 个壳外 M4 螺栓耳分布于 `r = 129.0 mm`、角度 `30/60/120/150/210/240/300/330°`，单耳 `M4×16` + `DIN 985 M4` 径向槽 | 彻底消除内法兰掐喉，方便单独替换顶部静音风帽或扩压出风栅 |
+| **`P01 / P06 / P02`（三丝杆与硬限位柱套）** | 3 根成品 `M6×300` 丝杆均布于 **`r = 113.0 mm`**（`0/120/240°`）；`P06` 柱套 `OD 16 / ID 6.8 × L 243.42 mm`（`h=293` 与 `h=310` 滤芯共用，换 `h=310` 仅重打凸台加高 17 mm 的 `P01` 底座） | 换芯自动控压 1.58 mm（35%），整机抗猫撞，不用裁切丝杆 |
+| **`P04` 180° S 弯压线槽** | 槽宽 `6.5 mm`、深 `7.0 mm`、口部收口 `5.4 mm`、双 `3.0 mm` S 弯，底部距风道实壁 `18.0 mm` | `0.75 mm² (18AWG)` DC5525 线直接从上方按入，不穿孔不漏风 |
+| **外罩静区** | 保留 `r = 118..123 mm` 周边无凸起区间（外耳避开正交四象限） | 方便社区夹装布艺或冲孔金属静音外罩 |
 
 ---
 
 ## 三、欢迎二创的方向
 
-1. **不同风机与静音曲线适配**
-   - **`taiju SW220HD2-2700` 静音版**：24V / 72W / 2700 RPM / `69 dBA` / `~280 Pa @ 500 m³/h`，4-M4 孔距同为 `Ø58 mm`，只需在 `params.json` 将外径适度扩径（或做 256 mm 极限薄法兰版）即可用低转速换取大幅降噪。
-   - **德国 `ebm-papst RER190` 拆机版** 或 **`SW190HD2-4050` 160W 极限版**：提供对应 P-Q 曲线 JSON 与叶轮实测参数；若选用 **9 叶叶轮**，需将 `vane.n` 改为互质 **`13`**（`gcd(9, 13) = 1`）。
-2. **滤芯生态与双芯高塔变体**
-   - **米家 4 Lite（`h = 310 mm`）实装验证**：当前已内置 `stl/h310/` 与 `317 mm` 丝杆表，欢迎提交实物卡尺复尺数据。
-   - **双滤芯中腰 750+ CADR 塔机**：复用本机 `P03/P04/P05` 气动核心，上下对吸两颗滤芯，大幅压低滤芯压损与噪音。
-   - **桌面小型变体（Ø140 / Ø175 迷你滤芯）**：按同等 Darcy-Forchheimer + Idelchik 方法缩放参数表。
-3. **声学与工业设计外设**
-   - **外置静音外罩 / 上置亥姆霍兹消声风帽**：利用 `r = 118..123 mm` 外罩静区或 `P04` 上法兰做吸音导流罩，降低 `FLH175P` 3000+ RPM 时的中高频气动噪音。
-   - **磁吸或快拆初效预过滤网套**：延长 HEPA 滤芯寿命并降低后期阻力爬升。
-4. **电控与智能家居生态扩展（`P05a/P05b` 开放式电控仓）**
-   - **Matter / Thread / HomeKit / 涂鸦 / 米家接入**：`P05a` 拥有 `Ø118.4 × 70.4 mm` 敞口空间与 `P10` 双层托盘，可直接替换为 `ESP32-C6`、`ESP32-S3`（带圆形 LCD 屏替换旋钮）或 Zigbee 模组。
-   - **多传感器环境站**：在 `P10` 预留的 I2C / UART 通道挂接 `PMS5003`（激光 PM2.5）+ Sensirion **`SGP41`**（VOC/NOx）+ **`SCD41`**（真 CO₂），并做侧置采样风道。
-   - **v5.2 定制双层 PCB（基于 `electrical/purifier_ctrl.kicad_sch`）**：将 v3 KiCad 基线升级为 `IEC T4A` + `TI TPS54260`（`C51800` 避开 `K78U05` 断货高价）+ `5V + 2N7002` 低侧互锁 + `BAT54S C19726` + `C5 1210` + 匹配 `P10` 孔位的单板方案。
+1. **二期智能顶盖（免重打主壳）**：复用 `Ø97 × 25 mm` 旋扣仓口，适配 `ESP32-WROVER-IE`（见 `firmware/purifier.yaml`）、`ESP32-C6`（Matter/Thread）或 `ESP32-S3`（带圆屏旋钮），可选挂接 `PMS5003`、`SGP41` 或 `SCD41`。
+2. **其他风机或静音版适配**：如低转速大叶轮（`taiju SW220HD2-2700`）或 9 叶风机（修改 `params.json` 将 `vane.n` 改为与 9 互质的 `13` 并重跑 `verify_geometry.py`）。
+3. **声学外设与双芯高塔**：在 `P04` 外耳或静区增加亥姆霍兹消声风帽、快拆初效滤网套，或改为上下双滤芯中腰塔机。
 
 ---
 
 ## 四、台架实测数据回传模板
 
-`config/params.json` 中的 `todo_measure_fields` 列出了 18 项待实物核对的参数。如果你已拿到风机或滤芯并做过实测，欢迎提交 Issue 或 PR 补充以下数据：
+`config/params.json` 中的 `todo_measure_fields` 列出了 18 项待实物核对的参数。欢迎提交 Issue 或 PR 补充实测记录：
 
 ```markdown
-### 台架实测回传数据（Bench Verification Report）
+### 台架实测回传（v6.0.0）
 
-- **风机实际型号 / 店铺 / 批次**：例如 `创泽 FLH175P-DC24V A2`（24V / 3.0A / 72W）
-- **滤芯型号**：例如 `小米经典紫芯 MCR-FLG`（原厂 / 副厂）
+- **风机型号与批次**：如 `创泽 FLH175P-DC24V A2`（24V / 3.0A / 72W）
+- **滤芯型号**：如 `小米经典紫芯 MCR-FLG`（原厂 / 副厂）
 
-#### 1. 卡尺与电子秤复尺
-- 风机实称净重：`____ kg` | 叶轮叶片数：`__ 片` | `d2 / h / lip_id / PCD`：`___ / ___ / ___ / ___ mm`
-- 电机 M4 盲孔实测深度：`___ mm` | `M4×10` 装配后剩余安全余量：`___ mm`
-- 滤芯实测：`OD ___ mm` / `H ___ mm` / `顶孔 Ø___ mm` / 海绵 `ri~ro ___~___ mm`, 自由厚 `___ mm`
+#### 1. 复尺与试块
+- `P00_fit_test_coupons` 试装反馈（外耳槽 / 旋扣 / 侧窗 / 压线槽）：
+- 风机实称净重：`____ kg` | 叶片数：`__` | `d2 / h / lip_id / PCD / thread_depth`：`___ / ___ / ___ / ___ / ___ mm`
+- 滤芯实测：`OD ___ mm` / `H ___ mm` / 顶口 `Ø___ mm` / 海绵自由厚 `___ mm`
 
-#### 2. 电气与信号实测
-- 单独上 24V 测黄线（PWM）开路电压 `V_open`：`___ V`；`0% PWM` 行为：停转 / 怠速 `___ RPM`；悬空行为：满转 / 停转
-- 上 24V 手慢转叶轮 360° 测白线（FG）峰值电压：`___ V`；实测 `pulses_per_rev`：`2 / 3`
-- 实测最低可冷启动/稳转 PWM：`___ %`（对应 `___ RPM`）
+#### 2. 电气与安全核验
+- 调速板 20% 空载 `MOTOR±` 电压：`___ V`（恒定直流 / 斩波）
+- 风机黄线开路电压 `V_open`：`___ V`；0% 占空比与悬空行为：
+- 护栅 10 N 探头（Ø8.6 mm）测试与 3C 电源铭牌/DC5525 极性核对：通过 / 未通过
 
-#### 3. 整机敲击模态（`phyphox` Audio Spectrum，含 `P05a/P05b` + 模块全装齐）
-- 敲击 `P04` 实测一阶主峰 `f1`：`___ Hz`（`≥ 162.5 Hz` 方可安全解锁 3900 RPM）
-- 扫频听诊共振带实测：Band 1 `___–___ RPM` | Band 2 `___–___ RPM` | 2900–3900 RPM 有无纯音峰：有/无（`___ Hz`）
-
-#### 4. 整机风速与 1 米噪音实测（可选，附测试仪型号）
-| 档位 (PWM) | 实测 RPM | 实测电功率 (W) | 出口风速均值 / 推算风量 (m³/h) | 1m 处 A 计权噪音 (dBA, 注明本底) |
-|---|---:|---:|---:|---:|
-| Sleep (28%) | | | | |
-| Low (48%) | | | | |
-| Mid (62%) | | | | |
-| High (76%) | | | | |
-| Boost (85%) | | | | |
-| *(如已解锁)* 100% | | | | |
+#### 3. 模态与风量实测（含完整装机态 `phyphox`）
+- 敲击 `P04` 一阶主峰 `f1`：`___ Hz`（`≥ 162.5 Hz` 方可掰断 85% 限位柱）
+- 实测明显共振转速区间：`___–___ RPM`
+- 85%（3315 RPM）实测功耗：`___ W` | 1m 处噪音：`___ dBA`（注明本底）
 ```
 
 ---
 
-## 五、提交 PR 前的检查项
+## 五、提交 PR 前检查项
 
-1. **不含本机路径与密钥**：确认改动中不包含 `/Users/...`、`C:\...` 或真实 Wi-Fi 密码（不要提交 `firmware/secrets.yaml`，仅保留 `secrets.yaml.example`）。
-2. **相对链接有效**：文档内所有相对路径与图片链接在 GitHub 页面均可正常打开。
-3. **参数同步一致**：如果修改了 `config/params.json`，请同步运行 `verify_geometry.py`、`sim1/sim3` 与 `firmware/sync_params.py --apply` + `test_state_machine.py`。
-4. **保留基本安全配置**：不要删减 `IEC T4A` 保险丝、60V 耐压器件、硬件互锁、底部防手指钢网或 `phyphox` 敲击解锁前置条件。
-5. **遵守开源协议**：代码按 MIT 贡献，硬件 CAD、电路图与文档按 CC BY-SA 4.0 共享（见 [`LICENSE`](LICENSE)）。
+1. 不含本机绝对路径（如 `/Users/...`、`C:\...`）及真实密码（不提交 `firmware/secrets.yaml`）。
+2. 相对路径与图片链接在 GitHub 页面均可正常加载。
+3. 修改 `config/params.json` 后同步运行几何门禁、仿真脚本、`sync_params.py --apply` 与 `test_state_machine.py`。
+4. 代码按 MIT 协议贡献，CAD 模型、电路图与文档按 CC BY-SA 4.0 共享（详见 [`LICENSE`](LICENSE)）。

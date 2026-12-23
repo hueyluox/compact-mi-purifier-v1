@@ -1,0 +1,1825 @@
+{
+  "schema_version": "6.0.0",
+  "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+  "solver": "3D 12-DOF Composite Beam+Sleeve FEM + 6-DOF Rigid Head (SciPy eigh, exact kinematic condensation)",
+  "column_properties": {
+    "rods": "3x M6x300 304 SS (d_eff=5.06mm, E=193 GPa, r=113 mm)",
+    "sleeves": "3x P06 PETG hard-stop sleeves (OD=16.0mm / ID=6.8mm, L=243.42mm identical for h293 & h310)",
+    "sleeve_to_rod_bending_ei_ratio": 0.852,
+    "sleeve_coupling_swept": [
+      0.0,
+      0.5,
+      1.0
+    ]
+  },
+  "benchmark_vs_calculix_v3": {
+    "max_abs_err_all_modes_pct": 1.02,
+    "max_abs_err_t3_t4_sway_pct": 0.11,
+    "pass": true,
+    "cases": {
+      "T2_bare_clamped_L279": {
+        "ccx_c3d10_freqs_hz": [
+          9.92,
+          9.93,
+          14.8
+        ],
+        "beam_fem_freqs_hz": [
+          9.83,
+          9.83,
+          14.66
+        ],
+        "rel_err_pct": [
+          -0.91,
+          -1.01,
+          -0.95
+        ],
+        "pass_le_1p5pct": true
+      },
+      "T2b_bare_clamped_L301": {
+        "ccx_c3d10_freqs_hz": [
+          8.82,
+          8.84,
+          13.46
+        ],
+        "beam_fem_freqs_hz": [
+          8.75,
+          8.75,
+          13.33
+        ],
+        "rel_err_pct": [
+          -0.79,
+          -1.02,
+          -0.97
+        ],
+        "pass_le_1p5pct": true
+      },
+      "T3_filter_soft_sponge": {
+        "ccx_c3d10_freqs_hz": [
+          6.2,
+          14.23,
+          14.24
+        ],
+        "beam_fem_freqs_hz": [
+          6.19,
+          14.23,
+          14.23
+        ],
+        "rel_err_pct": [
+          -0.16,
+          0.0,
+          -0.07
+        ],
+        "pass_le_1p5pct": true
+      },
+      "T4_filter_firm_seated": {
+        "ccx_c3d10_freqs_hz": [
+          14.8,
+          28.38,
+          28.39
+        ],
+        "beam_fem_freqs_hz": [
+          14.66,
+          28.36,
+          28.36
+        ],
+        "rel_err_pct": [
+          -0.95,
+          -0.07,
+          -0.11
+        ],
+        "pass_le_1p5pct": true
+      }
+    }
+  },
+  "v6_stl_head_inertia": {
+    "stl_source_dir": "stl/h293",
+    "sliced_nominal": {
+      "mass_mode": "sliced_nominal",
+      "petg_head_volume_cm3": 2089.12,
+      "petg_head_mass_kg": 1.853,
+      "fan_mass_kg": 0.85,
+      "elec_and_hardware_mass_kg": 0.15,
+      "total_head_mass_kg": 2.853,
+      "cg_xyz_asm_mm": [
+        -0.43,
+        -0.02,
+        84.68
+      ],
+      "cg_z_asm_mm": 84.68,
+      "cg_above_seal_mm": 113.18,
+      "Ixx_kgm2": 0.02561,
+      "Iyy_kgm2": 0.02572,
+      "Izz_kgm2": 0.01906,
+      "part_breakdown": {
+        "P02_body_guard_vanes.stl": {
+          "volume_cm3": 1103.97,
+          "rho_eff_g_cm3": 0.762,
+          "mass_kg": 0.8412,
+          "cg_z_asm_mm": 24.4
+        },
+        "P04_hub_grille.stl": {
+          "volume_cm3": 892.34,
+          "rho_eff_g_cm3": 1.03,
+          "mass_kg": 0.9191,
+          "cg_z_asm_mm": 157.5
+        },
+        "P05_pod_lid.stl": {
+          "volume_cm3": 84.51,
+          "rho_eff_g_cm3": 0.985,
+          "mass_kg": 0.0832,
+          "cg_z_asm_mm": 220.1
+        },
+        "P07_limit_knob.stl": {
+          "volume_cm3": 8.3,
+          "rho_eff_g_cm3": 1.152,
+          "mass_kg": 0.0096,
+          "cg_z_asm_mm": 246.5
+        }
+      }
+    },
+    "solid_petg_upper_bound": {
+      "mass_mode": "solid_upper_1p27",
+      "petg_head_volume_cm3": 2089.12,
+      "petg_head_mass_kg": 2.653,
+      "fan_mass_kg": 0.85,
+      "elec_and_hardware_mass_kg": 0.15,
+      "total_head_mass_kg": 3.653,
+      "cg_xyz_asm_mm": [
+        -0.41,
+        -0.02,
+        80.63
+      ],
+      "cg_z_asm_mm": 80.63,
+      "cg_above_seal_mm": 109.13,
+      "Ixx_kgm2": 0.03461,
+      "Iyy_kgm2": 0.03475,
+      "Izz_kgm2": 0.0264,
+      "part_breakdown": {
+        "P02_body_guard_vanes.stl": {
+          "volume_cm3": 1103.97,
+          "rho_eff_g_cm3": 1.27,
+          "mass_kg": 1.402,
+          "cg_z_asm_mm": 24.4
+        },
+        "P04_hub_grille.stl": {
+          "volume_cm3": 892.34,
+          "rho_eff_g_cm3": 1.27,
+          "mass_kg": 1.1333,
+          "cg_z_asm_mm": 157.5
+        },
+        "P05_pod_lid.stl": {
+          "volume_cm3": 84.51,
+          "rho_eff_g_cm3": 1.27,
+          "mass_kg": 0.1073,
+          "cg_z_asm_mm": 220.1
+        },
+        "P07_limit_knob.stl": {
+          "volume_cm3": 8.3,
+          "rho_eff_g_cm3": 1.27,
+          "mass_kg": 0.0105,
+          "cg_z_asm_mm": 246.5
+        }
+      }
+    }
+  },
+  "v6_tower_modal_matrix": [
+    {
+      "case_id": "sliced_nom_etaSl0.0_T2_bare_clamped",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 0.0,
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        11.54,
+        11.54,
+        17.97,
+        263.04,
+        263.04,
+        263.04
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 11.54,
+          "equiv_1x_rpm": 692.3,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 11.54,
+          "equiv_1x_rpm": 692.3,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 17.97,
+          "equiv_1x_rpm": 1078.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 11.54,
+      "sway_f1_rpm": 692.3,
+      "yaw_f1_hz": 17.97,
+      "yaw_f1_rpm": 1078.0
+    },
+    {
+      "case_id": "sliced_nom_etaSl0.0_T3_filter_soft_sponge",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 0.0,
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        7.96,
+        14.41,
+        14.41,
+        181.26,
+        181.26,
+        181.26
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 7.96,
+          "equiv_1x_rpm": 477.7,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 14.41,
+          "equiv_1x_rpm": 864.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 14.41,
+          "equiv_1x_rpm": 864.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 181.26,
+          "equiv_1x_rpm": 10875.8,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 181.26,
+          "equiv_1x_rpm": 10875.8,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 181.26,
+          "equiv_1x_rpm": 10875.8,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 14.41,
+      "sway_f1_rpm": 864.7,
+      "yaw_f1_hz": 7.96,
+      "yaw_f1_rpm": 477.7
+    },
+    {
+      "case_id": "sliced_nom_etaSl0.0_T4_filter_firm_seated",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 0.0,
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        17.97,
+        28.6,
+        28.6,
+        263.04,
+        263.04,
+        263.04
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 17.97,
+          "equiv_1x_rpm": 1078.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 28.6,
+          "equiv_1x_rpm": 1716.2,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 28.6,
+          "equiv_1x_rpm": 1716.2,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 28.6,
+      "sway_f1_rpm": 1716.2,
+      "yaw_f1_hz": 17.97,
+      "yaw_f1_rpm": 1078.0
+    },
+    {
+      "case_id": "sliced_nom_etaSl0.5_T2_bare_clamped",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 0.5,
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.5,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        13.77,
+        13.77,
+        21.42,
+        313.19,
+        313.19,
+        314.1
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 13.77,
+          "equiv_1x_rpm": 826.3,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 13.77,
+          "equiv_1x_rpm": 826.3,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 21.42,
+          "equiv_1x_rpm": 1285.3,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 313.19,
+          "equiv_1x_rpm": 18791.2,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 313.19,
+          "equiv_1x_rpm": 18791.6,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 314.1,
+          "equiv_1x_rpm": 18846.3,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 13.77,
+      "sway_f1_rpm": 826.3,
+      "yaw_f1_hz": 21.42,
+      "yaw_f1_rpm": 1285.3
+    },
+    {
+      "case_id": "sliced_nom_etaSl0.5_T3_filter_soft_sponge",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 0.5,
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.5,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        9.51,
+        14.9,
+        14.9,
+        216.45,
+        216.45,
+        216.45
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 9.51,
+          "equiv_1x_rpm": 570.4,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 14.9,
+          "equiv_1x_rpm": 894.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 14.9,
+          "equiv_1x_rpm": 894.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 216.45,
+          "equiv_1x_rpm": 12987.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 216.45,
+          "equiv_1x_rpm": 12987.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 216.45,
+          "equiv_1x_rpm": 12987.0,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 14.9,
+      "sway_f1_rpm": 894.1,
+      "yaw_f1_hz": 9.51,
+      "yaw_f1_rpm": 570.4
+    },
+    {
+      "case_id": "sliced_nom_etaSl0.5_T4_filter_firm_seated",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 0.5,
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.5,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        21.42,
+        29.57,
+        29.57,
+        313.19,
+        313.2,
+        314.1
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 21.42,
+          "equiv_1x_rpm": 1285.3,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 29.57,
+          "equiv_1x_rpm": 1774.0,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 29.57,
+          "equiv_1x_rpm": 1774.0,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 313.19,
+          "equiv_1x_rpm": 18791.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 313.2,
+          "equiv_1x_rpm": 18791.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 314.1,
+          "equiv_1x_rpm": 18846.3,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 29.57,
+      "sway_f1_rpm": 1774.0,
+      "yaw_f1_hz": 21.42,
+      "yaw_f1_rpm": 1285.3
+    },
+    {
+      "case_id": "sliced_nom_etaSl1.0_T2_bare_clamped",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 1.0,
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 1.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        15.69,
+        15.69,
+        24.39,
+        355.43,
+        355.44,
+        357.96
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 15.69,
+          "equiv_1x_rpm": 941.2,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 15.69,
+          "equiv_1x_rpm": 941.2,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 24.39,
+          "equiv_1x_rpm": 1463.5,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 355.43,
+          "equiv_1x_rpm": 21325.8,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 355.44,
+          "equiv_1x_rpm": 21326.6,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 357.96,
+          "equiv_1x_rpm": 21477.3,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 15.69,
+      "sway_f1_rpm": 941.2,
+      "yaw_f1_hz": 24.39,
+      "yaw_f1_rpm": 1463.5
+    },
+    {
+      "case_id": "sliced_nom_etaSl1.0_T3_filter_soft_sponge",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 1.0,
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 1.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        10.83,
+        15.38,
+        15.38,
+        246.67,
+        246.67,
+        246.67
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 10.83,
+          "equiv_1x_rpm": 650.1,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 15.38,
+          "equiv_1x_rpm": 922.5,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 15.38,
+          "equiv_1x_rpm": 922.5,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 246.67,
+          "equiv_1x_rpm": 14800.1,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 246.67,
+          "equiv_1x_rpm": 14800.1,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 246.67,
+          "equiv_1x_rpm": 14800.1,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 15.38,
+      "sway_f1_rpm": 922.5,
+      "yaw_f1_hz": 10.83,
+      "yaw_f1_rpm": 650.1
+    },
+    {
+      "case_id": "sliced_nom_etaSl1.0_T4_filter_firm_seated",
+      "mass_case": "sliced_nom",
+      "eta_sleeve": 1.0,
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 1.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        24.39,
+        30.5,
+        30.5,
+        355.44,
+        355.45,
+        357.96
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 24.39,
+          "equiv_1x_rpm": 1463.5,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 30.5,
+          "equiv_1x_rpm": 1829.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 30.5,
+          "equiv_1x_rpm": 1829.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 355.44,
+          "equiv_1x_rpm": 21326.4,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 355.45,
+          "equiv_1x_rpm": 21327.2,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 357.96,
+          "equiv_1x_rpm": 21477.3,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 30.5,
+      "sway_f1_rpm": 1829.8,
+      "yaw_f1_hz": 24.39,
+      "yaw_f1_rpm": 1463.5
+    },
+    {
+      "case_id": "solid_heavy_etaSl0.0_T2_bare_clamped",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 0.0,
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        10.23,
+        10.23,
+        15.39,
+        262.69,
+        262.69,
+        263.04
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 10.23,
+          "equiv_1x_rpm": 613.9,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 10.23,
+          "equiv_1x_rpm": 613.9,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 15.39,
+          "equiv_1x_rpm": 923.2,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 262.69,
+          "equiv_1x_rpm": 15761.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 262.69,
+          "equiv_1x_rpm": 15761.6,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 10.23,
+      "sway_f1_rpm": 613.9,
+      "yaw_f1_hz": 15.39,
+      "yaw_f1_rpm": 923.2
+    },
+    {
+      "case_id": "solid_heavy_etaSl0.0_T3_filter_soft_sponge",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 0.0,
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        6.8,
+        12.76,
+        12.76,
+        181.26,
+        181.26,
+        181.26
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 6.8,
+          "equiv_1x_rpm": 408.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 12.76,
+          "equiv_1x_rpm": 765.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 12.76,
+          "equiv_1x_rpm": 765.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 181.26,
+          "equiv_1x_rpm": 10875.8,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 181.26,
+          "equiv_1x_rpm": 10875.8,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 181.26,
+          "equiv_1x_rpm": 10875.8,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 12.76,
+      "sway_f1_rpm": 765.8,
+      "yaw_f1_hz": 6.8,
+      "yaw_f1_rpm": 408.0
+    },
+    {
+      "case_id": "solid_heavy_etaSl0.0_T4_filter_firm_seated",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 0.0,
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        15.39,
+        25.37,
+        25.37,
+        262.69,
+        262.7,
+        263.04
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 15.39,
+          "equiv_1x_rpm": 923.2,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 25.37,
+          "equiv_1x_rpm": 1521.9,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 25.37,
+          "equiv_1x_rpm": 1521.9,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 262.69,
+          "equiv_1x_rpm": 15761.6,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 262.7,
+          "equiv_1x_rpm": 15761.8,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 263.04,
+          "equiv_1x_rpm": 15782.5,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 25.37,
+      "sway_f1_rpm": 1521.9,
+      "yaw_f1_hz": 15.39,
+      "yaw_f1_rpm": 923.2
+    },
+    {
+      "case_id": "solid_heavy_etaSl0.5_T2_bare_clamped",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 0.5,
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.5,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        12.21,
+        12.21,
+        18.35,
+        312.29,
+        312.3,
+        314.1
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 12.21,
+          "equiv_1x_rpm": 732.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 12.21,
+          "equiv_1x_rpm": 732.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 18.35,
+          "equiv_1x_rpm": 1100.7,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 312.29,
+          "equiv_1x_rpm": 18737.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 312.3,
+          "equiv_1x_rpm": 18738.1,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 314.1,
+          "equiv_1x_rpm": 18846.3,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 12.21,
+      "sway_f1_rpm": 732.7,
+      "yaw_f1_hz": 18.35,
+      "yaw_f1_rpm": 1100.7
+    },
+    {
+      "case_id": "solid_heavy_etaSl0.5_T3_filter_soft_sponge",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 0.5,
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.5,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        8.12,
+        13.2,
+        13.2,
+        216.45,
+        216.45,
+        216.45
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 8.12,
+          "equiv_1x_rpm": 487.1,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 13.2,
+          "equiv_1x_rpm": 791.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 13.2,
+          "equiv_1x_rpm": 791.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 216.45,
+          "equiv_1x_rpm": 12987.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 216.45,
+          "equiv_1x_rpm": 12987.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 216.45,
+          "equiv_1x_rpm": 12987.0,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 13.2,
+      "sway_f1_rpm": 791.8,
+      "yaw_f1_hz": 8.12,
+      "yaw_f1_rpm": 487.1
+    },
+    {
+      "case_id": "solid_heavy_etaSl0.5_T4_filter_firm_seated",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 0.5,
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 0.5,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        18.35,
+        26.22,
+        26.22,
+        312.3,
+        312.31,
+        314.1
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 18.35,
+          "equiv_1x_rpm": 1100.7,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 26.22,
+          "equiv_1x_rpm": 1573.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 26.22,
+          "equiv_1x_rpm": 1573.1,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 312.3,
+          "equiv_1x_rpm": 18737.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 312.31,
+          "equiv_1x_rpm": 18738.6,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 314.1,
+          "equiv_1x_rpm": 18846.3,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 26.22,
+      "sway_f1_rpm": 1573.1,
+      "yaw_f1_hz": 18.35,
+      "yaw_f1_rpm": 1100.7
+    },
+    {
+      "case_id": "solid_heavy_etaSl1.0_T2_bare_clamped",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 1.0,
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 1.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        13.91,
+        13.91,
+        20.89,
+        353.77,
+        353.79,
+        357.96
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 13.91,
+          "equiv_1x_rpm": 834.6,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 13.91,
+          "equiv_1x_rpm": 834.6,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 20.89,
+          "equiv_1x_rpm": 1253.3,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 353.77,
+          "equiv_1x_rpm": 21226.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 353.79,
+          "equiv_1x_rpm": 21227.6,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 357.96,
+          "equiv_1x_rpm": 21477.3,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 13.91,
+      "sway_f1_rpm": 834.6,
+      "yaw_f1_hz": 20.89,
+      "yaw_f1_rpm": 1253.3
+    },
+    {
+      "case_id": "solid_heavy_etaSl1.0_T3_filter_soft_sponge",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 1.0,
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 1.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        9.25,
+        13.62,
+        13.62,
+        246.67,
+        246.67,
+        246.67
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 9.25,
+          "equiv_1x_rpm": 555.2,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 13.62,
+          "equiv_1x_rpm": 817.0,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 13.62,
+          "equiv_1x_rpm": 817.0,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 246.67,
+          "equiv_1x_rpm": 14800.1,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 246.67,
+          "equiv_1x_rpm": 14800.1,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 246.67,
+          "equiv_1x_rpm": 14800.1,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 13.62,
+      "sway_f1_rpm": 817.0,
+      "yaw_f1_hz": 9.25,
+      "yaw_f1_rpm": 555.2
+    },
+    {
+      "case_id": "solid_heavy_etaSl1.0_T4_filter_firm_seated",
+      "mass_case": "solid_heavy",
+      "eta_sleeve": 1.0,
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 243.42,
+      "rod_eff_len_mm": 243.42,
+      "eta_sleeve_coupling": 1.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        20.89,
+        27.04,
+        27.04,
+        353.79,
+        353.82,
+        357.96
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 20.89,
+          "equiv_1x_rpm": 1253.3,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 27.04,
+          "equiv_1x_rpm": 1622.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 27.04,
+          "equiv_1x_rpm": 1622.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 353.79,
+          "equiv_1x_rpm": 21227.3,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 353.82,
+          "equiv_1x_rpm": 21228.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 357.96,
+          "equiv_1x_rpm": 21477.3,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 27.04,
+      "sway_f1_rpm": 1622.7,
+      "yaw_f1_hz": 20.89,
+      "yaw_f1_rpm": 1253.3
+    }
+  ],
+  "uncoupled_bare_rod_L280_sensitivity": [
+    {
+      "case_id": "uncoupled_L280_sliced_nom_T2_bare_clamped",
+      "mass_case": "sliced_nom",
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 279.92,
+      "rod_eff_len_mm": 279.92,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        9.42,
+        9.42,
+        15.29,
+        283.08,
+        283.08,
+        283.63
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 9.42,
+          "equiv_1x_rpm": 565.2,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 9.42,
+          "equiv_1x_rpm": 565.2,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 15.29,
+          "equiv_1x_rpm": 917.3,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 283.08,
+          "equiv_1x_rpm": 16984.7,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 283.08,
+          "equiv_1x_rpm": 16984.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 283.63,
+          "equiv_1x_rpm": 17017.8,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 9.42,
+      "sway_f1_rpm": 565.2,
+      "yaw_f1_hz": 15.29,
+      "yaw_f1_rpm": 917.3
+    },
+    {
+      "case_id": "uncoupled_L280_sliced_nom_T3_filter_soft_sponge",
+      "mass_case": "sliced_nom",
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 279.92,
+      "rod_eff_len_mm": 279.92,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        6.51,
+        14.06,
+        14.06,
+        195.45,
+        195.45,
+        195.45
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 6.51,
+          "equiv_1x_rpm": 390.5,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 14.06,
+          "equiv_1x_rpm": 843.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 14.06,
+          "equiv_1x_rpm": 843.8,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 195.45,
+          "equiv_1x_rpm": 11727.0,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 195.45,
+          "equiv_1x_rpm": 11727.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 195.45,
+          "equiv_1x_rpm": 11727.0,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 14.06,
+      "sway_f1_rpm": 843.8,
+      "yaw_f1_hz": 6.51,
+      "yaw_f1_rpm": 390.5
+    },
+    {
+      "case_id": "uncoupled_L280_sliced_nom_T4_filter_firm_seated",
+      "mass_case": "sliced_nom",
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 279.92,
+      "rod_eff_len_mm": 279.92,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 2.853,
+      "cg_above_seal_mm": 113.2,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        15.29,
+        27.98,
+        27.98,
+        283.08,
+        283.08,
+        283.63
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 15.29,
+          "equiv_1x_rpm": 917.3,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 27.98,
+          "equiv_1x_rpm": 1678.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 27.98,
+          "equiv_1x_rpm": 1678.7,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 283.08,
+          "equiv_1x_rpm": 16984.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 283.08,
+          "equiv_1x_rpm": 16985.1,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 283.63,
+          "equiv_1x_rpm": 17017.8,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 27.98,
+      "sway_f1_rpm": 1678.7,
+      "yaw_f1_hz": 15.29,
+      "yaw_f1_rpm": 917.3
+    },
+    {
+      "case_id": "uncoupled_L280_solid_heavy_T2_bare_clamped",
+      "mass_case": "solid_heavy",
+      "support_case": "T2_bare_clamped",
+      "rod_len_mm": 279.92,
+      "rod_eff_len_mm": 279.92,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 0.0,
+      "k_filter_ax_n_mm": 0.0,
+      "freqs_hz": [
+        8.34,
+        8.34,
+        13.05,
+        282.61,
+        282.62,
+        283.63
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 8.34,
+          "equiv_1x_rpm": 500.5,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 8.34,
+          "equiv_1x_rpm": 500.5,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 13.05,
+          "equiv_1x_rpm": 783.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 282.61,
+          "equiv_1x_rpm": 16956.9,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 282.62,
+          "equiv_1x_rpm": 16957.2,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 283.63,
+          "equiv_1x_rpm": 17017.8,
+          "type": "torsion_yaw"
+        }
+      ],
+      "sway_f1_hz": 8.34,
+      "sway_f1_rpm": 500.5,
+      "yaw_f1_hz": 13.05,
+      "yaw_f1_rpm": 783.0
+    },
+    {
+      "case_id": "uncoupled_L280_solid_heavy_T3_filter_soft_sponge",
+      "mass_case": "solid_heavy",
+      "support_case": "T3_filter_soft_sponge",
+      "rod_len_mm": 279.92,
+      "rod_eff_len_mm": 279.92,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "pinned",
+      "k_filter_lat_n_mm": 20.0,
+      "k_filter_ax_n_mm": 30.0,
+      "freqs_hz": [
+        5.55,
+        12.44,
+        12.44,
+        195.45,
+        195.45,
+        195.45
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 5.55,
+          "equiv_1x_rpm": 332.7,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 12.44,
+          "equiv_1x_rpm": 746.6,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 12.44,
+          "equiv_1x_rpm": 746.6,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 195.45,
+          "equiv_1x_rpm": 11727.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 195.45,
+          "equiv_1x_rpm": 11727.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 195.45,
+          "equiv_1x_rpm": 11727.0,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 12.44,
+      "sway_f1_rpm": 746.6,
+      "yaw_f1_hz": 5.55,
+      "yaw_f1_rpm": 332.7
+    },
+    {
+      "case_id": "uncoupled_L280_solid_heavy_T4_filter_firm_seated",
+      "mass_case": "solid_heavy",
+      "support_case": "T4_filter_firm_seated",
+      "rod_len_mm": 279.92,
+      "rod_eff_len_mm": 279.92,
+      "eta_sleeve_coupling": 0.0,
+      "head_mass_kg": 3.653,
+      "cg_above_seal_mm": 109.1,
+      "top_joint": "clamped",
+      "k_filter_lat_n_mm": 80.0,
+      "k_filter_ax_n_mm": 120.0,
+      "freqs_hz": [
+        13.05,
+        24.78,
+        24.78,
+        282.62,
+        282.62,
+        283.63
+      ],
+      "modes": [
+        {
+          "mode": 1,
+          "freq_hz": 13.05,
+          "equiv_1x_rpm": 783.0,
+          "type": "torsion_yaw"
+        },
+        {
+          "mode": 2,
+          "freq_hz": 24.78,
+          "equiv_1x_rpm": 1486.5,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 3,
+          "freq_hz": 24.78,
+          "equiv_1x_rpm": 1486.5,
+          "type": "lateral_sway"
+        },
+        {
+          "mode": 4,
+          "freq_hz": 282.62,
+          "equiv_1x_rpm": 16957.2,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 5,
+          "freq_hz": 282.62,
+          "equiv_1x_rpm": 16957.5,
+          "type": "rod_local_bending"
+        },
+        {
+          "mode": 6,
+          "freq_hz": 283.63,
+          "equiv_1x_rpm": 17017.8,
+          "type": "rod_local_bending"
+        }
+      ],
+      "sway_f1_hz": 24.78,
+      "sway_f1_rpm": 1486.5,
+      "yaw_f1_hz": 13.05,
+      "yaw_f1_rpm": 783.0
+    }
+  ],
+  "dual_avoid_bands_verification": {
+    "t2_bare_sway_range_rpm": [
+      613.9,
+      941.2
+    ],
+    "t3_soft_yaw_all_rpm": [
+      408.0,
+      650.1
+    ],
+    "t3_soft_sway_all_rpm": [
+      765.8,
+      922.5
+    ],
+    "t3_soft_sway_sliced_nom_rpm": [
+      864.7,
+      922.5
+    ],
+    "t3_uncoupled_bare_L280_sway_rpm": [
+      746.6,
+      843.8
+    ],
+    "t4_firm_yaw_all_rpm": [
+      923.2,
+      1463.5
+    ],
+    "t4_firm_yaw_sliced_nom_rpm": [
+      1078.0,
+      1463.5
+    ],
+    "t4_firm_sway_all_rpm": [
+      1521.9,
+      1829.8
+    ],
+    "t4_firm_sway_sliced_nom_rpm": [
+      1716.2,
+      1829.8
+    ],
+    "locked_band1_rpm": [
+      720.0,
+      1020.0
+    ],
+    "locked_band2_rpm": [
+      1040.0,
+      1980.0
+    ],
+    "phase1_dial_pct_band1": [
+      18.5,
+      26.2
+    ],
+    "phase1_dial_pct_band2": [
+      26.7,
+      50.8
+    ],
+    "coverage_honesty_note": "Band 1 [720, 1020] + Band 2 [1040, 1980] RPM cover all realistic filter-installed lateral sway & firm yaw modes (T3 soft sway 765.8..922.5 & T4 firm yaw/sway 923.2..1829.8 RPM). Note: uncoupled T2 bare sway without filter (613.9..941.2 RPM), T3 uncoupled bare L=280mm sway (746.6..843.8 RPM), and T3 soft yaw (408.0..650.1 RPM, weakly excited by balanced axisymmetric fan) can extend below 720 RPM; run a slow phyphox sweep on the physical build to verify."
+  },
+  "firmware_5_speed_clearance_check": {
+    "safe_rpm_cap": 3350.0,
+    "all_5_speeds_clear_and_below_cap": true,
+    "modes": {
+      "sleep": {
+        "pwm_pct": 17,
+        "rpm": 663.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap": false,
+        "nearest_band_margin_rpm": 57.0,
+        "pass": true
+      },
+      "low": {
+        "pwm_pct": 53,
+        "rpm": 2067.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap": false,
+        "nearest_band_margin_rpm": 87.0,
+        "pass": true
+      },
+      "mid": {
+        "pwm_pct": 64,
+        "rpm": 2496.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap": false,
+        "nearest_band_margin_rpm": 516.0,
+        "pass": true
+      },
+      "high": {
+        "pwm_pct": 76,
+        "rpm": 2964.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap": false,
+        "nearest_band_margin_rpm": 984.0,
+        "pass": true
+      },
+      "boost": {
+        "pwm_pct": 85,
+        "rpm": 3315.0,
+        "in_band1": false,
+        "in_band2": false,
+        "exceeds_safe_cap": false,
+        "nearest_band_margin_rpm": 1335.0,
+        "pass": true
+      }
+    }
+  }
+}

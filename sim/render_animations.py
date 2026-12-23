@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-v5.2 Aerodynamic Cutaway & P-Q / Modal Sweep High-Resolution GIF Generator.
+v6.0.0 Aerodynamic Cutaway & P-Q / Modal Sweep High-Resolution GIF Generator.
 German DIN / Braun / ebm-papst precision engineering aesthetic.
 
 Strictly read-only on:
   - config/params.json
   - sim/sim1_results_calibrated.json
   - sim/sim2_results.json
-  - sim/sim3_tower_v5_results.json
+  - sim/sim3_tower_v6_results.json
   - renders/cutaway_airflow.png
 
 Outputs:
@@ -45,7 +45,7 @@ RENDERS_DIR = PROJECT_ROOT / "renders"
 CONFIG_PATH = PROJECT_ROOT / "config" / "params.json"
 SIM1_PATH = SIM_DIR / "sim1_results_calibrated.json"
 SIM2_PATH = SIM_DIR / "sim2_results.json"
-SIM3_PATH = SIM_DIR / "sim3_tower_v5_results.json"
+SIM3_PATH = SIM_DIR / "sim3_tower_v6_results.json"
 CUTAWAY_PATH = RENDERS_DIR / "cutaway_airflow.png"
 
 TMP_ROOT = Path("/tmp/sim_anim_frames")
@@ -184,7 +184,7 @@ def prepare_cutaway_studio_layer(left_w: int, full_h: int, ss: int = 2) -> tuple
     yy, xx = np.mgrid[0:H, 0:W]
     cyan_cand = (
         (b > 202) & (g > 202) & ((b - r) > 8)
-        & (xx > 570) & (xx < 1030) & (yy > 125) & (yy < 880)
+        & (xx > 570) & (xx < 1030) & (yy > 70) & (yy < 880)
     )
     lbl, n_comp = label(cyan_cand)
     arrow_mask = np.zeros((H, W), dtype=bool)
@@ -297,7 +297,7 @@ def prepare_cutaway_studio_layer(left_w: int, full_h: int, ss: int = 2) -> tuple
     rd = ImageDraw.Draw(ruler_ov)
     rx = 46 * ss
     z_ticks = [
-        (212.0, "+178"),
+        (212.0, "+205"),
         (332.0, "+128"),
         (456.0, "+68"),
         (565.0, "Z=0"),
@@ -535,7 +535,10 @@ def _draw_station_panel_right(
     sigma_w = sim2["wiesner_slip"]["sigma_nominal_7blade_32deg"]
     alpha_in = sim2["wiesner_slip"]["pre_vane_swirl_alpha_in_deg"]
     alpha_out = sim2["exhaust_2b"]["best_exhaust_fine"]["swirl_exit_deg"]
-    p_bare_500 = sim1["p0_4_procurement_gate_verification"]["FLH175P_A2_real_at_500_pa"]
+    p_bare_gate = sim1["p0_4_procurement_gate_verification"]["FLH175P_A2_real_at_gate_flow_pa"]
+    gate_flow = int(round(sim1["p0_4_procurement_gate_verification"]["target_flow_m3h"]))
+    gate_pa = int(round(sim1["p0_4_procurement_gate_verification"]["procurement_gate_pa"]))
+    filt_pct = int(round(bd["filter"] / max(bd["total"], 1e-6) * 100.0))
 
     stations = [
         {
@@ -546,18 +549,18 @@ def _draw_station_panel_right(
             "spec": f"v_face = {v_face:.2f} m/s · v_cav = {v_cav:.1f} m/s · Darcy-Forchheimer",
             "bar_frac": min(1.0, bd["filter"] / 155.0),
             "bar_frac2": min(1.0, bd_eol["filter"] / 155.0),
-            "bar_tag": "55% of ΣΔP (New)",
+            "bar_tag": f"{filt_pct}% of ΣΔP (New)",
             "color": (58, 134, 196),
         },
         {
             "id": "S2",
-            "title": "Ø130 304 Mesh",
-            "cn": "进风钢网",
+            "title": "PETG Intake Guard",
+            "cn": "一体防手指护栅",
             "metric": f"ΔP = {bd['intake_guard']:.1f} Pa",
-            "spec": f"f = {f_mesh:.3f} · K = {k_mesh:.2f} (Idelchik 8-6) · +{bd['top_hole']:.1f} Pa Hole",
-            "bar_frac": min(1.0, (bd["intake_guard"] + bd["top_hole"]) / 60.0),
+            "spec": f"11-Spoke 9-Ring · K = {k_mesh:.2f} (0.4×45° Chamf) · +{bd['top_hole']:.1f} Pa",
+            "bar_frac": min(1.0, (bd["intake_guard"] + bd["top_hole"]) / 65.0),
             "bar_frac2": None,
-            "bar_tag": f"Mesh+Hole = {bd['intake_guard']+bd['top_hole']:.1f} Pa",
+            "bar_tag": f"Guard+Hole = {bd['intake_guard']+bd['top_hole']:.1f} Pa",
             "color": (16, 152, 212),
         },
         {
@@ -575,11 +578,11 @@ def _draw_station_panel_right(
             "id": "S4",
             "title": "FLH175P Impeller",
             "cn": "后倾叶轮",
-            "metric": f"+{p_bare_500:.1f} Pa @500",
+            "metric": f"+{p_bare_gate:.1f} Pa @{gate_flow}",
             "spec": f"{params['fan']['blades']} Blades BC · σ = {sigma_w:.3f} (Wiesner) · Swirl {alpha_in:.1f}°",
-            "bar_frac": min(1.0, p_bare_500 / 330.0),
+            "bar_frac": min(1.0, p_bare_gate / 360.0),
             "bar_frac2": None,
-            "bar_tag": "P0-4 Gate ≥295 Pa",
+            "bar_tag": f"v6 Gate ≥{gate_pa} Pa @{gate_flow}",
             "color": (224, 98, 24),
         },
         {
@@ -626,7 +629,7 @@ def _draw_station_panel_right(
     f_q_sub = pil_font("dejavu", 11 * ss)
     f_mono_s = pil_font("mono", 10 * ss)
 
-    draw.text((px, 14 * ss), "AERODYNAMIC PATHWAY  /  v5.2", font=f_din_h, fill=(24, 27, 32))
+    draw.text((px, 14 * ss), "AERODYNAMIC PATHWAY  /  v6.0", font=f_din_h, fill=(24, 27, 32))
     cn_hdr = "全流道气动截面遥测"
     bb_cn = draw.textbbox((0, 0), cn_hdr, font=f_cn_tag)
     draw.text((rx0 + rw - 20 * ss - (bb_cn[2] - bb_cn[0]), 18 * ss), cn_hdr, font=f_cn_tag, fill=(102, 108, 118))
@@ -773,12 +776,12 @@ def _draw_station_panel_right(
     # 光谱刻度标注
     f_leg = pil_font("mono", 9 * ss)
     leg_pts = [
-        (0.00, "0.7 m/s", "l"),
-        (0.26, "7.6", "c"),
-        (0.42, "10.4 Peak", "c"),
-        (0.58, "Swirl 28.3°", "c"),
-        (0.76, "Deswirl +0.47°", "c"),
-        (1.00, "4.4 Exit", "r"),
+        (0.00, f"{v_face:.1f} m/s", "l"),
+        (0.26, f"{v_cav:.1f}", "c"),
+        (0.42, f"{v_noz_85:.1f} Peak", "c"),
+        (0.58, f"Swirl {alpha_in:.1f}°", "c"),
+        (0.76, f"Deswirl +{alpha_out:.2f}°", "c"),
+        (1.00, f"{v_exit_net:.1f} Exit", "r"),
     ]
     for frac, txt, align in leg_pts:
         bb = draw.textbbox((0, 0), txt, font=f_leg)
@@ -814,7 +817,7 @@ def render_anim1_cutaway(data: dict, keep_frames: bool = False) -> tuple[Path, i
     station_pins = [
         # (id, short_tag, pin_canvas_xy_1x, target_orig_xy, stage_center, color)
         ("S1", "HEPA",   (96, 562),  (636, 955),  0.10, (124, 174, 214)),
-        ("S2", "MESH",   (524, 344), (888, 565),  0.39, (38, 194, 240)),
+        ("S2", "GUARD",  (524, 344), (888, 565),  0.39, (38, 194, 240)),
         ("S3", "NOZZLE", (96, 310),  (712, 535),  0.45, (0, 218, 255)),
         ("S4", "ROTOR",  (524, 282), (938, 488),  0.58, (255, 134, 38)),
         ("S5", "VANES",  (96, 228),  (616, 384),  0.76, (28, 222, 148)),
@@ -1039,7 +1042,7 @@ def render_anim1_cutaway(data: dict, keep_frames: bool = False) -> tuple[Path, i
         hd.rectangle([0, H * SS - 30 * SS, LEFT_W * SS, H * SS], fill=(16, 21, 29, 200))
         hd.text(
             (16 * SS, H * SS - 22 * SS),
-            "360° Intake  →  Ø124 Bellmouth  →  BC Rotor + R24  →  15 Vanes  →  24° Exit",
+            "360° Intake  →  PETG Guard  →  Ø124 Bellmouth  →  BC Rotor + R26  →  15 Vanes  →  24° Exit",
             font=pil_font("mono", 9 * SS),
             fill=(162, 182, 205, 225),
         )
@@ -1071,11 +1074,11 @@ def render_anim1_cutaway(data: dict, keep_frames: bool = False) -> tuple[Path, i
 # ===========================================================================
 def _build_sweep_schedule(n_frames: int = 64) -> list[dict]:
     """
-    构建 64 帧无缝循环扫频轨迹：
-      - 经 Band 1 [15.1–25.1%] 与 Band 2 [30.3–45.1%] 时高速穿带（FAST-PASS 30%/s）
-      - 在 5 个锁定稳态档位 (28 / 48 / 62 / 76 / 85%) 清晰驻停展示遥测读数
-      - 虚线短时探访 100% 解锁态 (537.6 m³/h, 标注需 phyphox f1 ≥ 162.5 Hz)
-      - 末尾平滑回扫至 15%，保证首尾 100% 无缝衔接
+    构建 64 帧无缝循环扫频轨迹（v6.0.0 动态读取 params.json）：
+      - 经 Band 1 [720–1020 RPM] 与 Band 2 [1040–1980 RPM] 时高速穿带（FAST-PASS 30%/s）
+      - 在 5 个锁定稳态档位 (17 / 53 / 64 / 76 / 85%) 清晰驻停展示遥测读数
+      - 虚线短时探访 100% 解锁态 (512.8 m³/h, 标注需 phyphox f1 ≥ 162.5 Hz)
+      - 末尾平滑回扫至 17%，保证首尾 100% 无缝衔接
     """
     schedule: list[tuple[float, str]] = []
 
@@ -1090,14 +1093,14 @@ def _build_sweep_schedule(n_frames: int = 64) -> list[dict]:
         for _ in range(n):
             schedule.append((p, tag))
 
-    # 精确凑齐 64 帧
-    add_ramp(15.0, 28.0, 4, "RAMP_B1")       # 4: 快穿 Band 1 [590-980 RPM]
-    add_dwell(28.0, 7, "SLEEP")              # 7: 驻停 SLEEP 28%
-    add_ramp(28.0, 48.0, 5, "RAMP_B2")       # 5: 快穿 Band 2 [1180-1760 RPM]
-    add_dwell(48.0, 6, "LOW")                # 6: 驻停 LOW 48%
-    add_ramp(48.0, 62.0, 3, "RAMP")          # 3
-    add_dwell(62.0, 6, "MID")                # 6: 驻停 MID 62%
-    add_ramp(62.0, 76.0, 3, "RAMP")          # 3
+    # 精确凑齐 64 帧 (v6.0.0: 17 / 53 / 64 / 76 / 85% + 100% 解锁, 跳过 19-51% 合并避振区)
+    add_ramp(15.0, 17.0, 2, "RAMP")          # 2: 15% -> 17%
+    add_dwell(17.0, 6, "SLEEP")              # 6: 驻停 SLEEP 17%
+    add_ramp(17.0, 53.0, 8, "RAMP_B12")      # 8: 快穿 Band 1 [720-1020] & Band 2 [1040-1980]
+    add_dwell(53.0, 6, "LOW")                # 6: 驻停 LOW 53%
+    add_ramp(53.0, 64.0, 3, "RAMP")          # 3
+    add_dwell(64.0, 6, "MID")                # 6: 驻停 MID 64%
+    add_ramp(64.0, 76.0, 3, "RAMP")          # 3
     add_dwell(76.0, 6, "HIGH")               # 6: 驻停 HIGH 76%
     add_ramp(76.0, 85.0, 3, "RAMP")          # 3
     add_dwell(85.0, 8, "BOOST")              # 8: 驻停 BOOST 85% CAP
@@ -1137,13 +1140,13 @@ def _draw_top_telemetry_bar(
     f_cn = pil_font("cjk_med", 11 * ss)
     f_meta = pil_font("mono", 10 * ss)
 
-    title_ascii = "P-Q HEAD MATCHING & DUAL-BAND MODAL SWEEP  /  v5.2"
+    title_ascii = "P-Q HEAD MATCHING & DUAL-BAND MODAL SWEEP  /  v6.0"
     draw.text((18 * ss, 11 * ss), title_ascii, font=f_hdr, fill=(24, 27, 32))
     cn_s = "压头匹配与双共振带快穿扫频"
     bb_h = draw.textbbox((0, 0), title_ascii, font=f_hdr)
     draw.text((18 * ss + (bb_h[2] - bb_h[0]) + 12 * ss, 14 * ss), cn_s, font=f_cn, fill=(108, 114, 124))
 
-    meta_s = f"FLH175P-A2 · η_inst = {eta_inst:.2f} (assumed) · K_gr = {k_gr:.2f} · Steel K = {k_mesh:.2f}"
+    meta_s = f"FLH175P-A2 · η_inst = {eta_inst:.2f} (assumed) · K_gr = {k_gr:.2f} · PETG Guard K = {k_mesh:.2f}"
     bb_m = draw.textbbox((0, 0), meta_s, font=f_meta)
     draw.text((W_ss - 18 * ss - (bb_m[2] - bb_m[0]), 15 * ss), meta_s, font=f_meta, fill=(92, 98, 108))
 
@@ -1165,11 +1168,11 @@ def _draw_top_telemetry_bar(
     is_fast = (in_b1 or in_b2) and (phase_tag != "RETURN")
 
     if phase_tag == "SLEEP":
-        mode_txt = "SLEEP (28%)"
+        mode_txt = "SLEEP (17%)"
     elif phase_tag == "LOW":
-        mode_txt = "LOW (48%)"
+        mode_txt = "LOW (53%)"
     elif phase_tag == "MID":
-        mode_txt = "MID (62%)"
+        mode_txt = "MID (64%)"
     elif phase_tag == "HIGH":
         mode_txt = "HIGH (76%)"
     elif phase_tag == "BOOST":
@@ -1287,9 +1290,9 @@ def render_anim2_pq_modal(data: dict, keep_frames: bool = False) -> tuple[Path, 
     k_mesh = sim1["network_coefficients"]["K_intake_guard"]
     rpm_rated = fan_flh.spec["rpm_rated"]
     safe_cap_rpm = float(params["fan"]["safe_rpm_cap"])  # 3350.0
-    b1_rpm = tuple(sim3["dual_avoid_bands_verification"]["locked_band1_rpm"])  # (590, 980)
-    b2_rpm = tuple(sim3["dual_avoid_bands_verification"]["locked_band2_rpm"])  # (1180, 1760)
-    head_m_range = params["simulation_feedback"]["tower_v5_head_mass_range_kg"]
+    b1_rpm = tuple(params["simulation_feedback"]["resonance_avoid_rpm"])  # (720, 1020)
+    b2_rpm = tuple(params["simulation_feedback"]["resonance_avoid2_rpm"])  # (1040, 1980)
+    head_m_range = params["simulation_feedback"]["tower_v6_head_mass_range_kg"]
 
     # 预先精确求解 15..100% 扫频曲线（与 JSON 100% 同源）
     pwm_grid = np.linspace(15.0, 100.0, 171)
@@ -1302,11 +1305,11 @@ def render_anim2_pq_modal(data: dict, keep_frames: bool = False) -> tuple[Path, 
         w_grid[i] = op["p_elec_w"]
         db_grid[i] = op["noise_dba"]
 
-    # 6 个核心工作点
+    # 6 个核心工作点 (v6.0.0)
     mode_specs = [
-        ("SLEEP",  28, "28%"),
-        ("LOW",    48, "48%"),
-        ("MID",    62, "62%"),
+        ("SLEEP",  17, "17%"),
+        ("LOW",    53, "53%"),
+        ("MID",    64, "64%"),
         ("HIGH",   76, "76%"),
         ("BOOST",  85, "85%"),
         ("UNLOCK", 100, "100%"),
@@ -1471,7 +1474,7 @@ def render_anim2_pq_modal(data: dict, keep_frames: bool = False) -> tuple[Path, 
     ax2.set_title("DUAL-BAND MODAL AVOIDANCE", fontproperties=fp_title, loc="left", pad=24, color="#1A1D21")
     ax2.text(1.0, 1.115, "Top Axis: Speed [RPM]", transform=ax2.transAxes, fontproperties=fp_mono, fontsize=7.5, color="#525864", ha="right")
 
-    # 双共振带阴影 + 安全上限区（100% 源自 sim3_tower_v5_results.json）
+    # 双共振带阴影 + 安全上限区（100% 源自 sim3_tower_v6_results.json）
     b1_p0, b1_p1 = b1_rpm[0] / (rpm_rated / 100.0), b1_rpm[1] / (rpm_rated / 100.0)
     b2_p0, b2_p1 = b2_rpm[0] / (rpm_rated / 100.0), b2_rpm[1] / (rpm_rated / 100.0)
     cap_p = safe_cap_rpm / (rpm_rated / 100.0)
@@ -1673,7 +1676,7 @@ def render_anim2_pq_modal(data: dict, keep_frames: bool = False) -> tuple[Path, 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render v5.2 aerodynamic & modal engineering GIFs.")
+    parser = argparse.ArgumentParser(description="Render v6.0.0 aerodynamic & modal engineering GIFs.")
     parser.add_argument("--only", type=int, choices=[1, 2], default=None, help="Render only animation 1 or 2")
     parser.add_argument("--keep-frames", action="store_true", help="Keep intermediate PNG frames in /tmp/sim_anim_frames/")
     args = parser.parse_args()

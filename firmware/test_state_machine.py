@@ -70,7 +70,7 @@ class PurifierFSMModel:
     ):
         sp = params["firmware_speeds_pwm_pct"]
         fan = params["fan"]
-        self.pwm_sleep_min = 17.0
+        self.pwm_sleep_min = 15.0
         self.pwm_sleep = float(sp["sleep"])
         self.pwm_low = float(sp["low"])
         self.pwm_mid = float(sp["mid"])
@@ -188,9 +188,9 @@ class PurifierFSMModel:
 
     def _pred_rpm(self, duty: float) -> float:
         if self.base_valid and self.base_rpm[0] > 50.0 and self.base_rpm[3] > self.base_rpm[0]:
-            top_p = self.base_top_pwm if 75.0 <= self.base_top_pwm <= 95.0 else 84.0
-            pts = (30.0, 50.0, 70.0, top_p)
-            seg = 0 if duty <= 50.0 else (1 if duty <= 70.0 else 2)
+            top_p = self.base_top_pwm if 79.0 <= self.base_top_pwm <= 95.0 else 84.0
+            pts = (53.0, 64.0, 76.0, top_p)
+            seg = 0 if duty <= 64.0 else (1 if duty <= 76.0 else 2)
             t = (duty - pts[seg]) / (pts[seg + 1] - pts[seg])
             return max(0.0, self.base_rpm[seg] + t * (self.base_rpm[seg + 1] - self.base_rpm[seg]))
         return (duty / 100.0) * self.rated_rpm
@@ -775,7 +775,7 @@ class PurifierFSMModel:
         self.cal_sum_p = 0.0
         self.cal_sum_rpm = 0.0
         self.cal_samples = 0
-        self.target_pwm = 30.0
+        self.target_pwm = 53.0
         self.filter_clog_alarm = False
         self.bearing_fault_alarm = False
 
@@ -1102,12 +1102,12 @@ class PurifierFSMModel:
                     base_cap = min(self.target_pwm, self.applied_pwm)
                     capped = max(self.pwm_sleep_min, base_cap - step_dn)
                     if self.cal_active:
-                        if self.cal_step == 3 and self.cal_top_pwm > 76.0:
-                            self.cal_top_pwm = max(76.0, min(self.cal_top_pwm - 1.0, capped))
+                        if self.cal_step == 3 and self.cal_top_pwm > 79.0:
+                            self.cal_top_pwm = max(79.0, min(self.cal_top_pwm - 1.0, capped))
                             self.target_pwm = self.cal_top_pwm
                             self.cal_step_start_ms = 0
-                        elif self.cal_step == 3 and self.applied_pwm > 76.5:
-                            self.target_pwm = 76.0
+                        elif self.cal_step == 3 and self.applied_pwm > 79.5:
+                            self.target_pwm = 79.0
                             self.cal_step_start_ms = 0
                         else:
                             self.cal_active = False
@@ -1139,7 +1139,7 @@ class PurifierFSMModel:
                 self.filter_weighted_sec_ram = 0.0
                 self.flash_writes += 1
 
-        cal_pts = [30.0, 50.0, 70.0, self.cal_top_pwm]
+        cal_pts = [53.0, 64.0, 76.0, self.cal_top_pwm]
         if self.cal_active and self.state == self.RUNNING:
             target = cal_pts[self.cal_step]
             self.target_pwm = target
@@ -1166,17 +1166,17 @@ class PurifierFSMModel:
                         self.target_pwm = self.pwm_mid
                         self.flash_writes += 1
 
-        # 4. P0-7: Dual-variable health monitor strictly gated inside [30.0%, hm_top]
-        hm_top = self.base_top_pwm if 75.0 <= self.base_top_pwm <= 95.0 else 84.0
-        hm_pts = [30.0, 50.0, 70.0, hm_top]
+        # 4. Dual-variable health monitor strictly gated inside [52.0%, hm_top] (resonance-free v6.0 nodes {53,64,76,hm_top})
+        hm_top = self.base_top_pwm if 79.0 <= self.base_top_pwm <= 95.0 else 84.0
+        hm_pts = [53.0, 64.0, 76.0, hm_top]
         if (not self.cal_active and self.base_valid and self.state == self.RUNNING and
                 abs(self.applied_pwm - self.target_pwm) <= 1.0 and
-                30.0 <= self.applied_pwm <= hm_top):
+                52.0 <= self.applied_pwm <= hm_top):
             if self.steady_since_ms == 0:
                 self.steady_since_ms = now
             if (now - self.steady_since_ms) >= 30_000:
                 d = self.applied_pwm
-                seg = 0 if d < 50.0 else (1 if d < 70.0 else 2)
+                seg = 0 if d < 64.0 else (1 if d < 76.0 else 2)
                 t = max(0.0, min(1.0, (d - hm_pts[seg]) / (hm_pts[seg + 1] - hm_pts[seg])))
                 p0_c = max(0.0, self.base_power[seg]) ** (1.0 / 3.0)
                 p1_c = max(0.0, self.base_power[seg + 1]) ** (1.0 / 3.0)
@@ -1256,25 +1256,28 @@ class TestGateCStaticAudit(unittest.TestCase):
         self.assertIn("restore_mode: ALWAYS_OFF", t)
         self.assertIn("zero_means_zero: true", t)
         self.assertRegex(t, r"pin:\s*\n[ \t]+number:\s*GPIO25\s*\n[ \t]+inverted:\s*true")
-        # v5.2 speeds, dual resonance bands, 3350 RPM cap & 3.6A overcurrent
-        self.assertIn('pwm_sleep: "28"', t)
-        self.assertIn('pwm_low: "48"', t)
-        self.assertIn('pwm_mid: "62"', t)
+        # v6.0 speeds, shifted dual resonance bands (P06 sleeves), 3350 RPM cap & 3.6A overcurrent
+        self.assertIn('pwm_sleep_min: "15"', t)
+        self.assertIn('pwm_sleep: "17"', t)
+        self.assertIn('pwm_low: "53"', t)
+        self.assertIn('pwm_mid: "64"', t)
         self.assertIn('pwm_high: "76"', t)
         self.assertIn('pwm_boost: "85"', t)
         self.assertIn('fan_max_safe_rpm: "3350"', t)
         self.assertIn('fan_overcurrent_a: "3.6"', t)
-        self.assertIn('avoid_rpm_min: "590"', t)
-        self.assertIn('avoid_rpm_max: "980"', t)
-        self.assertIn('avoid2_rpm_min: "1180"', t)
-        self.assertIn('avoid2_rpm_max: "1760"', t)
+        self.assertIn('avoid_rpm_min: "720"', t)
+        self.assertIn('avoid_rpm_max: "1020"', t)
+        self.assertIn('avoid2_rpm_min: "1040"', t)
+        self.assertIn('avoid2_rpm_max: "1980"', t)
         self.assertIn("sw_unlock_rpm_cap", t)
         self.assertIn("alarm_rpm_cap_active", t)
         self.assertIn("g_rpm_cap_unlocked", t)
         self.assertIn("g_cal_top_pwm", t)
         self.assertIn("g_base_top_pwm", t)
-        # P0-7: Health monitor strictly inside [30.0f, hm_top]
-        self.assertIn("id(g_applied_pwm) >= 30.0f && id(g_applied_pwm) <= hm_top", t)
+        # v6.0 Resonance-free calibration {53, 64, 76, hm_top} & health monitor strictly inside [52.0f, hm_top]
+        self.assertIn("const float cal_pts[4] = {53.0f, 64.0f, 76.0f, id(g_cal_top_pwm)};", t)
+        self.assertIn("id(g_applied_pwm) >= 52.0f && id(g_applied_pwm) <= hm_top", t)
+        self.assertNotIn("{30.0f, 50.0f, 70.0f", t)
         self.assertNotIn("id(g_applied_pwm) >= 28.0f", t)
         # P1-1: No stale `< ${pwm_sleep}.0f` lower-bound clipping
         self.assertNotIn("sp < ${pwm_sleep}.0f", t)
@@ -1301,7 +1304,7 @@ class TestGateCStaticAudit(unittest.TestCase):
         self.assertIn("id(g_boost_start_ms) = (!id(g_auto_mode) && id(g_target_pwm) >= ${pwm_boost}.0f) ? now : 0;", t)
         self.assertIn("id(g_boost_start_ms) = (id(g_target_pwm) >= ${pwm_boost}.0f) ? now : 0;", t)
         # FW-P1-3 / FW-P1-4 / FW-P1-5 / 49.7-day rollover
-        self.assertIn("id(g_cal_step) == 3 && id(g_cal_top_pwm) > 76.0f", t)
+        self.assertIn("id(g_cal_step) == 3 && id(g_cal_top_pwm) > 79.0f", t)
         self.assertIn("is_crossing_band", t)
         self.assertIn("? 6.0f : ramp_step", t)
         self.assertIn("(r_meas > 3500.0f) ? 0UL : 1000UL", t)
@@ -1602,8 +1605,9 @@ class TestGateCStateMachine(unittest.TestCase):
         m.pwm_sleep = 28.0
         m.base_valid = True
         m.base_top_pwm = 90.0
-        m.base_rpm = [980.0, 1500.0, 2020.0, 2540.0]
-        m.base_power = [6.0, 16.0, 35.0, 62.0]
+        # Linear EC curve: rpm(d) = 200 + 26*d at v6.0 nodes {53, 64, 76, 90} -> {1578, 1864, 2176, 2540}
+        m.base_rpm = [1578.0, 1864.0, 2176.0, 2540.0]
+        m.base_power = [18.0, 30.0, 46.0, 62.0]
         m.boot(interlock_closed=True)
 
         m.cmd_set_speed(35)
@@ -1617,7 +1621,8 @@ class TestGateCStateMachine(unittest.TestCase):
         m2.pwm_sleep = 20.0
         m2.base_valid = True
         m2.base_top_pwm = 90.0
-        m2.base_rpm = [1000.0, 1500.0, 2000.0, 2500.0]
+        # Linear EC curve: rpm(d) = 250 + 25*d at v6.0 nodes {53, 64, 76, 90} -> {1575, 1850, 2150, 2500}
+        m2.base_rpm = [1575.0, 1850.0, 2150.0, 2500.0]
         m2.boot(interlock_closed=True)
         m2.cmd_set_speed(22)
         m2.cmd_step_speed(5)
@@ -1704,35 +1709,35 @@ class TestGateCStateMachine(unittest.TestCase):
         self.assertFalse(self.fsm.saved_on)
 
     def test_tc16_p2_1_sleep_downward_escape_then_shift_up_alert(self):
-        m = PurifierFSMModel(self.params, avoid_rpm_min=600.0, avoid_rpm_max=960.0)
+        m = PurifierFSMModel(self.params, avoid_rpm_min=720.0, avoid_rpm_max=1020.0)
         m.boot(interlock_closed=True)
         m.cmd_set_preset("Sleep")
 
-        def slow_fan(mod):
-            if mod.motor_power_sw and mod.applied_pwm >= 15.0:
-                mod.rpm = 30.0 * mod.applied_pwm  # 28%->840 (in band), 19%->570 (SAFE < 600)
-                mod.power_w = 5.0
-                mod.current_a = 0.25
+        def slightly_fast_sleep_fan(mod):
+            if mod.motor_power_sw and mod.applied_pwm >= 14.0:
+                mod.rpm = 45.0 * mod.applied_pwm  # 17%->765 (in Band 1), 15%->675 (SAFE < 720)
+                mod.power_w = 3.0
+                mod.current_a = 0.15
             else:
                 mod.rpm = 0.0
 
-        m.advance_seconds(13, slow_fan)
+        m.advance_seconds(13, slightly_fast_sleep_fan)
         self.assertEqual(m.state, PurifierFSMModel.RUNNING)
-        m.advance_seconds(20, slow_fan)
-        self.assertLess(m.rpm, 600.0)
+        m.advance_seconds(20, slightly_fast_sleep_fan)
+        self.assertLess(m.rpm, 720.0)
         self.assertLess(m.target_pwm, m.pwm_sleep)
         self.assertFalse(m.sleep_shifted_up)
         self.assertEqual(m.led_brightness, 0.0)
 
-        m2 = PurifierFSMModel(self.params, avoid_rpm_min=600.0, avoid_rpm_max=960.0)
+        m2 = PurifierFSMModel(self.params, avoid_rpm_min=720.0, avoid_rpm_max=1020.0)
         m2.boot(interlock_closed=True)
         m2.cmd_set_preset("Sleep")
         visited_pwms = set()
 
         def high_floor_fan(mod):
             visited_pwms.add(round(mod.target_pwm))
-            if mod.motor_power_sw and mod.applied_pwm >= 15.0:
-                mod.rpm = 340.0 + 20.0 * mod.applied_pwm  # 17%->680 (in band), 34%->1020 (safe > 960)
+            if mod.motor_power_sw and mod.applied_pwm >= 14.0:
+                mod.rpm = 460.0 + 20.0 * mod.applied_pwm  # 15%->760 (in band), 29%->1040 (safe > 1020)
                 mod.power_w = 5.0
                 mod.current_a = 0.25
             else:
@@ -1740,8 +1745,8 @@ class TestGateCStateMachine(unittest.TestCase):
 
         m2.advance_seconds(13, high_floor_fan)
         m2.advance_seconds(40, high_floor_fan)
-        self.assertIn(17, visited_pwms)
-        self.assertGreater(m2.rpm, 960.0)
+        self.assertIn(15, visited_pwms)
+        self.assertGreater(m2.rpm, 1020.0)
         self.assertTrue(m2.sleep_shifted_up)
         self.assertAlmostEqual(m2.led_brightness, 0.04, places=2)
 
@@ -1771,17 +1776,17 @@ class TestGateCStateMachine(unittest.TestCase):
         self.assertEqual(m.target_pwm, settled_pwm)
 
     def test_tc18_p0_7_sleep_28_pct_15min_never_false_clog_alarm(self):
-        """[P0-7 Regression] Fresh filter running Sleep (28%) for 15+ min MUST NOT trigger clog alarm."""
+        """[P0-7 Regression] Fresh filter running Sleep (17%) for 15+ min MUST NOT trigger clog alarm."""
         self.fsm.boot(interlock_closed=True)
         self.fsm.cmd_learn_baseline()
         self.fsm.advance_seconds(130, self._healthy_plant)
         self.assertTrue(self.fsm.base_valid)
 
         self.fsm.cmd_set_preset("Sleep")
-        self.assertEqual(self.fsm.target_pwm, 28.0)
+        self.assertEqual(self.fsm.target_pwm, self.fsm.pwm_sleep)
         self.fsm.advance_seconds(950, self._healthy_plant)
         self.assertEqual(self.fsm.state, PurifierFSMModel.RUNNING)
-        self.assertAlmostEqual(self.fsm.applied_pwm, 28.0, places=1)
+        self.assertAlmostEqual(self.fsm.applied_pwm, self.fsm.pwm_sleep, places=1)
         self.assertFalse(self.fsm.filter_clog_alarm)
         self.assertFalse(self.fsm.bearing_fault_alarm)
 
@@ -1830,8 +1835,8 @@ class TestGateCStateMachine(unittest.TestCase):
         self.assertLessEqual(self.fsm.rpm, 3350.0)
 
     def test_tc20_p1_1_sleep_17_to_27_survives_power_loss_without_jumping_to_mid(self):
-        """[P1-1 Regression] Sleep speeds in 17-27% MUST NOT jump to Mid on reboot or turn_on."""
-        for test_pwm in (17, 20, 25):
+        """[P1-1 Regression] Sleep speeds in 15-17% MUST NOT jump to Mid on reboot or turn_on."""
+        for test_pwm in (15, 16, 17):
             m = PurifierFSMModel(self.params)
             m.boot(interlock_closed=True)
             m.cmd_set_speed(test_pwm)
@@ -1925,83 +1930,82 @@ class TestGateCStateMachine(unittest.TestCase):
         self.assertEqual(m.state, PurifierFSMModel.RUNNING)
         self.assertEqual(m.fault_count_10m, 0)
 
-        # Fan where 28%..19% stay inside Band 1 [600,960], ONLY 17% drops < 600 (596 RPM)!
-        m2 = PurifierFSMModel(self.params, avoid_rpm_min=600.0, avoid_rpm_max=960.0)
+        # Fan where 17%..16% stay inside Band 1 [720,1020], ONLY 15% drops < 720 (705 RPM)!
+        m2 = PurifierFSMModel(self.params, avoid_rpm_min=720.0, avoid_rpm_max=1020.0)
         m2.boot(interlock_closed=True)
         m2.cmd_set_preset("Sleep")
 
-        def exact_17_escape_fan(mod: PurifierFSMModel):
-            if mod.motor_power_sw and mod.applied_pwm >= 15.0:
-                mod.rpm = 120.0 + 28.0 * mod.applied_pwm  # 28%->904, 19%->652 (in band), 17%->596 (<600 SAFE!)
-                mod.power_w = 4.0
-                mod.current_a = 0.2
+        def exact_15_escape_fan(mod: PurifierFSMModel):
+            if mod.motor_power_sw and mod.applied_pwm >= 14.0:
+                mod.rpm = 330.0 + 25.0 * mod.applied_pwm  # 17%->755, 16%->730 (in band), 15%->705 (<720 SAFE!)
+                mod.power_w = 3.0
+                mod.current_a = 0.15
             else:
                 mod.rpm = 0.0
 
-        m2.advance_seconds(13, exact_17_escape_fan)
-        m2.advance_seconds(35, exact_17_escape_fan)
-        self.assertEqual(m2.target_pwm, 17.0)
-        self.assertLess(m2.rpm, 600.0)
+        m2.advance_seconds(13, exact_15_escape_fan)
+        m2.advance_seconds(35, exact_15_escape_fan)
+        self.assertEqual(m2.target_pwm, 15.0)
+        self.assertLess(m2.rpm, 720.0)
         self.assertFalse(m2.sleep_shifted_up)
         self.assertEqual(m2.led_brightness, 0.0)
 
-        # Calibrated on_preset_set("Sleep") immediately jumps via pred_rpm
-        m3 = PurifierFSMModel(self.params, avoid_rpm_min=600.0, avoid_rpm_max=960.0)
+        # Calibrated on_preset_set("Sleep") immediately jumps via pred_rpm (rpm(d) = 280 + 28*d at {53,64,76,84})
+        m3 = PurifierFSMModel(self.params, avoid_rpm_min=720.0, avoid_rpm_max=1020.0)
         m3.base_valid = True
         m3.base_top_pwm = 84.0
-        m3.base_rpm = [950.0, 1500.0, 2050.0, 2435.0]  # 28%->895 (in band), 17%->592.5 (<600 SAFE)
+        m3.base_rpm = [1764.0, 2072.0, 2408.0, 2632.0]  # 280+28*d: 17%->756, 16%->728 (in band), 15%->700 (<720 SAFE)
         m3.boot(interlock_closed=True)
         m3.cmd_set_preset("Sleep")
-        self.assertEqual(m3.target_pwm, 17.0)
+        self.assertEqual(m3.target_pwm, 15.0)
         self.assertFalse(m3.sleep_shifted_up)
 
     def test_tc24_v5_1_dual_resonance_bands_avoidance(self):
-        """[Codex P0-1 / Verifier P1-1] Band 1 [600,960] & Band 2 [1200,1760] avoided cleanly."""
+        """[v6.0] Shifted Band 1 [720,1020] & Band 2 [1040,1980] avoided cleanly by 17/53/64/76/85%."""
         m = PurifierFSMModel(
             self.params,
-            avoid_rpm_min=600.0, avoid_rpm_max=960.0,
-            avoid2_rpm_min=1200.0, avoid2_rpm_max=1760.0,
+            avoid_rpm_min=720.0, avoid_rpm_max=1020.0,
+            avoid2_rpm_min=1040.0, avoid2_rpm_max=1980.0,
         )
         m.boot(interlock_closed=True)
 
-        # All 5 v5.2 presets sit cleanly OUTSIDE both bands!
-        for preset, expected in [("Sleep", 28.0), ("Low", 48.0), ("Mid", 62.0), ("High", 76.0), ("Boost", 85.0)]:
+        # All 5 v6.0 presets sit cleanly OUTSIDE both shifted bands!
+        for preset, expected in [("Sleep", 17.0), ("Low", 53.0), ("Mid", 64.0), ("High", 76.0), ("Boost", 85.0)]:
             m.cmd_set_preset(preset)
             self.assertEqual(m.target_pwm, expected)
             self.assertFalse(m._in_avoid_band(m._pred_rpm(m.target_pwm), 0.0))
 
-        # Manual slider landing inside Band 2 (36% -> 1404 RPM) snaps to clean corridor 30% (1170 RPM < 1200)
-        m.cmd_set_speed(36)
-        self.assertEqual(m.target_pwm, 30.0)
+        # Manual slider landing inside Band 1 (21% -> 819 RPM) snaps DOWN to 18% (702 RPM < 720)
+        m.cmd_set_speed(21)
+        self.assertEqual(m.target_pwm, 18.0)
         self.assertFalse(m._in_avoid_band(m._pred_rpm(m.target_pwm), 0.0))
 
-        # Manual slider landing near top of Band 2 (42% -> 1638 RPM) snaps UP to 46% (1794 RPM > 1760)
-        m.cmd_set_speed(42)
-        self.assertEqual(m.target_pwm, 46.0)
+        # Manual slider landing near top of Band 2 (46% -> 1794 RPM) snaps UP to 51% (1989 RPM > 1980)
+        m.cmd_set_speed(46)
+        self.assertEqual(m.target_pwm, 51.0)
         self.assertFalse(m._in_avoid_band(m._pred_rpm(m.target_pwm), 0.0))
 
-        # Real-time FG: Sleep (28%) running slightly fast into Band 2 (1240 RPM) pulls DOWN back into clean corridor (~1100)!
+        # Real-time FG: Sleep (17%) running slightly fast into Band 1 (755 RPM) pulls DOWN to 15% (666 < 720)!
         m2 = PurifierFSMModel(
             self.params,
-            avoid_rpm_min=600.0, avoid_rpm_max=960.0,
-            avoid2_rpm_min=1200.0, avoid2_rpm_max=1760.0,
+            avoid_rpm_min=720.0, avoid_rpm_max=1020.0,
+            avoid2_rpm_min=1040.0, avoid2_rpm_max=1980.0,
         )
         m2.boot(interlock_closed=True)
         m2.cmd_set_preset("Sleep")
 
         def fast_sleep_plant(mod: PurifierFSMModel):
-            if mod.motor_power_sw and mod.applied_pwm >= 15.0:
-                mod.rpm = 44.3 * mod.applied_pwm  # 28%->1240 (Band 2!), 25%->1108 (clean corridor 960..1200!)
-                mod.power_w = 5.0
-                mod.current_a = 0.25
+            if mod.motor_power_sw and mod.applied_pwm >= 14.0:
+                mod.rpm = 44.4 * mod.applied_pwm  # 17%->755 (Band 1!), 15%->666 (<720 SAFE!)
+                mod.power_w = 3.0
+                mod.current_a = 0.15
             else:
                 mod.rpm = 0.0
 
         m2.advance_seconds(13, fast_sleep_plant)
-        m2.advance_seconds(10, fast_sleep_plant)
-        self.assertEqual(m2.target_pwm, 25.0)
-        self.assertGreater(m2.rpm, 960.0)
-        self.assertLess(m2.rpm, 1200.0)
+        m2.advance_seconds(15, fast_sleep_plant)
+        self.assertEqual(m2.target_pwm, 15.0)
+        self.assertLess(m2.rpm, 720.0)
         self.assertFalse(m2.sleep_shifted_up)
 
     def test_tc25_v5_1_frontend_clamp_prevents_3900_spike_and_boost_85_clean(self):
@@ -2079,9 +2083,9 @@ class TestGateCStateMachine(unittest.TestCase):
         self.assertEqual(m3.base_top_pwm, 90.0)
 
     def test_tc27_verifier_p1_5_ha_on_turn_on_restores_sleep_mode(self):
-        """[Verifier P1-5 Regression] HA on_turn_on restoring 17-28% MUST restore sleep_mode (LED OFF & 17% floor)."""
+        """[Verifier P1-5 Regression] HA on_turn_on restoring 15-17% MUST restore sleep_mode (LED OFF & 15% floor)."""
         self.fsm.boot(interlock_closed=True)
-        self.fsm.cmd_set_speed(22)  # Sleep range (17..28%)
+        self.fsm.cmd_set_speed(16)  # Sleep range (15..17%)
         self.assertTrue(self.fsm.sleep_mode)
         self.fsm.advance_seconds(13, self._healthy_plant)
         self.assertEqual(self.fsm.led_brightness, 0.0)
@@ -2093,7 +2097,7 @@ class TestGateCStateMachine(unittest.TestCase):
         self.assertEqual(self.fsm.state, PurifierFSMModel.OFF)
 
         self.fsm.cmd_turn_on()
-        self.assertEqual(self.fsm.target_pwm, 22.0)
+        self.assertEqual(self.fsm.target_pwm, 16.0)
         self.assertTrue(self.fsm.sleep_mode)
         self.fsm.advance_seconds(13, self._healthy_plant)
         self.assertEqual(self.fsm.state, PurifierFSMModel.RUNNING)
@@ -2188,13 +2192,13 @@ class TestGateCStateMachine(unittest.TestCase):
 
     def test_tc30_fw_p1_3_calibration_overspeed_never_loops_forever(self):
         """[FW-P1-3] Calibration overspeed at step 0-2 or <=76% floor aborts safely instead of infinite loop."""
-        # Case A: Overspeed at cal step 2 (70% -> 3570 RPM > 3350!) -> MUST abort calibration immediately!
+        # Case A: Overspeed at cal step 2 (76% -> 3876 RPM > 3500!) -> MUST abort calibration immediately!
         m1 = PurifierFSMModel(self.params)
         m1.boot(interlock_closed=True)
 
         def extreme_fan_5100(m: PurifierFSMModel):
             if m.motor_power_sw and m.applied_pwm >= 15.0:
-                m.rpm = 5100.0 * (m.applied_pwm / 100.0)  # 30%=1530, 50%=2550, 70%=3570 > 3500!
+                m.rpm = 5100.0 * (m.applied_pwm / 100.0)  # 53%=2703, 64%=3264, 76%=3876 > 3500!
                 m.power_w = 72.0 * (m.applied_pwm / 100.0) ** 3
                 m.current_a = m.power_w / 24.0
             else:
@@ -2209,13 +2213,13 @@ class TestGateCStateMachine(unittest.TestCase):
         self.assertTrue(m1.rpm_cap_active_alarm)
         self.assertLessEqual(m1.target_pwm, m1.pwm_mid)
 
-        # Case B: Overspeed at cal step 3 EVEN AT 76% floor (4550 RPM rated -> 70%=3185 OK, 76%=3458 > 3350!)
+        # Case B: Overspeed at cal step 3 EVEN AT 79% floor (4350 RPM rated -> 76%=3306 <= 3350 OK, 79%=3436 > 3350!)
         m2 = PurifierFSMModel(self.params)
         m2.boot(interlock_closed=True)
 
-        def fast_fan_4550(m: PurifierFSMModel):
+        def fast_fan_4350(m: PurifierFSMModel):
             if m.motor_power_sw and m.applied_pwm >= 15.0:
-                m.rpm = 4550.0 * (m.applied_pwm / 100.0)  # 70%=3185 <= 3350; 76%=3458 > 3350!
+                m.rpm = 4350.0 * (m.applied_pwm / 100.0)  # 76%=3306 <= 3350; 79%=3436 > 3350!
                 m.power_w = 72.0 * (m.applied_pwm / 100.0) ** 3
                 m.current_a = m.power_w / 24.0
             else:
@@ -2224,8 +2228,8 @@ class TestGateCStateMachine(unittest.TestCase):
                 m.current_a = 0.0
 
         m2.cmd_learn_baseline()
-        m2.advance_seconds(120, fast_fan_4550)
-        self.assertFalse(m2.cal_active)  # Trimmed to 76%, still > 3350 -> aborted cleanly (no infinite loop!)
+        m2.advance_seconds(120, fast_fan_4350)
+        self.assertFalse(m2.cal_active)  # Trimmed to 79%, still > 3350 -> aborted cleanly (no infinite loop!)
         self.assertFalse(m2.base_valid)
         self.assertTrue(m2.rpm_cap_active_alarm)
         self.assertLessEqual(m2.rpm, 3350.0)

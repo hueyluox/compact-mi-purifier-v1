@@ -84,7 +84,7 @@ def render_sync_block(params: dict, sha256_hex: str) -> str:
         f"  # Auto-synced from config/params.json by firmware/sync_params.py (DO NOT EDIT MANUALLY)",
         f'  params_sha256: "{sha256_hex}"',
         f'  selected_fan_model: "{fan_model}"',
-        f'  pwm_sleep_min: "17"',
+        f'  pwm_sleep_min: "15"',
         f'  pwm_sleep: "{int(speeds["sleep"])}"',
         f'  pwm_low: "{int(speeds["low"])}"',
         f'  pwm_mid: "{int(speeds["mid"])}"',

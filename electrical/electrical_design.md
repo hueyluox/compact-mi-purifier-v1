@@ -1,4 +1,4 @@
-> ⚠️ **【v3 进阶定制 PCB 归档参考警示】** 本文档与配套 `purifier_ctrl.kicad_sch` / `.pdf` / `.svg` 仍停留在 **v3 基线**（内含旧版 `T5A` 保险丝、`19069` 风机、`WROOM-32`、`C5 1206` 及旧 `5×7cm` 洞洞板说明）。现行 v5.2.0 实操请直接看 [phase1_no_esp32_quickstart.md](phase1_no_esp32_quickstart.md)（一期）或 [solder_free_wiring_guide.md](solder_free_wiring_guide.md)（二期）；若按本原理图打板，务必自行将 `F1` 改 `IEC T4A`、`R5` 改 `4.7kΩ`、`C5` 改 `1210`、`BAT54S` 选 `C19726` 并匹配 `WROVER-IE` 外置天线。
+> **归档参考说明**：本文档与配套 `purifier_ctrl.kicad_sch` / `.pdf` / `.svg` 为 **v3 定制 PCB 历史档案**（含旧版 `T5A` 保险丝、`19069` 风机、`WROOM-32`、`C5 1206` 及旧 `5×7 cm` 洞洞板说明）。现行 **v6.0.0** 一期 5 线直连免焊装机请看 [phase1_no_esp32_quickstart.md](phase1_no_esp32_quickstart.md)，二期 ESP32 顶盖升级请看 [solder_free_wiring_guide.md](solder_free_wiring_guide.md)（v6.0.0 主壳已取消 `GX16-2` 与底部 `P08` 开关）。
 
 # 紧凑单滤芯 500 级空气净化器 — 电气系统设计说明书
 

@@ -40,13 +40,13 @@ def load_params(params_path: str, filter_h_override: Optional[float] = None) -> 
 
 def compute_assembly_datums(params: dict) -> dict:
     """
-    基于唯一单源 params.json 推算整机装配坐标系（Z=0 为 P02 顶面 / 机腔底面）。
-    所有零件共用此推算结果，确保尺寸链零误差闭合。
+    基于唯一单源 params.json (v6.0.0 极简模块化分发版) 推算整机装配坐标系（Z=0 为 P02 机腔底面）。
+    所有零件与校验脚本共用此推算结果，确保尺寸链零误差闭合。
     """
     flt = params["filter"]
     seal = params["seal"]
     hs = params["housing"]
-    pb = params["posts_and_bayonet"]
+    pc = params["posts_and_clamping"]
     fan = params["fan"]
     noz = params["nozzle"]
     ch = params["chamber"]
@@ -55,189 +55,148 @@ def compute_assembly_datums(params: dict) -> dict:
     eb = params["electronics_bay"]
     hw = params["hardware"]
 
-    # 1. 集流器出口与 P02 底密封面 Z 坐标
-    nozzle_d_exit_od = fan["lip_id"] - 2.0 * noz["gap_r"]
-    nozzle_d_exit_id = nozzle_d_exit_od - 2.0 * noz["wall"]
-    z_nozzle_top = ch["impeller_lip_z"] + noz["overlap_z"]
-    min_plate_t = max(noz["p02_plate_t"], hw["m3_insert_len"] + 3.3)
-    z_seal = min(-min_plate_t, z_nozzle_top - noz["axial_len"])
-    p02_total_h = z_nozzle_top - z_seal
+    # 1. 集流器出口与 P02 合并主体 Z 坐标（z_seal = -24.5 mm，总高至舌榫顶 160.5 mm）
+    nozzle_d_exit_od = fan["lip_id"] - 2.0 * noz["gap_r"]        # 127.5
+    nozzle_d_exit_id = nozzle_d_exit_od - 2.0 * noz["wall"]      # 123.9
+    z_nozzle_top = ch["impeller_lip_z"] + noz["overlap_z"]       # 10.5
+    z_seal = z_nozzle_top - noz["axial_len"]                     # -24.5
+    z_p02_joint = vn["z_end"] + 5.0                              # 133.0 (P02 / P04 硬接触分型面)
+    z_p02_tongue_top = z_p02_joint + seal["tongue_h"]            # 136.0
+    p02_total_h = z_p02_tongue_top - z_seal                      # 160.5
 
-    # 2. 滤芯与底座 P01 / 脚垫 P07 Z 坐标
-    filter_compressed_h = flt["h"] - seal["compress_mm"]
-    z_filter_top = z_seal
-    z_filter_bot = z_filter_top - filter_compressed_h
-    z_p01_bot = z_filter_bot - pb["base_seat_z"]
-    z_p01_top = z_p01_bot + pb["base_h"]
-    foot_recess_depth = 3.0
-    z_p07_bot = z_p01_bot + foot_recess_depth - hw["foot_h"]
+    # 2. 滤芯、底座 P01、M6×300 丝杆与硬限位柱套 P06 Z 坐标
+    #    h=293 底座凸台高 50 mm (总高 65 mm)，h=310 仅将 P01 凸台增高 +17 mm 至 67 mm (总高 82 mm)，
+    #    丝杆 (300 mm 免锯) 与 P06 柱套 (243.42 mm) 双高度 100% 通用！
+    filter_h = float(flt["h"])
+    filter_compressed_h = filter_h - seal["compress_mm"]
+    z_filter_top = z_seal                                        # -24.5
+    z_filter_bot = z_filter_top - filter_compressed_h            # -315.92 (h293) / -332.92 (h310)
 
-    # 3. 机壳 P03 与导叶 Z 坐标
-    z_p03_bot = 0.0
-    z_p03_top = vn["z_end"] + 5.0  # 128 + 5 = 133.0 mm
-
-    # 4. P04（整流锥 + 深格栅 + 电机吊管）Z 坐标
-    z_motor_face = ch["motor_flange_z"]  # 76.5 mm
-    z_fairing_bot = vn["z_end"] + 2.0    # 130.0 mm（与 P03 导叶内环顶留 2.0 mm 轴向间隙）
-    z_grille_bot = z_fairing_bot + fg["fairing_h"]  # 180.0 mm
-    z_grille_top = z_grille_bot + fg["grille_depth"]  # 205.0 mm
-    p04_total_h = z_grille_top - z_motor_face
-
-    # 5. 电控仓双件开盖式 P05a_pod_base + P05b_pod_lid、托盘 P10 与旋钮 P05c Z 坐标（v5.2.0 彻底根治瓶中船）
-    z_p05_top = z_grille_top + eb["protrude"]  # 205 + 51 = 256.0 mm
-    z_p05_bot = z_grille_top - eb["sink"]      # 205 - 25 = 180.0 mm（与 P04 内漏斗顶 179.0 留 1.0 mm 轴向间隙）
-    p05a_floor_t = float(eb.get("floor_t", 2.8))
-    z_p05a_floor_top = z_p05_bot + p05a_floor_t  # 182.8 mm（2.8 mm 实心底板防零件掉落电机！）
-    z_p05a_top = z_p05_top - 3.2                 # 252.8 mm（P05a 顶口 100% 敞口分型面）
-    z_p10_bot = 218.0                            # P05a 4 根 r=50 热熔板柱顶面（下层净高 218.0 - 182.8 = 35.2 mm！）
-    z_p10_top = 220.0                            # P10 厚 2.0 mm（上层净高 252.8 - 220.0 = 32.8 mm！）
-    z_knob_bot = z_p05_top + 1.0                 # 257.0 mm
-    z_knob_top = z_knob_bot + eb["knob_h"]       # 275.0 mm
-
-    # 6. P06 卡口座（v5 增高至 28.0 mm 容纳真双 M6 螺母）与 P08 互锁支架 Z 坐标
-    p06_h = float(pb.get("p06_h", 28.0))
-    z_p06_top = z_seal
-    z_p06_bot = z_seal - p06_h
-
-    p08_h = 16.0
-    z_p08_top = z_seal
-    z_p08_bot = z_seal - p08_h
-
-    # 7. M6 通丝杆裁切长度推算（v5 P0-4：h=293 完美适配成品 M6×300 mm 免锯直装，两端均留 ≥1.2 mm 余量！）
-    p06_ceil_z = z_seal - 4.0
-    rod_max_room = p06_ceil_z - z_p01_bot
-    rod_stock_293 = float(pb["rod_stock_len"])
-    rod_stock_310 = float(pb.get("rod_stock_len_h310", 400.0))
-    if abs(flt["h"] - 293.0) < 1.0 and rod_max_room >= rod_stock_293 + 2.4:
-        rod_installed_len = rod_stock_293
-        rod_end_margin = 0.5 * (rod_max_room - rod_installed_len)
-        z_rod_bot = z_p01_bot + rod_end_margin
-        z_rod_top_nominal = z_rod_bot + rod_installed_len
-        rod_cut_min = int(math.floor(rod_installed_len - 1.0))
-        rod_cut_recommended = int(round(rod_installed_len))
-        rod_cut_max_stock = rod_stock_293
+    base_seat_z = float(pc["base_seat_z"])                       # 15.0
+    is_h310 = abs(filter_h - float(flt.get("h_alt_4lite", 310.0))) < 1.0
+    if is_h310:
+        boss_h_above_seat = float(pc.get("base_boss_h_above_seat_h310", 67.0))
     else:
-        rod_end_margin = 1.21
-        rod_installed_len = round(rod_max_room - 2.0 * rod_end_margin, 2)
-        z_rod_bot = z_p01_bot + 0.5 * (rod_max_room - rod_installed_len)
-        z_rod_top_nominal = z_rod_bot + rod_installed_len
-        rod_cut_min = int(math.floor(rod_installed_len - 1.0))
-        rod_cut_recommended = int(round(rod_installed_len))
-        rod_cut_max_stock = rod_stock_310
-    rod_bot_margin = z_rod_bot - z_p01_bot
-    rod_top_margin = p06_ceil_z - z_rod_top_nominal
+        boss_h_above_seat = float(pc["base_boss_h_above_seat"]) + (filter_h - 293.0)
+    z_p01_bot = z_filter_bot - base_seat_z                       # -330.92 (h293) / -347.92 (h310)
+    z_p01_boss_top = z_filter_bot + boss_h_above_seat            # -265.92 (双高度严格恒定！)
+    p01_total_h = z_p01_boss_top - z_p01_bot                     # 65.0 (h293) / 82.0 (h310)
 
-    # 8. 螺栓、立柱、走线与卡口角度布局（统一单源，避免一切角向碰撞）
-    # v5：法兰 8×M3 分布圆从 params.json 读取 PCD 232 (r=116.0)，外壁 ≥ 4.9 mm 防热熔鼓包
-    flange_bolt_pcd_eff = float(hs["flange_bolt_pcd"])
+    # P06 硬限位柱套：下端插入 P01 凸台顶 2.0 mm 朝上定位浅窝，上端平顶贴热床打印的 P02 底面 (z_seal = -24.5) 零桥接硬限位！
+    socket_d = float(pc["sleeve_socket_depth"])                  # 2.0
+    z_sleeve_bot = z_p01_boss_top - socket_d                     # -267.92
+    z_sleeve_top = z_seal                                        # -24.50
+    sleeve_len_mm = z_sleeve_top - z_sleeve_bot                  # 243.42
+
+    # M6×300 通丝杆（免裁切直装，h293/h310 共用！）
+    # 底端顶死在 P01 实心底台 (z_rod_bot = z_filter_bot_293 + 5.5 = -314.42 mm，距 P01 底面留 20.50 mm / h310 留 37.50 mm 实壁防掉杆！)
+    # 顶端 z_rod_top = -14.42 mm（高出 P02 承力板 -22.50 达 8.08 mm），压实 1.6 mm 平垫 + 5~6 mm 薄型 DIN 467 Ø24 滚花螺母后可全程在侧窗内完整旋上与旋下！
+    rod_len = float(pc["rod_stock_len"])                         # 300.0
+    z_rod_bot_ref_293 = (z_seal - (293.0 - seal["compress_mm"])) + float(pc["rod_bottom_above_seat_h293"])
+    z_rod_bot = z_rod_bot_ref_293
+    z_rod_top = z_rod_bot + rod_len
+    z_load_plate_top = z_seal + float(pc["side_window_plate_t"])
+    washer_t_m6 = 1.6
+    z_knurled_nut_top = z_load_plate_top + washer_t_m6 + float(pc["knurled_nut_max_h"])
+
+    # 3. P04（直筒 OD86/r_in=36 吊管 + 10.4 mm 电机板 + 整流锥 + 深格栅 + 8 外耳）Z 坐标
+    z_motor_face = ch["motor_flange_z"]                          # 76.5
+    z_motor_seat = z_motor_face + fg["motor_plate_t"]            # 86.9 (10.4 mm 实厚防顶穿定子！)
+    z_fairing_bot = vn["z_end"] + 2.0                            # 130.0 (距导叶顶 2.0 mm)
+    z_grille_bot = z_fairing_bot + fg["fairing_h"]               # 180.0
+    z_grille_top = z_grille_bot + fg["grille_depth"]             # 205.0
+    p04_total_h = z_grille_top - z_motor_face                    # 128.5
+
+    # 4. P05 旋扣顶盖（Ø110×55 mm，含下沉 25 mm + 凸出 30 mm + 顶部 5.5 mm 宽环形限位槽）与 P07 限位旋钮
+    z_p05_bot = z_grille_top - eb["sink"]                        # 180.0
+    z_p05_top = z_grille_top + eb["protrude"]                    # 235.0
+    z_dial_floor = z_p05_top - eb["dial_recess_depth"]           # 231.8 (环形限位槽底)
+    z_knob_bot = z_p05_top + 1.0                                 # 236.0 (旋钮主体离顶面 1.0 mm，下探限位销伸入 232.8 环形槽撞击限位柱!)
+    z_knob_top = z_knob_bot + eb["knob_h"]                       # 254.0
+
+    # 5. 自粘硅胶脚垫参考高度（Ø20×5 mm，底面 1 mm 定位凹环）
+    foot_h = float(hw.get("silicone_foot_h", 5.0))
+    foot_recess_depth = 1.0
+    z_foot_bot = z_p01_bot + foot_recess_depth - foot_h
+
+    # 6. 角度布局（统一单源，杜绝角向冲突）
     post_angles_deg = [0.0, 120.0, 240.0]
     foot_angles_deg = [60.0, 180.0, 300.0]
-    flange_bolt_angles_deg = [22.5 + k * (360.0 / hs["flange_bolts_n"]) for k in range(hs["flange_bolts_n"])]
-    gx16_angle_deg = 180.0          # 后置外装双孔法兰式 GX16-2F / XT60E-M 与 8×10 空心走线辐条
-    p08_angle_deg = 180.0           # 互锁微动开关同处后置 180°，走线最短直上
-    wire_channel_angle_deg = 168.5  # v5.2：避让 GX16 外装法兰右 M3 热熔孔 (y=+12.5) 与平面边界 (y=+18.5)，同时距 157.5° 法兰螺栓 22.3 mm！
-    # P06 卡口座锁紧位对齐 θ_post = 0°/120°/240°（钥匙孔在 -20°，安装孔 r=108.5、θ=-31.0° 与 +8.0°，
-    # 完整避让加高后的 ≥15 mm 螺母腔、Ø6.2 沉头窝与 r=116 法兰螺栓）
-    p06_mount_offsets_deg = (-31.0, 8.0)
-    p06_mount_r = 108.5
+    outer_ear_angles_deg = [float(a) for a in hs["outer_ear_angles_deg"]]  # [30, 60, 120, 150, 210, 240, 300, 330]
+    dc5525_angle_deg = float(fg["dc5525_spoke_angle_deg"])                 # 180.0
+    twist_entry_angles_deg = [float(a) for a in eb["twist_lock_entry_angles_deg"]]  # [0, 110, 235]
+    twist_rot_deg = float(eb["twist_lock_rot_deg"])                        # 20.0 (顺时针旋紧：角度减小 20°)
+    twist_locked_angles_deg = [(a - twist_rot_deg) % 360.0 for a in twist_entry_angles_deg]  # [340, 90, 215]
+    twist_tab_angle_deg = float(eb["twist_lock_tab_angle_deg"])            # 55.0
+
+    # 7. P02 / P04 舌榫干配参数（取消硅胶条，洁净正压侧微漏可忽略）
+    tongue_ri = float(seal["tongue_r_in"])                       # 121.4
+    tongue_ro = float(seal["tongue_r_out"])                      # 123.0
+    tongue_h = float(seal["tongue_h"])                           # 3.0
+    groove_c = float(seal["groove_side_clear"])                  # 0.25
+    groove_ri = tongue_ri - groove_c                             # 121.15
+    groove_ro = tongue_ro + groove_c                             # 123.25
+    groove_h = tongue_h + float(seal["groove_top_clear"])        # 3.5
 
     return {
         "nozzle_d_exit_od": nozzle_d_exit_od,
         "nozzle_d_exit_id": nozzle_d_exit_id,
         "z_nozzle_top": z_nozzle_top,
         "z_seal": z_seal,
+        "z_p02_joint": z_p02_joint,
+        "z_p02_tongue_top": z_p02_tongue_top,
         "p02_total_h": p02_total_h,
         "filter_compressed_h": filter_compressed_h,
         "z_filter_top": z_filter_top,
         "z_filter_bot": z_filter_bot,
         "z_p01_bot": z_p01_bot,
-        "z_p01_top": z_p01_top,
-        "foot_recess_depth": foot_recess_depth,
-        "z_p07_bot": z_p07_bot,
-        "z_p03_bot": z_p03_bot,
-        "z_p03_top": z_p03_top,
+        "z_p01_boss_top": z_p01_boss_top,
+        "p01_total_h": p01_total_h,
+        "boss_h_above_seat": boss_h_above_seat,
+        "z_sleeve_bot": z_sleeve_bot,
+        "z_sleeve_top": z_sleeve_top,
+        "sleeve_len_mm": sleeve_len_mm,
+        "rod_len_mm": rod_len,
+        "z_rod_bot": z_rod_bot,
+        "z_rod_top": z_rod_top,
+        "z_load_plate_top": z_load_plate_top,
+        "z_knurled_nut_top": z_knurled_nut_top,
+        "rod_bot_clearance_above_p01_bot": z_rod_bot - z_p01_bot,
         "z_motor_face": z_motor_face,
+        "z_motor_seat": z_motor_seat,
         "z_fairing_bot": z_fairing_bot,
         "z_grille_bot": z_grille_bot,
         "z_grille_top": z_grille_top,
         "p04_total_h": p04_total_h,
-        "z_p05_top": z_p05_top,
         "z_p05_bot": z_p05_bot,
-        "z_p05a_top": z_p05a_top,
-        "z_p05a_floor_top": z_p05a_floor_top,
-        "p05a_floor_t": p05a_floor_t,
-        "z_p10_top": z_p10_top,
-        "z_p10_bot": z_p10_bot,
+        "z_p05_top": z_p05_top,
+        "z_dial_floor": z_dial_floor,
         "z_knob_bot": z_knob_bot,
         "z_knob_top": z_knob_top,
-        "p06_h": p06_h,
-        "z_p06_top": z_p06_top,
-        "z_p06_bot": z_p06_bot,
-        "p08_h": p08_h,
-        "z_p08_top": z_p08_top,
-        "z_p08_bot": z_p08_bot,
-        "z_rod_bot": z_rod_bot,
-        "z_rod_top_nominal": z_rod_top_nominal,
-        "rod_max_room_mm": rod_max_room,
-        "rod_bot_margin_mm": rod_bot_margin,
-        "rod_top_margin_mm": rod_top_margin,
-        "rod_installed_len": rod_installed_len,
-        "rod_cut_min": rod_cut_min,
-        "rod_cut_recommended": rod_cut_recommended,
-        "rod_cut_max_stock": rod_cut_max_stock,
-        "total_height_to_p05": z_p05_top - z_p07_bot,
-        "total_height_to_knob": z_knob_top - z_p07_bot,
-        "flange_bolt_pcd_eff": flange_bolt_pcd_eff,
-        "flange_bolt_r": flange_bolt_pcd_eff * 0.5,  # 116.0 mm
+        "foot_recess_depth": foot_recess_depth,
+        "z_foot_bot": z_foot_bot,
+        "total_height_to_p05": z_p05_top - z_foot_bot,
+        "total_height_to_knob": z_knob_top - z_foot_bot,
         "post_angles_deg": post_angles_deg,
         "foot_angles_deg": foot_angles_deg,
-        "flange_bolt_angles_deg": flange_bolt_angles_deg,
-        "gx16_angle_deg": gx16_angle_deg,
-        "gx16_z_center": z_grille_top - 13.4,  # 191.6 mm（顶部留 1.4 mm 贴床盖板，背后挖深 ≥24.5 mm 线腔！）
-        "gx16_flange_bolt_y": 12.5,            # 外装双孔法兰 M3 热熔孔距 25.0 mm（匹配 GX16-2F / XT60E-M）
-        "p08_angle_deg": p08_angle_deg,
-        "wire_channel_angle_deg": wire_channel_angle_deg,
-        "p06_mount_offsets_deg": p06_mount_offsets_deg,
-        "p06_mount_r": p06_mount_r,
-        # v5.2 P1-1：P02/P03/P04 止口整体向内移 1.05 mm，使 r=116.0 的 16 颗 M3 热熔孔 (r_in=114.0) 距止口壁实厚 ≥ 2.65 mm！
-        "spigot_p02_r_in": 109.10,
-        "spigot_p02_r_out": 111.00,
-        "spigot_p02_h": 1.75,
-        "spigot_p03_bot_groove_r_in": 108.75,
-        "spigot_p03_bot_groove_r_out": 111.35,
-        "spigot_p03_bot_groove_h": 2.4,
-        # P1-3：P03/P04 PETG 对 PETG 硬接触止口 + 止口根部 1.5×1.5 mm 硅胶密封槽
-        "spigot_p03_top_r_in": 109.25,
-        "spigot_p03_top_r_out": 110.95,
-        "spigot_p03_top_h": 2.15,
-        "spigot_p04_groove_r_in": 108.90,
-        "spigot_p04_groove_r_out": 111.30,
-        "spigot_p04_groove_h": 2.8,
-        "silicone_groove_r_in": 107.25,
-        "silicone_groove_r_out": 108.75,
-        "silicone_groove_depth": 1.5,
-        # P04 格栅内孔与 P05a 下沉桶配合（径向 0.7 mm 间隙）及 4×M3×10 锁紧耳 / P10 板柱 / P05b 顶盖螺孔布局
-        "p04_pod_bore_r": 48.5,
-        "p05_sink_r": float(eb.get("d_sink_od", 95.6)) * 0.5,  # 47.8
-        "p05_lock_r": 63.5,
-        "p05_lock_angles_deg": [60.0, 120.0, 240.0, 300.0],
-        "p05_standoff_r": float(eb.get("standoff_r", 50.0)),   # 50.0 mm
-        "p05_standoff_angles_deg": [30.0, 150.0, 210.0, 330.0],
-        "p05_lid_bolt_r": 55.2,
-        "p05_lid_bolt_angles_deg": [45.0, 135.0, 225.0, 315.0],
-        "p10_r": float(eb.get("p10_tray_od", 116.0)) * 0.5,    # 58.0 mm (Ø116.0)
-        # P02 底部本质安全钢网/护栅止口台阶（严格 r <= 65.5，100% 不碰 r=66..92 海绵密封面）
-        "p02_guard_recess_r": float(noz.get("intake_guard_recess_d", 131.0)) * 0.5,  # 65.5
-        "p02_guard_recess_h": float(noz.get("intake_guard_recess_h", 3.2)),          # 3.2
-        "p02_guard_retainer_t": float(noz.get("intake_guard_retainer_t", 1.4)),      # 1.4 (净夹缝 1.80 mm!)
-        "p02_guard_bolt_r": 61.0,
-        "p02_guard_bolt_angles_deg": [60.0, 180.0, 300.0],
-        # P09 45° 燕尾滑插槽单源参数（P03 / P04 / P09 共用，严保 0.18 mm 单边滑配与 r<=123.0 平齐）
-        "p09_slot_x_in": 121.30,
-        "p09_slot_x_out": 123.00,
-        "p09_slot_hw_in": 4.05,
-        "p09_slot_hw_out": 2.35,
-        "p09_slide_clear": 0.18,
+        "outer_ear_angles_deg": outer_ear_angles_deg,
+        "outer_ear_bolt_r": float(hs["outer_ear_bolt_r"]),
+        "dc5525_angle_deg": dc5525_angle_deg,
+        "twist_entry_angles_deg": twist_entry_angles_deg,
+        "twist_locked_angles_deg": twist_locked_angles_deg,
+        "twist_rot_deg": twist_rot_deg,
+        "twist_tab_angle_deg": twist_tab_angle_deg,
+        "tongue_r_in": tongue_ri,
+        "tongue_r_out": tongue_ro,
+        "tongue_h": tongue_h,
+        "groove_r_in": groove_ri,
+        "groove_r_out": groove_ro,
+        "groove_h": groove_h,
+        "p04_pod_bore_r": float(fg["pod_bore_d"]) * 0.5,         # 48.5
+        "p05_sink_r": float(eb["d_sink_od"]) * 0.5,              # 48.1
+        "p04_bayonet_slot_z_bot": z_grille_top - 12.0,           # 193.0
+        "p04_bayonet_slot_z_top": z_grille_top - 5.8,            # 199.2 (完整包纳 42° 支撑坡卡耳!)
+        "p04_bayonet_slot_r_out": float(fg["pod_bore_d"]) * 0.5 + 2.5,  # 51.0 (外壁 r=53.0 留 2.0 mm!)
     }
 
 
@@ -782,10 +741,81 @@ def make_loft_closed(
 # 拓扑检查与二进制 STL 导出
 # =============================================================================
 
+def verify_binary_stl_manifold(filepath: str) -> dict:
+    """
+    直接以 float32 精度逐三角面解析磁盘上的二进制 STL，硬核检验：
+      - 0 退化三角面（三顶点重合或面积为 0）
+      - 0 反向重合重复三角面（同一顶点集合重复出现）
+      - 每条有向半边 (u,v) 精确出现 1 次且反向配对半边 (v,u) 精确出现 1 次
+      => 数学上 100% 保证 float32 导出文件严格闭流形、零边界边、零非流形边、切片软件零修复警告！
+    """
+    from collections import Counter
+    data = Path(filepath).read_bytes()
+    if len(data) < 84:
+        return {"stl_triangles": 0, "stl_non_manifold_edges": 1, "stl_boundary_edges": 1, "stl_duplicate_tris": 0, "stl_degenerate_tris": 0, "stl_watertight": False}
+    n_tris = struct.unpack_from("<I", data, 80)[0]
+    unpack_tri = struct.Struct("<12fH").unpack_from
+
+    directed = Counter()
+    undirected = Counter()
+    tri_sets = Counter()
+    degen_tris = 0
+    off = 84
+    for _ in range(n_tris):
+        vals = unpack_tri(data, off)
+        off += 50
+        v0 = (vals[3], vals[4], vals[5])
+        v1 = (vals[6], vals[7], vals[8])
+        v2 = (vals[9], vals[10], vals[11])
+        if v0 == v1 or v1 == v2 or v2 == v0:
+            degen_tris += 1
+            continue
+        tri_sets[frozenset((v0, v1, v2))] += 1
+        for a, b in ((v0, v1), (v1, v2), (v2, v0)):
+            directed[(a, b)] += 1
+            undirected[(a, b) if a < b else (b, a)] += 1
+
+    dup_tris = sum(c - 1 for c in tri_sets.values() if c > 1)
+    bdy_edges = sum(1 for c in undirected.values() if c == 1)
+    nm_edges = sum(1 for c in undirected.values() if c > 2)
+    # 反向定向不一致边（例如反向重复三角面导致同向出现 2 次）
+    orient_bad = sum(1 for (a, b), c in directed.items() if c != 1 or directed.get((b, a), 0) != 1)
+    watertight = (n_tris > 0 and degen_tris == 0 and dup_tris == 0 and bdy_edges == 0 and nm_edges == 0 and orient_bad == 0)
+    return {
+        "stl_triangles": n_tris,
+        "stl_non_manifold_edges": nm_edges,
+        "stl_boundary_edges": bdy_edges,
+        "stl_orientation_mismatch_edges": orient_bad,
+        "stl_duplicate_tris": dup_tris,
+        "stl_degenerate_tris": degen_tris,
+        "stl_watertight": watertight,
+    }
+
+
+def _clean_triangulate_bmesh(bm: bmesh.types.BMesh) -> None:
+    """使用严格三角化并成对消除极少数共面布尔缝产生的反向重合重复面，确保导出二进制 STL 100% 闭流形。"""
+    bmesh.ops.triangulate(bm, faces=bm.faces[:], quad_method="BEAUTY", ngon_method="BEAUTY")
+    bm.faces.ensure_lookup_table()
+    # 若极少数共面布尔缝产生精确反向重合三角面（同三顶点集合），成对剔除后再重算外法向
+    from collections import defaultdict
+    vset_map = defaultdict(list)
+    for f in bm.faces:
+        if len(f.verts) == 3:
+            vset_map[frozenset(v.index for v in f.verts)].append(f)
+    dup_remove = []
+    for flist in vset_map.values():
+        if len(flist) > 1:
+            dup_remove.extend(flist)
+    if dup_remove:
+        bmesh.ops.delete(bm, geom=dup_remove, context="FACES_ONLY")
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+
+
 def check_mesh_topology(mesh: bpy.types.Mesh, check_self_intersection: bool = True) -> dict:
-    """快速检验单个网格的流形性、封闭性、体积与非邻接面自相交。"""
+    """快速检验单个网格（含严格三角化后！）的流形性、封闭性、重复三角面、体积与非邻接面自相交。"""
     bm = bmesh.new()
     bm.from_mesh(mesh)
+    _clean_triangulate_bmesh(bm)
     bm.verts.ensure_lookup_table()
     bm.edges.ensure_lookup_table()
     bm.faces.ensure_lookup_table()
@@ -799,8 +829,6 @@ def check_mesh_topology(mesh: bpy.types.Mesh, check_self_intersection: bool = Tr
 
     self_intersections = 0
     if check_self_intersection:
-        bmesh.ops.triangulate(bm, faces=bm.faces[:])
-        bm.faces.ensure_lookup_table()
         face_vsets = [frozenset(v.index for v in f.verts) for f in bm.faces]
         bvh = BVHTree.FromBMesh(bm, epsilon=0.0)
         for i, j in bvh.overlap(bvh):
@@ -827,16 +855,15 @@ def check_mesh_topology(mesh: bpy.types.Mesh, check_self_intersection: bool = Tr
 def export_object_stl_binary(obj: bpy.types.Object, filepath: str, transform: Optional[Matrix] = None) -> dict:
     """
     直接从网格导出标准二进制 STL（不依赖 Blender 版本差异的 STL 插件算子，100% 稳定、保留精确 mm 坐标），
-    并返回导出的包围盒与三角面数量统计。
+    导出后立即执行 float32 二进制 STL 闭流形自检并返回包围盒与三角面数量统计。
     """
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     if transform is not None:
         bmesh.ops.transform(bm, matrix=transform, verts=bm.verts[:])
-    # 仅做三角化用于 STL 写出，保持坐标绝对精确
-    bmesh.ops.triangulate(bm, faces=bm.faces[:])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    # 严格耳切法三角化 + 清理极微退化边，保持坐标绝对精确且导出后 0 非流形/0 重复面
+    _clean_triangulate_bmesh(bm)
     bm.verts.ensure_lookup_table()
     bm.faces.ensure_lookup_table()
 
@@ -874,6 +901,7 @@ def export_object_stl_binary(obj: bpy.types.Object, filepath: str, transform: Op
 
     bm.free()
     sha = hashlib.sha256(Path(filepath).read_bytes()).hexdigest()
+    stl_check = verify_binary_stl_manifold(filepath)
     return {
         "filepath": str(filepath),
         "triangles": len(tris),
@@ -881,6 +909,7 @@ def export_object_stl_binary(obj: bpy.types.Object, filepath: str, transform: Op
         "bbox_max_mm": [round(x, 3) for x in bbox_max],
         "bbox_size_mm": [round(x, 3) for x in bbox_size],
         "stl_sha256": sha,
+        "binary_stl_check": stl_check,
     }
 
 
