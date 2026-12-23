@@ -1,20 +1,49 @@
 {
   "h293": {
     "file": "3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf",
-    "size_bytes": 1480617,
-    "sha256": "a72ba5fb30f54240cd0afbbdc76bd385b9ffb3b57c686231682982d1a7d5daa8",
+    "size_bytes": 1500085,
+    "sha256": "8342e2ea6afe263800b59771f4038b716803a0cfefa84bba5634459d1f4c1133",
     "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
     "bambu_studio_version": "02.09.02.65",
     "printer": "Bambu Lab A1 0.4 nozzle",
-    "filament": "Generic PETG @BBL A1 (JAYO/3rd-party PETG tuned: 245/240C, 80/75C, 12 mm3/s, 30-50% fan)",
+    "filament": "Generic PETG @BBL A1 (JAYO zero-test fast: 250C, 80/75C PEI, 14.0 mm3/s, 35-55% fan, 100% overhang fan, max_detour 20mm, height-range 0.28/0.26/0.24/0.20mm)",
     "bed_type": "Textured PEI Plate",
-    "core_plates_2_to_6_weight_g": 1874.5,
-    "core_plates_2_to_6_time_sec": 213646,
+    "core_plates_2_to_6_weight_g": 1867.8,
+    "core_plates_2_to_6_time_sec": 207662,
+    "previous_core_plates_2_to_6_time_sec": 213646,
+    "core_time_delta_sec": -5984,
+    "core_time_delta_pct": -2.8,
     "plates": [
       {
         "plate_index": 1,
-        "prediction_sec": 2502,
-        "weight_g": 20.37,
+        "prediction_sec": 3066,
+        "previous_prediction_sec": 2502,
+        "delta_sec": 564,
+        "delta_pct": 22.5,
+        "weight_g": 20.35,
+        "layer_count": 73,
+        "layer_height_counts": {
+          "0.20": 73
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.544,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
         "objects": [
           "P00_fit_test_coupons"
         ],
@@ -24,15 +53,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "6.67",
-            "used_g": "20.37",
+            "used_m": "6.66",
+            "used_g": "20.35",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -46,14 +75,60 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 2,
-        "prediction_sec": 20387,
-        "weight_g": 178.15,
+        "prediction_sec": 18506,
+        "previous_prediction_sec": 20387,
+        "delta_sec": -1881,
+        "delta_pct": -9.2,
+        "weight_g": 180.18,
+        "layer_count": 245,
+        "layer_height_counts": {
+          "0.20": 45,
+          "0.28": 200
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.553,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P01 3x M6 nut films",
+            "film_z_range": [
+              26.9,
+              27.1
+            ],
+            "layer_num": 103,
+            "layer_z_top": 27.08,
+            "layer_dz": 0.2,
+            "slice_z_mid": 26.98,
+            "margin_mm": 0.08
+          }
+        ],
         "objects": [
           "P01_base"
         ],
@@ -63,15 +138,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "58.32",
-            "used_g": "178.15",
+            "used_m": "58.98",
+            "used_g": "180.18",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -85,14 +160,61 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 3,
-        "prediction_sec": 72275,
-        "weight_g": 666.34,
+        "prediction_sec": 66560,
+        "previous_prediction_sec": 72275,
+        "delta_sec": -5715,
+        "delta_pct": -7.9,
+        "weight_g": 660.08,
+        "layer_count": 734,
+        "layer_height_counts": {
+          "0.20": 496,
+          "0.24": 33,
+          "0.28": 205
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.599,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P02 8x M4 ear films",
+            "film_z_range": [
+              158.3,
+              158.5
+            ],
+            "layer_num": 704,
+            "layer_z_top": 158.52,
+            "layer_dz": 0.2,
+            "slice_z_mid": 158.42,
+            "margin_mm": 0.08
+          }
+        ],
         "objects": [
           "P02_body_guard_vanes"
         ],
@@ -102,15 +224,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "218.13",
-            "used_g": "666.34",
+            "used_m": "216.09",
+            "used_g": "660.08",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -124,14 +246,74 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 4,
-        "prediction_sec": 97570,
-        "weight_g": 850.82,
+        "prediction_sec": 90039,
+        "previous_prediction_sec": 97570,
+        "delta_sec": -7531,
+        "delta_pct": -7.7,
+        "weight_g": 847.89,
+        "layer_count": 598,
+        "layer_height_counts": {
+          "0.20": 464,
+          "0.24": 30,
+          "0.26": 33,
+          "0.28": 71
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.74,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P04 8x ear Ø9.6 films",
+            "film_z_range": [
+              68.0,
+              68.2
+            ],
+            "layer_num": 335,
+            "layer_z_top": 68.2,
+            "layer_dz": 0.2,
+            "slice_z_mid": 68.1,
+            "margin_mm": 0.1
+          },
+          {
+            "feature": "P04 4x motor M4 films",
+            "film_z_range": [
+              118.3,
+              118.5
+            ],
+            "layer_num": 558,
+            "layer_z_top": 118.48,
+            "layer_dz": 0.2,
+            "slice_z_mid": 118.38,
+            "margin_mm": 0.08
+          }
+        ],
         "objects": [
           "P04_hub_grille"
         ],
@@ -141,15 +323,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "278.53",
-            "used_g": "850.82",
+            "used_m": "277.57",
+            "used_g": "847.89",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -163,14 +345,46 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 5,
-        "prediction_sec": 9083,
-        "weight_g": 84.57,
+        "prediction_sec": 9825,
+        "previous_prediction_sec": 9083,
+        "delta_sec": 742,
+        "delta_pct": 8.2,
+        "weight_g": 84.54,
+        "layer_count": 275,
+        "layer_height_counts": {
+          "0.20": 275
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.578,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
         "objects": [
           "P05_pod_lid",
           "P07_limit_knob"
@@ -182,14 +396,14 @@
             "type": "PETG",
             "color": "#7A828C",
             "used_m": "27.68",
-            "used_g": "84.57",
+            "used_g": "84.54",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -203,18 +417,56 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 6,
-        "prediction_sec": 14331,
-        "weight_g": 94.63,
+        "prediction_sec": 22732,
+        "previous_prediction_sec": 14331,
+        "delta_sec": 8401,
+        "delta_pct": 58.6,
+        "weight_g": 95.15,
+        "layer_count": 431,
+        "layer_height_counts": {
+          "0.20": 431
+        },
+        "max_extrude_m204_above_l1": 1499.0,
+        "max_q_vol_mm3s": 13.321,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
         "objects": [
-          "P06_split_pair_1",
-          "P06_split_pair_2",
-          "P06_split_pair_3"
+          "Rod1_Bottom",
+          "Rod2_Bottom",
+          "Rod3_Bottom",
+          "Rod1_Middle",
+          "Rod2_Middle",
+          "Rod3_Middle",
+          "Rod1_Top",
+          "Rod2_Top",
+          "Rod3_Top"
         ],
         "filaments": [
           {
@@ -222,15 +474,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "30.98",
-            "used_g": "94.63",
+            "used_m": "31.15",
+            "used_g": "95.15",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -244,28 +496,63 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       }
     ]
   },
   "h310": {
     "file": "3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf",
-    "size_bytes": 1480754,
-    "sha256": "f3a15352468d71f22032285475d855989cc968227e0fb8107e216986eeed384d",
+    "size_bytes": 1500206,
+    "sha256": "deab86caec8a6c835c6c30d8a64023a1d12fd653fb5f79db0cf0e41412af7ef2",
     "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
     "bambu_studio_version": "02.09.02.65",
     "printer": "Bambu Lab A1 0.4 nozzle",
-    "filament": "Generic PETG @BBL A1 (JAYO/3rd-party PETG tuned: 245/240C, 80/75C, 12 mm3/s, 30-50% fan)",
+    "filament": "Generic PETG @BBL A1 (JAYO zero-test fast: 250C, 80/75C PEI, 14.0 mm3/s, 35-55% fan, 100% overhang fan, max_detour 20mm, height-range 0.28/0.26/0.24/0.20mm)",
     "bed_type": "Textured PEI Plate",
-    "core_plates_2_to_6_weight_g": 1881.7,
-    "core_plates_2_to_6_time_sec": 214462,
+    "core_plates_2_to_6_weight_g": 1874.6,
+    "core_plates_2_to_6_time_sec": 209255,
+    "previous_core_plates_2_to_6_time_sec": 214462,
+    "core_time_delta_sec": -5207,
+    "core_time_delta_pct": -2.4,
     "plates": [
       {
         "plate_index": 1,
-        "prediction_sec": 2502,
-        "weight_g": 20.37,
+        "prediction_sec": 3066,
+        "previous_prediction_sec": 2502,
+        "delta_sec": 564,
+        "delta_pct": 22.5,
+        "weight_g": 20.35,
+        "layer_count": 73,
+        "layer_height_counts": {
+          "0.20": 73
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.544,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
         "objects": [
           "P00_fit_test_coupons"
         ],
@@ -275,15 +562,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "6.67",
-            "used_g": "20.37",
+            "used_m": "6.66",
+            "used_g": "20.35",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -297,14 +584,60 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 2,
-        "prediction_sec": 21470,
-        "weight_g": 185.3,
+        "prediction_sec": 19457,
+        "previous_prediction_sec": 21470,
+        "delta_sec": -2013,
+        "delta_pct": -9.4,
+        "weight_g": 186.91,
+        "layer_count": 305,
+        "layer_height_counts": {
+          "0.20": 43,
+          "0.28": 262
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.563,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P01 3x M6 nut films",
+            "film_z_range": [
+              43.9,
+              44.1
+            ],
+            "layer_num": 163,
+            "layer_z_top": 44.12,
+            "layer_dz": 0.2,
+            "slice_z_mid": 44.02,
+            "margin_mm": 0.08
+          }
+        ],
         "objects": [
           "P01_base"
         ],
@@ -314,15 +647,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "60.66",
-            "used_g": "185.30",
+            "used_m": "61.19",
+            "used_g": "186.91",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -336,14 +669,61 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 3,
-        "prediction_sec": 72010,
-        "weight_g": 666.33,
+        "prediction_sec": 67195,
+        "previous_prediction_sec": 72010,
+        "delta_sec": -4815,
+        "delta_pct": -6.7,
+        "weight_g": 660.08,
+        "layer_count": 734,
+        "layer_height_counts": {
+          "0.20": 496,
+          "0.24": 33,
+          "0.28": 205
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.599,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P02 8x M4 ear films",
+            "film_z_range": [
+              158.3,
+              158.5
+            ],
+            "layer_num": 704,
+            "layer_z_top": 158.52,
+            "layer_dz": 0.2,
+            "slice_z_mid": 158.42,
+            "margin_mm": 0.08
+          }
+        ],
         "objects": [
           "P02_body_guard_vanes"
         ],
@@ -353,15 +733,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "218.13",
-            "used_g": "666.33",
+            "used_m": "216.09",
+            "used_g": "660.08",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -375,14 +755,74 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 4,
-        "prediction_sec": 97568,
-        "weight_g": 850.82,
+        "prediction_sec": 90046,
+        "previous_prediction_sec": 97568,
+        "delta_sec": -7522,
+        "delta_pct": -7.7,
+        "weight_g": 847.89,
+        "layer_count": 598,
+        "layer_height_counts": {
+          "0.20": 464,
+          "0.24": 30,
+          "0.26": 33,
+          "0.28": 71
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.74,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P04 8x ear Ø9.6 films",
+            "film_z_range": [
+              68.0,
+              68.2
+            ],
+            "layer_num": 335,
+            "layer_z_top": 68.2,
+            "layer_dz": 0.2,
+            "slice_z_mid": 68.1,
+            "margin_mm": 0.1
+          },
+          {
+            "feature": "P04 4x motor M4 films",
+            "film_z_range": [
+              118.3,
+              118.5
+            ],
+            "layer_num": 558,
+            "layer_z_top": 118.48,
+            "layer_dz": 0.2,
+            "slice_z_mid": 118.38,
+            "margin_mm": 0.08
+          }
+        ],
         "objects": [
           "P04_hub_grille"
         ],
@@ -392,15 +832,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "278.53",
-            "used_g": "850.82",
+            "used_m": "277.57",
+            "used_g": "847.89",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -414,14 +854,46 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 5,
-        "prediction_sec": 9083,
-        "weight_g": 84.57,
+        "prediction_sec": 9825,
+        "previous_prediction_sec": 9083,
+        "delta_sec": 742,
+        "delta_pct": 8.2,
+        "weight_g": 84.54,
+        "layer_count": 275,
+        "layer_height_counts": {
+          "0.20": 275
+        },
+        "max_extrude_m204_above_l1": 6000.0,
+        "max_q_vol_mm3s": 13.578,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
         "objects": [
           "P05_pod_lid",
           "P07_limit_knob"
@@ -433,14 +905,14 @@
             "type": "PETG",
             "color": "#7A828C",
             "used_m": "27.68",
-            "used_g": "84.57",
+            "used_g": "84.54",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -454,18 +926,56 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       },
       {
         "plate_index": 6,
-        "prediction_sec": 14331,
-        "weight_g": 94.63,
+        "prediction_sec": 22732,
+        "previous_prediction_sec": 14331,
+        "delta_sec": 8401,
+        "delta_pct": 58.6,
+        "weight_g": 95.15,
+        "layer_count": 431,
+        "layer_height_counts": {
+          "0.20": 431
+        },
+        "max_extrude_m204_above_l1": 1499.0,
+        "max_q_vol_mm3s": 13.321,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
         "objects": [
-          "P06_split_pair_1",
-          "P06_split_pair_2",
-          "P06_split_pair_3"
+          "Rod1_Bottom",
+          "Rod2_Bottom",
+          "Rod3_Bottom",
+          "Rod1_Middle",
+          "Rod2_Middle",
+          "Rod3_Middle",
+          "Rod1_Top",
+          "Rod2_Top",
+          "Rod3_Top"
         ],
         "filaments": [
           {
@@ -473,15 +983,15 @@
             "tray_info_idx": "GFG99",
             "type": "PETG",
             "color": "#7A828C",
-            "used_m": "30.98",
-            "used_g": "94.63",
+            "used_m": "31.15",
+            "used_g": "95.15",
             "group_id": "0",
             "nozzle_diameter": "0.40",
             "volume_type": "Standard",
             "used_for_object": "true",
             "used_for_support": "false",
             "directly_used": "true",
-            "total_load_time": "0.00",
+            "total_load_time": "25.00",
             "total_unload_time": "0.00"
           }
         ],
@@ -495,8 +1005,14 @@
           "brim_width": "5",
           "curr_bed_type": "Textured PEI Plate",
           "filament_type": "PETG",
-          "nozzle_temperature": "240",
-          "textured_plate_temp": "75"
+          "nozzle_temperature": "250",
+          "textured_plate_temp": "75",
+          "filament_max_volumetric_speed": "14",
+          "overhang_fan_speed": "100",
+          "fan_min_speed": "35",
+          "fan_max_speed": "55",
+          "override_process_overhang_speed": "0",
+          "max_travel_detour_distance": "20"
         }
       }
     ]
