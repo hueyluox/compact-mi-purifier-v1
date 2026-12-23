@@ -3,18 +3,20 @@
 Build official Bambu Studio multi-plate .3mf project files for Bambu Lab A1 (0.4 nozzle, PETG)
 directly from the frozen v6.0.0 binary STLs and official BambuStudio A1 system profiles.
 
-Each generated .3mf opens in Bambu Studio with 5 ready-to-slice plates:
-  - Plate 1: P00_fit_test_coupons (15-min tolerance coupon, print first)
+Each generated .3mf opens in Bambu Studio with 6 ready-to-slice plates (anti-failure isolated layout,
+tuned for mainstream third-party PETG such as JAYO / Sunlu on Bambu Lab A1 0.4 mm nozzle):
+  - Plate 1: P00_fit_test_coupons (tolerance + filament dryness/stringing test, print first)
   - Plate 2: P01_base (tripod spider base, 3w / 12% Gyroid, 5 mm inner brim)
   - Plate 3: P02_body_guard_vanes (monolith body + integrated guard + 15 vanes, 3w / 12% Gyroid, no brim)
   - Plate 4: P04_hub_grille (LOCKED per-object 4w / 15% Gyroid / 5 bottom & top shells, no brim)
-  - Plate 5: P05_pod_lid + P07_limit_knob + 3x P06_rod_sleeve_split_pair (8 mm outer brim on split sleeves)
+  - Plate 5: P05_pod_lid + P07_limit_knob (short flat parts isolated from tall sleeves, zero knock-over risk)
+  - Plate 6: 3x P06_rod_sleeve_split_pair (isolated tall sleeves with 8 mm outer brim & Skip-Object safe)
 
 When --bambu-cli is provided, this script runs official Bambu Studio headless to:
-  1. Slice all 5 plates and verify zero errors / zero out-of-bounds / zero gcode conflicts;
+  1. Slice all 6 plates and verify zero errors / zero out-of-bounds / zero gcode conflicts;
   2. Export official plate thumbnails and real per-plate gram weights & print times;
-  3. Strip heavy embedded .gcode while keeping the clean, verified Bambu Studio project .3mf (~2-3 MB),
-     then re-verify that the final .3mf slices cleanly on all 5 plates with zero extra CLI flags!
+  3. Strip heavy embedded .gcode while keeping the clean, verified Bambu Studio project .3mf (~1.4 MB),
+     then re-verify that the final .3mf slices cleanly on all 6 plates with zero extra CLI flags!
 """
 
 from __future__ import annotations
@@ -137,6 +139,25 @@ def build_official_project_settings(bbl_root: pathlib.Path) -> Dict[str, Any]:
         "filament_vendor": ["Generic"],
         "curr_bed_type": "Textured PEI Plate",
         "print_compatible_printers": ["Bambu Lab A1 0.4 nozzle"],
+        # Third-party PETG (JAYO / Sunlu standard PETG) A1 0.4mm nozzle anti-blob & anti-warp tuning:
+        #   - 245 C first layer / 240 C regular (prevents 255 C PETG nozzle boogers/blobs that knock tall prints)
+        #   - 80 C first layer / 75 C regular on Textured PEI (strong grip without bottom softening)
+        #   - 12 mm^3/s volumetric cap (50% faster than Generic 8 mm^3/s snail cap, safely within JAYO melt limit)
+        #   - 30-50% cooling fan (first 3 layers OFF, 80% overhang fan) prevents PETG warping & layer cracking
+        #   - 0.95 flow ratio + 7 s min layer time (crisp walls, fast sleeves/bosses)
+        "nozzle_temperature_initial_layer": ["245"],
+        "nozzle_temperature": ["240"],
+        "textured_plate_temp_initial_layer": ["80"],
+        "textured_plate_temp": ["75"],
+        "hot_plate_temp_initial_layer": ["80"],
+        "hot_plate_temp": ["75"],
+        "filament_max_volumetric_speed": ["12"],
+        "filament_flow_ratio": ["0.95"],
+        "fan_min_speed": ["30"],
+        "fan_max_speed": ["50"],
+        "overhang_fan_speed": ["80"],
+        "close_fan_the_first_x_layers": ["3"],
+        "slow_down_layer_time": ["7"],
         # Engineering process overrides for v6.0.0 A1 PETG Eco profile
         "layer_height": "0.2",
         "initial_layer_print_height": "0.2",
@@ -156,7 +177,7 @@ def build_official_project_settings(bbl_root: pathlib.Path) -> Dict[str, Any]:
         "detect_overhang_wall": "1",
         "different_settings_to_system": [
             "bottom_shell_layers;brim_type;elefant_foot_compensation;reduce_crossing_wall;sparse_infill_density;sparse_infill_pattern;wall_generator;wall_loops",
-            "",
+            "fan_max_speed;fan_min_speed;filament_max_volumetric_speed;hot_plate_temp;nozzle_temperature;nozzle_temperature_initial_layer;overhang_fan_speed;slow_down_layer_time;textured_plate_temp",
             "",
         ],
     })
@@ -199,10 +220,10 @@ def build_raw_3mf(
     params_sha: str,
 ) -> Dict[str, Any]:
     """Assemble initial 5-plate Bambu Studio .3mf archive before official CLI verification."""
-    # Define the 5 ready-to-print Bambu A1 plates
+    # Define the 6 ready-to-print Bambu A1 plates (Plates 1-4 keep identical order; 5 & 6 isolated so tall sleeves never ruin P05/P07)
     # Each entry: (plate_id, plate_name, [(obj_name, stl_filename, plate_x, plate_y, overrides_dict)])
     plates_spec = [
-        (1, "1_先打试块_P00公差核对", [
+        (1, "1_先打试块_P00公差与料干度测试", [
             ("P00_fit_test_coupons", "P00_fit_test_coupons.stl", 128.0, 128.0, {
                 "brim_type": "no_brim",
             }),
@@ -228,27 +249,32 @@ def build_raw_3mf(
                 "brim_type": "no_brim",
             }),
         ]),
-        (5, "5_顶盖旋钮与3套两段柱套", [
-            ("P05_pod_lid", "P05_pod_lid.stl", 72.0, 180.0, {
+        (5, "5_顶盖与旋钮_P05+P07稳打盘", [
+            ("P05_pod_lid", "P05_pod_lid.stl", 92.0, 128.0, {
                 "brim_type": "no_brim",
             }),
-            ("P07_limit_knob", "P07_limit_knob.stl", 186.0, 192.0, {
+            ("P07_limit_knob", "P07_limit_knob.stl", 184.0, 128.0, {
                 "brim_type": "no_brim",
             }),
-            ("P06_split_pair_1", "P06_rod_sleeve_split_pair.stl", 62.0, 64.0, {
+        ]),
+        (6, "6_三套两段柱套_P06独立防连坐", [
+            ("P06_split_pair_1", "P06_rod_sleeve_split_pair.stl", 62.0, 128.0, {
                 "brim_type": "outer_only",
                 "brim_width": "8",
                 "brim_object_gap": "0.1",
+                "outer_wall_speed": "120",
             }),
-            ("P06_split_pair_2", "P06_rod_sleeve_split_pair.stl", 128.0, 64.0, {
+            ("P06_split_pair_2", "P06_rod_sleeve_split_pair.stl", 128.0, 128.0, {
                 "brim_type": "outer_only",
                 "brim_width": "8",
                 "brim_object_gap": "0.1",
+                "outer_wall_speed": "120",
             }),
-            ("P06_split_pair_3", "P06_rod_sleeve_split_pair.stl", 194.0, 64.0, {
+            ("P06_split_pair_3", "P06_rod_sleeve_split_pair.stl", 194.0, 128.0, {
                 "brim_type": "outer_only",
                 "brim_width": "8",
                 "brim_object_gap": "0.1",
+                "outer_wall_speed": "120",
             }),
         ]),
     ]
@@ -323,7 +349,7 @@ def build_raw_3mf(
             f'transform="1 0 0 0 1 0 0 0 1 {r["world_x"]} {r["world_y"]} {r["z_center"]}" printable="1"/>'
         )
 
-    title_str = f"compact-mi-purifier v6.0.0 ({filter_tag}) - Bambu Lab A1 PETG 5-Plate"
+    title_str = f"compact-mi-purifier v6.0.0 ({filter_tag}) - Bambu Lab A1 PETG 6-Plate"
     model_root_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<model unit="millimeter" xml:lang="en-US" '
@@ -334,7 +360,7 @@ def build_raw_3mf(
         ' <metadata name="Application">BambuStudio-02.09.02.65</metadata>\n'
         ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n'
         f' <metadata name="Title">{title_str}</metadata>\n'
-        f' <metadata name="Description">Compact 500-class DIY air purifier v6.0.0 ({filter_tag}, params SHA {params_sha[:12]}). Bambu Lab A1 0.4mm PETG, support-free, P04 locked 4w/15% Gyroid.</metadata>\n'
+        f' <metadata name="Description">Compact 500-class DIY air purifier v6.0.0 ({filter_tag}, params SHA {params_sha[:12]}). Bambu Lab A1 0.4mm third-party PETG (JAYO/Sunlu 240C/75C/12mm3s), 6 isolated plates, support-free, P04 locked 4w/15% Gyroid.</metadata>\n'
         ' <metadata name="License">CC BY-SA 4.0</metadata>\n'
         ' <metadata name="Origin">https://github.com/hueyluox/compact-mi-purifier-v1</metadata>\n'
         ' <resources>\n'
@@ -544,9 +570,9 @@ def main():
             final_3mf = out_dir / f"compact-mi-purifier-v6.0.0-A1-PETG-{h_key}.3mf"
 
             info = build_raw_3mf(stl_dir, raw_3mf, bbl_root, h_key, params_sha)
-            print(f"[{h_key}] Built raw 5-plate 3MF ({info['plates']} plates, {info['objects']} objects): {raw_3mf.stat().st_size/1024:.1f} KB")
+            print(f"[{h_key}] Built raw 6-plate 3MF ({info['plates']} plates, {info['objects']} objects): {raw_3mf.stat().st_size/1024:.1f} KB")
 
-            # Step 1: Slice all 5 plates with official BambuStudio CLI
+            # Step 1: Slice all 6 plates with official BambuStudio CLI
             cmd1 = [
                 str(bambu_cli),
                 "--datadir", str(datadir),
@@ -615,10 +641,10 @@ def main():
             if res2.returncode != 0 or not recheck_3mf.exists():
                 raise RuntimeError(f"Round-trip re-slice failed for {final_3mf}!\n{res2.stdout}\n{res2.stderr}")
             re_plates = parse_slice_info(recheck_3mf)
-            assert len(re_plates) == 5, f"Expected 5 plates on round-trip, got {len(re_plates)}"
+            assert len(re_plates) == 6, f"Expected 6 plates on round-trip, got {len(re_plates)}"
             for p1, p2 in zip(plates_info, re_plates):
                 assert abs(p1["weight_g"] - p2["weight_g"]) < 0.2, f"Weight drift on Plate {p1['plate_index']}: {p1['weight_g']} vs {p2['weight_g']}"
-            print(f"[{h_key}] ROUND-TRIP RE-SLICE PASS (5/5 plates identical weight & 0 errors)!")
+            print(f"[{h_key}] ROUND-TRIP RE-SLICE PASS (6/6 plates identical weight & 0 errors)!")
 
             summary_all[h_key] = {
                 "file": str(final_3mf.relative_to(PROJECT_ROOT)),
@@ -627,10 +653,10 @@ def main():
                 "params_sha256": params_sha,
                 "bambu_studio_version": "02.09.02.65",
                 "printer": "Bambu Lab A1 0.4 nozzle",
-                "filament": "Generic PETG @BBL A1",
+                "filament": "Generic PETG @BBL A1 (JAYO/3rd-party PETG tuned: 245/240C, 80/75C, 12 mm3/s, 30-50% fan)",
                 "bed_type": "Textured PEI Plate",
-                "core_plates_2_to_5_weight_g": round(total_g, 1),
-                "core_plates_2_to_5_time_sec": total_s,
+                "core_plates_2_to_6_weight_g": round(total_g, 1),
+                "core_plates_2_to_6_time_sec": total_s,
                 "plates": plates_info,
             }
 
