@@ -9,7 +9,7 @@
 | 尺寸 | Ø245–250 × 593 mm（至 `P05` 顶面 574 mm；兼容 4 Lite 310 mm 滤芯，换打底座即可，免裁丝杆） |
 | 标称风量 | 429.2 m³/h @ 85% 机械限位（3315 RPM / 45.0 W，新滤芯标称约 430）；解锁 100% 为 512.8 m³/h（3900 RPM / 71.7 W） |
 | 主风机 | 创泽 `FLH175P-DC24V A2`（24V / 3.0A / 72W / 3900 RPM，4 线 PWM+FG 后倾离心，实拍过 `≥ 320 Pa @ 480 m³/h` 门禁） |
-| 3D 打印件 | 6 种 8 件全免支撑 PETG（4 盘 A1，推荐省料档净耗 **1.97 kg**，全 4 圈保守档 **2.19 kg**；外加 1 件 15 分钟公差试块 `P00`，22–25 g） |
+| 3D 打印件 | 6 种 8 件全免支撑 PETG（提供**拓竹 Bambu Studio 官方实切通过的一键 5 盘 `.3mf`**：[`h293`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf) / [`h310`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf)，A1 官方切片实耗核心 8 件 **1.87 kg** + 试块 `P00` 20.4 g；全 4 圈保守档 2.19 kg） |
 | 硬件与装配 | 5 个淘宝包裹 + 1 个 AC 侧智能插座（必买硬件约 ¥397）；全机 `12× M4×16` 十字三组合螺丝 + `8× DIN 985 M4` 尼龙螺母 + `3× M6×300` 丝杆 + `3× DIN 467 Ø24×5–6 mm` 薄型滚花螺母 |
 | 后续拓展 | `P04` 顶部冻结 `Ø97 × 25 mm` 旋扣接口（`0/110/235°`），不重打主壳即可换装二期 `ESP32-WROVER-IE` / Home Assistant 智能顶盖 |
 | 单源校验 | [`config/params.json`](config/params.json)（SHA-256 `5d1f7907…0b40`）· 16/16 STL 二进制闭流形/零悬浮岛/零自交 + 6 项硬门禁通过 · 1:1 3D C3D10 模态 FEM 通过 · 37/37 固件单测通过 |
@@ -111,17 +111,27 @@ v6.0.0 取消内法兰后，`z = 76..180 mm` 逐毫米实测最小环形径向�
 
 ---
 
-## 打印与装配（拓竹 A1 4 盘无支撑）
+## 打印与装配（拓竹 A1 一键 5 盘 `.3mf`，全免支撑 PETG）
+
+> **推荐直接用现成 `.3mf` 工程文件（不用自己拖 STL 摆盘和改参数）**：
+> - 经典米家紫芯（293 mm）：[`3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf)（1.40 MB）
+> - 米家 4 Lite（310 mm）：[`3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf)（1.40 MB）
+> - 以上两份 `.3mf` 均已通过拓竹官方 `Bambu Studio v02.09.02.65` 全 5 盘真实切片与二次回环复切验证（见 [`3mf/bambu_3mf_slice_report.json`](3mf/bambu_3mf_slice_report.json)），内置 `Bambu Lab A1 0.4 nozzle` + `Textured PEI Plate`（80°C）+ `Generic PETG @BBL A1`（255°C、前 3 层关风扇）+ `0.20 mm` + `Arachne` + `Gyroid` + `0 支撑` + 逐件墙层/裙边锁定。双击打开后在画布上点选任意一盘即可切片打印；若使用拓竹官方 PETG HF 或高速 PETG，在左侧耗材下拉框一键切到 `Bambu PETG HF @BBL A1` 可将打印耗时直接减半，且 5 盘布局与逐件锁定参数全部保留。
+
+| 盘号（`.3mf` 内置盘名） | 零件 | 内置对象级覆盖参数 | Bambu Studio 实切克重 | 慢速 Generic PETG 时长（切 PETG HF 约减半） |
+|---|---|---|---:|---:|
+| 盘 1 `1_先打试块_P00公差核对` | `P00_fit_test_coupons` | 3 墙 / 12% Gyroid / 无 Brim | 20.4 g | 0h 48m |
+| 盘 2 `2_底座_P01三叶防翘` | `P01_base` | 3 墙 / 12% Gyroid / 5 mm 内 Brim | 178.2 g *(h310: 185.3 g)* | 6h 42m *(h310: 7h 03m)* |
+| 盘 3 `3_主壳含护栅导叶_P02` | `P02_body_guard_vanes` | 3 墙 / 12% Gyroid / 无 Brim（防堵护栅缝） | 666.3 g | 25h 05m |
+| 盘 4 `4_电机吊座_P04锁4墙勿改` | `P04_hub_grille` | **锁定 4 墙 / 15% Gyroid / 5 顶底 / 无 Brim** | 850.8 g | 33h 36m |
+| 盘 5 `5_顶盖旋钮与3套两段柱套` | `P05` + `P07` + `3×P06_split_pair` | 3 墙 / 12% Gyroid / 3 套柱套 **8 mm 外 Brim** | 179.1 g | 7h 24m |
+| **核心 8 件合计（盘 2–5）** | **两卷 1 kg PETG 覆盖并余 100+ g** | `P04` 守住 `155.85 Hz` 模态刚度 | **1,874.4 g** *(h310: 1,881.6 g)* | **72h 48m** *(PETG HF 约 35–40h)* |
 
 ![拓竹 A1 4 盘排盘参考](renders/a1_print_plates.png)
 
-1. **先打 15 分钟 `P00_fit_test_coupons.stl`（22–25 g）**：用实买 `DIN 985 M4` 尼龙螺母、`M4×16` 螺丝、`DIN 467 Ø24×5–6 mm` 薄型滚花螺母和现密斯 DC5525 线试装 4 处公差（含同盘贴床 0° 悬垂旋扣卡耳钥匙），合适再打大件。
+1. **先打盘 1 `P00`（20.4 g）**：用实买 `DIN 985 M4` 尼龙螺母、`M4×16` 螺丝、`DIN 467 Ø24×5–6 mm` 薄型滚花螺母和现密斯 DC5525 线试装 4 处公差，合适再打大件。
 2. **切大件前复尺风机与滤芯**：创泽风机到货后按 [`bom/bom.md §4`](bom/bom.md) 卡尺核对 `d2 / h / lip_id / PCD / thread_depth` 与叶片数（若为 9 叶把 `vane.n` 改 13），并核对滤芯实际高度。
-3. **拓竹 A1 省料提速与高成功率切片建议**：
-   - **差异化墙体省料不降强**：**`P04` 吊座严格用 4 圈墙（1.68 mm）+ 15% 螺旋填充**守住 `155.85 Hz` 模态刚度；其余非模态受力件（`P01 / P02 / P05 / P06 / P07`）改用 **3 圈墙（1.26 mm）+ 12% 螺旋填充**，整机核心 8 件实算净耗直接压到 **`1.97 kg`**（`P02` 仅 `0.68 kg`，单卷留足 `320 g` 余量）；
-   - **自适应层高提速**：直壁段用 `0.24 mm`、导叶与 44° 倒角段用自适应 `0.16–0.20 mm`，0.4 喷嘴总打印时长约 24–28 小时；墙体生成器选 **Arachne**、首层大象脚补偿设 `0.15 mm` 保持护栅迎风倒角清晰；
-   - **防翘边与防倒件**：`P02 / P04` 外包络 250 mm，关闭普通外 Brim 改用**内 Brim + 四角鼠耳**，热床 75–80°C；`P06 ×3` 柱套在 A1 移动床上优先打印**两段插接版 `P06_rod_sleeve_split_pair.stl`**（单段 126.7 mm 防高处倒件）；
-   - **装机清膜**：用螺丝杆或 4 mm 钻头轻轻捅破全部 **23 处** `0.20 mm` 免支撑牺牲膜（`P01` 3 处、`P02` 外耳 8 处、`P04` 外耳 8 处 + 电机孔 4 处）。
+3. **打完清膜与热床维护**：打大件前用温水加洗洁精洗净纹理 PEI 板；装机前用螺丝杆或 4 mm 钻头轻轻捅破全部 **23 处** `0.20 mm` 免支撑牺牲膜（`P01` 3 处、`P02` 外耳 8 处、`P04` 外耳 8 处 + 电机孔 4 处）。
 4. **装机时间**：1 把 `PH2×150 mm` 十字螺丝刀 + 1 把小一字螺丝刀，按 [`electrical/phase1_no_esp32_quickstart.md`](electrical/phase1_no_esp32_quickstart.md) 四步约 15 分钟装完（`P02/P04` 8 颗外耳 M4 螺丝装完 24 小时后复紧一次防 PETG 蠕变）。
 
 ---
@@ -145,8 +155,9 @@ v6.0.0 取消内法兰后，`z = 76..180 mm` 逐毫米实测最小环形径向�
 | 路径 | 内容 |
 |---|---|
 | [`config/params.json`](config/params.json) | 唯一参数单源（`v6.0.0`，SHA-256 `5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40`） |
+| [`3mf/`](3mf/) | 拓竹 Bambu Studio 官方实切通过的 5 盘 PETG 工程文件（[`h293`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf) / [`h310`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf)）与 [`bambu_3mf_slice_report.json`](3mf/bambu_3mf_slice_report.json) |
 | [`stl/h293/`](stl/h293/) · [`stl/h310/`](stl/h310/) | 双高度 8 件免支撑 STL（6 种主件 + `P06` 两段备用件 + `P00` 四联公差试块，含 `manifest.json`） |
-| [`cad/generate_purifier.py`](cad/generate_purifier.py) · [`cad/verify_geometry.py`](cad/verify_geometry.py) | Blender 5.3 参数化建模脚本与 6 项硬门禁检查脚本 |
+| [`cad/generate_purifier.py`](cad/generate_purifier.py) · [`cad/verify_geometry.py`](cad/verify_geometry.py) · [`cad/build_bambu_3mf.py`](cad/build_bambu_3mf.py) | Blender 5.3 参数化建模、6 项硬门禁检查与 Bambu Studio 5 盘 `.3mf` 自动生成验证脚本 |
 | [`cad/geometry_qa_report.md`](cad/geometry_qa_report.md) · [`cad/rod_length_table.md`](cad/rod_length_table.md) | 几何检查报告与 `M6×300` 免裁丝杆对照表 |
 | [`sim/report.md`](sim/report.md) · [`sim/sim1_network_pq.py`](sim/sim1_network_pq.py) · [`sim/sim3_p04_v6_fem.py`](sim/sim3_p04_v6_fem.py) · [`sim/sim3_tower_v6_beam_fem.py`](sim/sim3_tower_v6_beam_fem.py) | 仿真报告、1D 阻力网络、1:1 真实 3D C3D10 `P04` 模态 FEM、柱套塔身 12-DOF 模态 FEM 与 [`sim/charts/`](sim/charts/) |
 | [`bom/bom.md`](bom/bom.md) · [`bom/bom.csv`](bom/bom.csv) | 极简 5 包裹物料清单、7 项卖家必问清单与二期拓展附录 |

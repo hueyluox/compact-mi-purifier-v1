@@ -1,0 +1,428 @@
+{
+  "h293": {
+    "file": "3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf",
+    "size_bytes": 1466281,
+    "sha256": "0630e3001e5309a4b21cb14abeacca501ace4f565bf42a03a5cfd9e7fd8152fa",
+    "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+    "bambu_studio_version": "02.09.02.65",
+    "printer": "Bambu Lab A1 0.4 nozzle",
+    "filament": "Generic PETG @BBL A1",
+    "bed_type": "Textured PEI Plate",
+    "core_plates_2_to_5_weight_g": 1874.4,
+    "core_plates_2_to_5_time_sec": 262117,
+    "plates": [
+      {
+        "plate_index": 1,
+        "prediction_sec": 2938,
+        "weight_g": 20.37,
+        "objects": [
+          "P00_fit_test_coupons"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "6.67",
+            "used_g": "20.37",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 2,
+        "prediction_sec": 24146,
+        "weight_g": 178.15,
+        "objects": [
+          "P01_base"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "58.32",
+            "used_g": "178.15",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 3,
+        "prediction_sec": 90309,
+        "weight_g": 666.33,
+        "objects": [
+          "P02_body_guard_vanes"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "218.13",
+            "used_g": "666.33",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 4,
+        "prediction_sec": 121014,
+        "weight_g": 850.82,
+        "objects": [
+          "P04_hub_grille"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "278.53",
+            "used_g": "850.82",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 5,
+        "prediction_sec": 26648,
+        "weight_g": 179.1,
+        "objects": [
+          "P05_pod_lid",
+          "P07_limit_knob",
+          "P06_split_pair_1",
+          "P06_split_pair_2",
+          "P06_split_pair_3"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "58.63",
+            "used_g": "179.10",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      }
+    ]
+  },
+  "h310": {
+    "file": "3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf",
+    "size_bytes": 1466409,
+    "sha256": "37cf7c1a982693ac8dc6102002cabe2f95dcc3ea5737a843d6add2151fc7c9e6",
+    "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+    "bambu_studio_version": "02.09.02.65",
+    "printer": "Bambu Lab A1 0.4 nozzle",
+    "filament": "Generic PETG @BBL A1",
+    "bed_type": "Textured PEI Plate",
+    "core_plates_2_to_5_weight_g": 1881.6,
+    "core_plates_2_to_5_time_sec": 263355,
+    "plates": [
+      {
+        "plate_index": 1,
+        "prediction_sec": 2938,
+        "weight_g": 20.37,
+        "objects": [
+          "P00_fit_test_coupons"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "6.67",
+            "used_g": "20.37",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 2,
+        "prediction_sec": 25386,
+        "weight_g": 185.3,
+        "objects": [
+          "P01_base"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "60.66",
+            "used_g": "185.30",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 3,
+        "prediction_sec": 90312,
+        "weight_g": 666.34,
+        "objects": [
+          "P02_body_guard_vanes"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "218.13",
+            "used_g": "666.34",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 4,
+        "prediction_sec": 121009,
+        "weight_g": 850.82,
+        "objects": [
+          "P04_hub_grille"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "278.53",
+            "used_g": "850.82",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      },
+      {
+        "plate_index": 5,
+        "prediction_sec": 26648,
+        "weight_g": 179.1,
+        "objects": [
+          "P05_pod_lid",
+          "P07_limit_knob",
+          "P06_split_pair_1",
+          "P06_split_pair_2",
+          "P06_split_pair_3"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG99",
+            "type": "PETG",
+            "color": "#7A828C",
+            "used_m": "58.63",
+            "used_g": "179.10",
+            "group_id": "0",
+            "nozzle_diameter": "0.40",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "0.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "wall_loops": "3",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG",
+          "nozzle_temperature": "255",
+          "textured_plate_temp": "80"
+        }
+      }
+    ]
+  }
+}
