@@ -1,0 +1,1426 @@
+{
+  "h293": {
+    "file": "3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h293.3mf",
+    "size_bytes": 1505280,
+    "sha256": "1c2dac7783f9188028e13fb089509436fc2ae907d2979cbcb6f7cc201248cb83",
+    "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+    "bambu_studio_version": "02.09.02.65",
+    "printer": "Bambu Lab A1 0.6 nozzle (Hardened Steel)",
+    "process_base": "0.24mm Optimal @BBL A1 0.6 nozzle",
+    "filament_base": "Bambu PETG Basic @BBL A1 0.8 nozzle (official BBL profile with A1 0.6 nozzle compatibility)",
+    "filaments": [
+      {
+        "id": 1,
+        "name": "Dark Beige (深米色)",
+        "hex": "#C9B99B",
+        "plates": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Dark Brown (深棕色)",
+        "hex": "#4E3629",
+        "plates": [
+          2,
+          6
+        ]
+      }
+    ],
+    "tuning_summary": "250C nozzle, 80/75C Textured PEI, 15 mm3/s volumetric cap, 0.94 flow ratio, 0.4 mm Spiral Lift Z-hop, 0.5 mm retract + 2 mm wipe, 30-50% fan (3 layers off) + 100% overhang fan, anti-shift accel 3500/2500/3500/2000/4500 mm/s^2 (Plate 6 <=1500->1200 mm/s^2), P02 2w/12% Gyroid, P04 locked 3w/15% Gyroid/5 shells, phase-aligned 0.30/0.24/0.20 mm height ranges",
+    "bed_type": "Textured PEI Plate",
+    "p06_p07_clearance_mm": 40.92,
+    "core_plates_2_to_6_weight_g": 1906.4,
+    "dark_beige_core_weight_g": 1573.2,
+    "dark_beige_with_p00_weight_g": 1593.3,
+    "dark_brown_core_weight_g": 333.2,
+    "core_plates_2_to_6_time_sec": 191502,
+    "baseline_04mm_core_time_sec": 207662,
+    "core_time_delta_vs_04mm_sec": -16160,
+    "core_time_delta_vs_04mm_pct": -7.8,
+    "plates": [
+      {
+        "plate_index": 1,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 2781,
+        "baseline_04mm_sec": 3066,
+        "delta_vs_04mm_sec": -285,
+        "delta_vs_04mm_pct": -9.3,
+        "weight_g": 20.07,
+        "layer_count": 72,
+        "layer_height_counts": {
+          "0.20": 71,
+          "0.30": 1
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.25,
+        "spiral_zhop_count": 960,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 74,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P00 1x M4 coupon film",
+            "film_z_range": [
+              10.3,
+              10.5
+            ],
+            "layer_num": 52,
+            "layer_z_top": 10.5,
+            "layer_dz": 0.2,
+            "slice_z_mid": 10.4,
+            "margin_mm": 0.1
+          }
+        ],
+        "objects": [
+          "P00_fit_test_coupons"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "6.67",
+            "used_g": "20.07",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 2,
+        "color_name": "Dark Brown",
+        "color_hex": "#4E3629",
+        "expected_filament_id": 2,
+        "prediction_sec": 17718,
+        "baseline_04mm_sec": 18506,
+        "delta_vs_04mm_sec": -788,
+        "delta_vs_04mm_pct": -4.3,
+        "weight_g": 205.23,
+        "layer_count": 232,
+        "layer_height_counts": {
+          "0.20": 45,
+          "0.30": 187
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.396,
+        "spiral_zhop_count": 4965,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 234,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P01 3x M6 nut films",
+            "film_z_range": [
+              26.9,
+              27.1
+            ],
+            "layer_num": 97,
+            "layer_z_top": 27.1,
+            "layer_dz": 0.2,
+            "slice_z_mid": 27.0,
+            "margin_mm": 0.1
+          }
+        ],
+        "objects": [
+          "P01_base"
+        ],
+        "filaments": [
+          {
+            "id": "2",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#4E3629",
+            "used_m": "68.26",
+            "used_g": "205.23",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 3,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 61609,
+        "baseline_04mm_sec": 66560,
+        "delta_vs_04mm_sec": -4951,
+        "delta_vs_04mm_pct": -7.4,
+        "weight_g": 647.76,
+        "layer_count": 721,
+        "layer_height_counts": {
+          "0.20": 500,
+          "0.24": 30,
+          "0.30": 191
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.392,
+        "spiral_zhop_count": 31895,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 723,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P02 8x M4 ear films",
+            "film_z_range": [
+              158.3,
+              158.5
+            ],
+            "layer_num": 691,
+            "layer_z_top": 158.5,
+            "layer_dz": 0.2,
+            "slice_z_mid": 158.4,
+            "margin_mm": 0.1
+          }
+        ],
+        "objects": [
+          "P02_body_guard_vanes"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "215.44",
+            "used_g": "647.76",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 4,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 84459,
+        "baseline_04mm_sec": 90039,
+        "delta_vs_04mm_sec": -5580,
+        "delta_vs_04mm_pct": -6.2,
+        "weight_g": 850.83,
+        "layer_count": 590,
+        "layer_height_counts": {
+          "0.20": 467,
+          "0.24": 28,
+          "0.30": 95
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.414,
+        "spiral_zhop_count": 48443,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 592,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P04 8x ear Ø9.6 films",
+            "film_z_range": [
+              68.0,
+              68.2
+            ],
+            "layer_num": 335,
+            "layer_z_top": 68.22,
+            "layer_dz": 0.2,
+            "slice_z_mid": 68.12,
+            "margin_mm": 0.08
+          },
+          {
+            "feature": "P04 4x motor M4 films",
+            "film_z_range": [
+              118.3,
+              118.5
+            ],
+            "layer_num": 554,
+            "layer_z_top": 118.52,
+            "layer_dz": 0.2,
+            "slice_z_mid": 118.42,
+            "margin_mm": 0.08
+          }
+        ],
+        "objects": [
+          "P04_hub_grille"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "282.99",
+            "used_g": "850.83",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 5,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 7235,
+        "baseline_04mm_sec": 9825,
+        "delta_vs_04mm_sec": -2590,
+        "delta_vs_04mm_pct": -26.4,
+        "weight_g": 74.6,
+        "layer_count": 250,
+        "layer_height_counts": {
+          "0.20": 201,
+          "0.30": 49
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.39,
+        "spiral_zhop_count": 2159,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 252,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
+        "objects": [
+          "P05_pod_lid"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "24.81",
+            "used_g": "74.60",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 6,
+        "color_name": "Dark Brown",
+        "color_hex": "#4E3629",
+        "expected_filament_id": 2,
+        "prediction_sec": 20481,
+        "baseline_04mm_sec": 22732,
+        "delta_vs_04mm_sec": -2251,
+        "delta_vs_04mm_pct": -9.9,
+        "weight_g": 127.96,
+        "layer_count": 322,
+        "layer_height_counts": {
+          "0.20": 104,
+          "0.30": 218
+        },
+        "max_extrude_m204_above_l1": 1499.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.424,
+        "spiral_zhop_count": 13616,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 324,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
+        "objects": [
+          "Rod1_Bottom",
+          "Rod2_Bottom",
+          "Rod3_Bottom",
+          "Rod1_Middle",
+          "Rod2_Middle",
+          "Rod3_Middle",
+          "Rod1_Top",
+          "Rod2_Top",
+          "Rod3_Top",
+          "P07_limit_knob"
+        ],
+        "filaments": [
+          {
+            "id": "2",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#4E3629",
+            "used_m": "42.56",
+            "used_g": "127.96",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        },
+        "p07_t18_spline_check": {
+          "sample_z_mm": 10.1,
+          "shaft_center_xy_mm": [
+            205.0,
+            129.9
+          ],
+          "outer_wall_segment_count": 45,
+          "clean_quadrant_teeth_detected": 12,
+          "detected_tooth_tip_angles_deg": [
+            29.99,
+            50.0,
+            70.0,
+            110.0,
+            130.0,
+            150.01,
+            209.99,
+            230.0,
+            251.55,
+            290.0,
+            310.0,
+            330.01
+          ],
+          "arachne_line_width_mm_range": [
+            0.54,
+            0.544
+          ],
+          "r_center_mm_range": [
+            3.163,
+            3.353
+          ],
+          "r_inner_surface_mm_range": [
+            2.891,
+            3.083
+          ],
+          "measured_tooth_depth_mm": 0.191,
+          "cad_nominal_tooth_depth_mm": 0.2,
+          "cad_nominal_r_tip_valley_mm": [
+            2.84,
+            3.04
+          ],
+          "pot_shaft_r_tip_valley_mm": [
+            2.98,
+            2.72
+          ],
+          "resolved": true
+        }
+      }
+    ]
+  },
+  "h310": {
+    "file": "3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h310.3mf",
+    "size_bytes": 1505328,
+    "sha256": "4d168bee5192dfc6d3232cdcc694b56ee6ceaf0c093ab7e603ad7a4b9400aaf4",
+    "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+    "bambu_studio_version": "02.09.02.65",
+    "printer": "Bambu Lab A1 0.6 nozzle (Hardened Steel)",
+    "process_base": "0.24mm Optimal @BBL A1 0.6 nozzle",
+    "filament_base": "Bambu PETG Basic @BBL A1 0.8 nozzle (official BBL profile with A1 0.6 nozzle compatibility)",
+    "filaments": [
+      {
+        "id": 1,
+        "name": "Dark Beige (深米色)",
+        "hex": "#C9B99B",
+        "plates": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Dark Brown (深棕色)",
+        "hex": "#4E3629",
+        "plates": [
+          2,
+          6
+        ]
+      }
+    ],
+    "tuning_summary": "250C nozzle, 80/75C Textured PEI, 15 mm3/s volumetric cap, 0.94 flow ratio, 0.4 mm Spiral Lift Z-hop, 0.5 mm retract + 2 mm wipe, 30-50% fan (3 layers off) + 100% overhang fan, anti-shift accel 3500/2500/3500/2000/4500 mm/s^2 (Plate 6 <=1500->1200 mm/s^2), P02 2w/12% Gyroid, P04 locked 3w/15% Gyroid/5 shells, phase-aligned 0.30/0.24/0.20 mm height ranges",
+    "bed_type": "Textured PEI Plate",
+    "p06_p07_clearance_mm": 40.92,
+    "core_plates_2_to_6_weight_g": 1914.6,
+    "dark_beige_core_weight_g": 1573.2,
+    "dark_beige_with_p00_weight_g": 1593.3,
+    "dark_brown_core_weight_g": 341.4,
+    "core_plates_2_to_6_time_sec": 192471,
+    "baseline_04mm_core_time_sec": 209293,
+    "core_time_delta_vs_04mm_sec": -16822,
+    "core_time_delta_vs_04mm_pct": -8.0,
+    "plates": [
+      {
+        "plate_index": 1,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 2781,
+        "baseline_04mm_sec": 3066,
+        "delta_vs_04mm_sec": -285,
+        "delta_vs_04mm_pct": -9.3,
+        "weight_g": 20.07,
+        "layer_count": 72,
+        "layer_height_counts": {
+          "0.20": 71,
+          "0.30": 1
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.25,
+        "spiral_zhop_count": 960,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 74,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P00 1x M4 coupon film",
+            "film_z_range": [
+              10.3,
+              10.5
+            ],
+            "layer_num": 52,
+            "layer_z_top": 10.5,
+            "layer_dz": 0.2,
+            "slice_z_mid": 10.4,
+            "margin_mm": 0.1
+          }
+        ],
+        "objects": [
+          "P00_fit_test_coupons"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "6.67",
+            "used_g": "20.07",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 2,
+        "color_name": "Dark Brown",
+        "color_hex": "#4E3629",
+        "expected_filament_id": 2,
+        "prediction_sec": 18661,
+        "baseline_04mm_sec": 20137,
+        "delta_vs_04mm_sec": -1476,
+        "delta_vs_04mm_pct": -7.3,
+        "weight_g": 213.47,
+        "layer_count": 288,
+        "layer_height_counts": {
+          "0.20": 43,
+          "0.30": 245
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.396,
+        "spiral_zhop_count": 5286,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 290,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P01 3x M6 nut films",
+            "film_z_range": [
+              43.9,
+              44.1
+            ],
+            "layer_num": 153,
+            "layer_z_top": 44.1,
+            "layer_dz": 0.2,
+            "slice_z_mid": 44.0,
+            "margin_mm": 0.1
+          }
+        ],
+        "objects": [
+          "P01_base"
+        ],
+        "filaments": [
+          {
+            "id": "2",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#4E3629",
+            "used_m": "71.00",
+            "used_g": "213.47",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 3,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 61609,
+        "baseline_04mm_sec": 66560,
+        "delta_vs_04mm_sec": -4951,
+        "delta_vs_04mm_pct": -7.4,
+        "weight_g": 647.76,
+        "layer_count": 721,
+        "layer_height_counts": {
+          "0.20": 500,
+          "0.24": 30,
+          "0.30": 191
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.392,
+        "spiral_zhop_count": 31895,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 723,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P02 8x M4 ear films",
+            "film_z_range": [
+              158.3,
+              158.5
+            ],
+            "layer_num": 691,
+            "layer_z_top": 158.5,
+            "layer_dz": 0.2,
+            "slice_z_mid": 158.4,
+            "margin_mm": 0.1
+          }
+        ],
+        "objects": [
+          "P02_body_guard_vanes"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "215.44",
+            "used_g": "647.76",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 4,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 84484,
+        "baseline_04mm_sec": 90039,
+        "delta_vs_04mm_sec": -5555,
+        "delta_vs_04mm_pct": -6.2,
+        "weight_g": 850.83,
+        "layer_count": 590,
+        "layer_height_counts": {
+          "0.20": 467,
+          "0.24": 28,
+          "0.30": 95
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.414,
+        "spiral_zhop_count": 48443,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 592,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [
+          {
+            "feature": "P04 8x ear Ø9.6 films",
+            "film_z_range": [
+              68.0,
+              68.2
+            ],
+            "layer_num": 335,
+            "layer_z_top": 68.22,
+            "layer_dz": 0.2,
+            "slice_z_mid": 68.12,
+            "margin_mm": 0.08
+          },
+          {
+            "feature": "P04 4x motor M4 films",
+            "film_z_range": [
+              118.3,
+              118.5
+            ],
+            "layer_num": 554,
+            "layer_z_top": 118.52,
+            "layer_dz": 0.2,
+            "slice_z_mid": 118.42,
+            "margin_mm": 0.08
+          }
+        ],
+        "objects": [
+          "P04_hub_grille"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "282.99",
+            "used_g": "850.83",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 5,
+        "color_name": "Dark Beige",
+        "color_hex": "#C9B99B",
+        "expected_filament_id": 1,
+        "prediction_sec": 7235,
+        "baseline_04mm_sec": 9825,
+        "delta_vs_04mm_sec": -2590,
+        "delta_vs_04mm_pct": -26.4,
+        "weight_g": 74.6,
+        "layer_count": 250,
+        "layer_height_counts": {
+          "0.20": 201,
+          "0.30": 49
+        },
+        "max_extrude_m204_above_l1": 3500.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.39,
+        "spiral_zhop_count": 2159,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 252,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
+        "objects": [
+          "P05_pod_lid"
+        ],
+        "filaments": [
+          {
+            "id": "1",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#C9B99B",
+            "used_m": "24.81",
+            "used_g": "74.60",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        }
+      },
+      {
+        "plate_index": 6,
+        "color_name": "Dark Brown",
+        "color_hex": "#4E3629",
+        "expected_filament_id": 2,
+        "prediction_sec": 20482,
+        "baseline_04mm_sec": 22732,
+        "delta_vs_04mm_sec": -2250,
+        "delta_vs_04mm_pct": -9.9,
+        "weight_g": 127.96,
+        "layer_count": 322,
+        "layer_height_counts": {
+          "0.20": 104,
+          "0.30": 218
+        },
+        "max_extrude_m204_above_l1": 1499.0,
+        "max_travel_m204_above_l1": 4500.0,
+        "max_q_vol_mm3s": 14.424,
+        "spiral_zhop_count": 13616,
+        "spiral_zhop_median_mm": 0.4,
+        "normal_zhop_count": 324,
+        "mid_print_toolchanges": 0,
+        "exec_temp_cmds": [
+          "M104 S0",
+          "M104 S140",
+          "M104 S170",
+          "M104 S250",
+          "M109 S140",
+          "M109 S170",
+          "M109 S200",
+          "M109 S25 H140",
+          "M109 S250",
+          "M109 S270 H300",
+          "M140 S0",
+          "M140 S75",
+          "M140 S80",
+          "M190 S80"
+        ],
+        "sacrificial_film_hits": [],
+        "objects": [
+          "Rod1_Bottom",
+          "Rod2_Bottom",
+          "Rod3_Bottom",
+          "Rod1_Middle",
+          "Rod2_Middle",
+          "Rod3_Middle",
+          "Rod1_Top",
+          "Rod2_Top",
+          "Rod3_Top",
+          "P07_limit_knob"
+        ],
+        "filaments": [
+          {
+            "id": "2",
+            "tray_info_idx": "GFG00",
+            "type": "PETG",
+            "color": "#4E3629",
+            "used_m": "42.56",
+            "used_g": "127.96",
+            "group_id": "0",
+            "nozzle_diameter": "0.60",
+            "volume_type": "Standard",
+            "used_for_object": "true",
+            "used_for_support": "false",
+            "directly_used": "true",
+            "total_load_time": "25.00",
+            "total_unload_time": "0.00"
+          }
+        ],
+        "gcode_checks": {
+          "nozzle_diameter": "0.6",
+          "wall_loops": "2",
+          "sparse_infill_density": "12%",
+          "sparse_infill_pattern": "gyroid",
+          "wall_generator": "arachne",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "brim_width": "5",
+          "curr_bed_type": "Textured PEI Plate",
+          "filament_type": "PETG;PETG",
+          "filament_colour": "#C9B99B;#4E3629",
+          "nozzle_temperature": "250,250",
+          "textured_plate_temp": "75,75",
+          "filament_max_volumetric_speed": "15,15",
+          "overhang_fan_speed": "100,100",
+          "fan_min_speed": "30,30",
+          "fan_max_speed": "50,50",
+          "override_process_overhang_speed": "0,0",
+          "max_travel_detour_distance": "20",
+          "default_acceleration": "3500",
+          "outer_wall_acceleration": "2500",
+          "inner_wall_acceleration": "3500",
+          "top_surface_acceleration": "2000",
+          "travel_acceleration": "4500",
+          "z_hop": "0.4,0.4",
+          "z_hop_types": "Spiral Lift,Spiral Lift",
+          "filament_z_hop": "0.4,0.4",
+          "filament_z_hop_types": "Spiral Lift,Spiral Lift"
+        },
+        "p07_t18_spline_check": {
+          "sample_z_mm": 10.1,
+          "shaft_center_xy_mm": [
+            205.0,
+            129.9
+          ],
+          "outer_wall_segment_count": 45,
+          "clean_quadrant_teeth_detected": 12,
+          "detected_tooth_tip_angles_deg": [
+            29.99,
+            50.0,
+            70.0,
+            110.0,
+            130.0,
+            150.01,
+            209.99,
+            230.0,
+            251.55,
+            290.0,
+            310.0,
+            330.01
+          ],
+          "arachne_line_width_mm_range": [
+            0.54,
+            0.544
+          ],
+          "r_center_mm_range": [
+            3.163,
+            3.353
+          ],
+          "r_inner_surface_mm_range": [
+            2.891,
+            3.083
+          ],
+          "measured_tooth_depth_mm": 0.191,
+          "cad_nominal_tooth_depth_mm": 0.2,
+          "cad_nominal_r_tip_valley_mm": [
+            2.84,
+            3.04
+          ],
+          "pot_shaft_r_tip_valley_mm": [
+            2.98,
+            2.72
+          ],
+          "resolved": true
+        }
+      }
+    ]
+  }
+}
