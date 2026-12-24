@@ -911,11 +911,11 @@ def run_composite_pipeline(preview_only: bool = False, only_anim: Optional[str] 
 
         CALLOUTS = {
             "p05_p07":     ("P05 + P07",            "旋扣顶盖 · 85% 机械限位旋钮"),
-            "p04_hub":     ("P04  /  8 OUTER EARS", "r=119.3 无掐喉直壁 · OD86 吊座"),
+            "p04_hub":     ("P04  /  8 OUTER EARS", "电机吊座 + 出风格栅 (4墙15%)"),
             "fan":         ("FLH175P-A2",           "Ø176 后倾离心叶轮 (24V 72W)"),
-            "p02_body":    ("P02 MONOLITH (0.68kg)", "拱形减重 + 一体护栅 + 15 导叶"),
-            "p06_sleeves": ("P06 ×3  /  243.42mm",  "硬限位柱套 · A1 推荐两段式"),
-            "p01_filter":  ("P01 + MCR-FLG",        "紫芯 · 三叶蛛形防翘边实底底座"),
+            "p02_body":    ("P02 BODY + GUARD (660g)", "拱形减重 + 一体护栅 + 15 导叶"),
+            "p06_sleeves": ("P06 ×3  /  243.42mm",  "硬限位柱套 · A1 推荐三段短管 (≤86mm)"),
+            "p01_filter":  ("P01 + MCR-FLG",        "米家紫芯 · 三叶防翘边实底底座"),
         }
         stage_colors = {"ASSEMBLED": INK_DARK, "EXPLODING": BRAUN_AMBER, "6-PART STACK": BRAUN_AMBER, "REASSEMBLING": INK_DARK}
 
@@ -945,7 +945,7 @@ def run_composite_pipeline(preview_only: bool = False, only_anim: Optional[str] 
                 "OPEN-COMPACT-500  /  v6.0.0",
                 "6-PART MODULAR ARCHITECTURE · 0 INSERTS · 12x M4x16 ONLY",
                 stage, stage_colors.get(stage, INK_DARK), f / max(1, meta["total_frames"] - 1),
-                "Ø245-250 × 593 mm · 4 PETG PLATES ON BAMBU A1",
+                "Ø245-250 × 593 mm · 6 ANTI-WOBBLE PETG PLATES (1.87 kg)",
                 f"EXPLODE {int(round(fm['explode']*100)):3d}%  |  {f+1:02d}/{meta['total_frames']:02d}",
                 fonts,
             )
@@ -988,7 +988,7 @@ def run_composite_pipeline(preview_only: bool = False, only_anim: Optional[str] 
             _draw_header_and_progress(
                 draw, S,
                 "TOOL-FREE HARD-STOP FILTER SWAP",
-                "OPTION A: 3× Ø24 KNURLED NUTS + P06 SLEEVES (CAT-PROOF)",
+                "3× M6 TIE-RODS + Ø20-24 THUMB NUTS + P06 SLEEVES (CAT-PROOF)",
                 fm["stage_badge"], cmap.get(fm["stage_color"], INK_DARK), f / max(1, meta["total_frames"] - 1),
                 fm["sub_note"],
                 f"HEAD Z +{fm['head_dz']:5.1f}mm  |  {f+1:02d}/{meta['total_frames']:02d}",
@@ -1000,7 +1000,7 @@ def run_composite_pipeline(preview_only: bool = False, only_anim: Optional[str] 
                 nx, ny = fm["nut_px"]
                 _draw_callout_leader(
                     draw, S, nx, ny, clamp(ny - 18.0, 140.0, 480.0), "left",
-                    "Ø24 KNURLED NUT ×3", "32mm 侧窗手拧免工具松开",
+                    "M6 THUMB NUT ×3", "32mm 侧窗免工具手拧松开",
                     fm["nut_alpha"], fonts, BRAUN_RED, min(286.0, bx0 - 44.0),
                 )
             if fm["guard_alpha"] > 0.02:

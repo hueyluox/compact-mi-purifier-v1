@@ -5,7 +5,7 @@ This repository uses a **dual-licensing model** to cleanly separate executable s
 | Scope | Covered Paths | License |
 |---|---|---|
 | **Software, Scripts, Simulations & Firmware** | `firmware/`, `sim/*.py`, `cad/*.py`, `electrical/*.py`, and all other source code / automation scripts | **MIT License** |
-| **Hardware CAD / STL, Schematics, Visuals & Documentation** | `stl/`, `cad/*.blend`, `electrical/*.kicad_*`, `electrical/*.pdf`, `electrical/*.svg`, `electrical/*.png`, `renders/`, `config/params.json`, `bom/`, `docs/`, `sim/*.json`, `sim/charts/`, and all `*.md` documentation | **CC BY-SA 4.0** |
+| **Hardware CAD / STL / 3MF, Schematics, Visuals & Documentation** | `stl/`, `3mf/`, `cad/*.blend`, `electrical/*.kicad_*`, `electrical/*.pdf`, `electrical/*.svg`, `electrical/*.png`, `renders/`, `config/params.json`, `bom/`, `docs/`, `sim/*.json`, `sim/charts/`, and all `*.md` documentation | **CC BY-SA 4.0** |
 
 ---
 
@@ -35,7 +35,7 @@ SOFTWARE.
 
 ## Part 2 — Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 
-**Applies to**: All 3D CAD assemblies and STL meshes (`stl/`, `cad/*.blend`), KiCad schematics and exports (`electrical/*.kicad_*`, `*.pdf`, `*.svg`, `*.png`), parametric geometry & hardware specifications (`config/params.json`, `bom/`), simulation datasets and renders (`renders/`, `sim/charts/`, `sim/*.json`), and all technical documentation (`docs/`, `*.md`).
+**Applies to**: All 3D CAD assemblies, STL meshes, and 3MF print projects (`stl/`, `3mf/`, `cad/*.blend`), KiCad schematics and exports (`electrical/*.kicad_*`, `*.pdf`, `*.svg`, `*.png`), parametric geometry & hardware specifications (`config/params.json`, `bom/`), simulation datasets and renders (`renders/`, `sim/charts/`, `sim/*.json`), and all technical documentation (`docs/`, `*.md`).
 
 You are free to:
 - **Share** — copy and redistribute the material in any medium or format for any purpose, even commercially.
@@ -56,9 +56,9 @@ Full legal code: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
 本项目涉及 **24 V DC / 3 A（72 W，峰值浪涌 > 45 V）直流电力系统**、**最高 3900 RPM 的高速旋转离心叶轮** 及 **FDM 3D 打印热塑性聚合物承力构件（PETG）**。所有图纸、仿真数据与固件均按工程研究与开源 DIY 交流目的“按现状（AS-IS）”提供，不构成任何商业安规认证（如 3C / CE / UL）。
 
 任何复刻、组装或二次改造者必须自行承担全部机械与电气安全责任，并在通电及日常使用前严格执行本项目文档中的基础安全防线：
-1. **电气过流与浪涌保护**：主输入端必须串接 `IEC 60127-2 T4A` 慢断保险丝并使用 `18AWG` 一体注塑 5A 电源接口；二期全功率链元件耐压须 `≥ 50 V`（`60 V` 肖特基 `SB360/SR360/SS36` + `SMBJ28A` + `470 µF / 50 V` 母线电容）；带电前必用万用表逐项核验极性、P-MOS 隔离与 `INA226` 分流端接法；USB 烧录前必须断开 24 V / 5 V 外部供电。
-2. **机械防护与旋转停机**：底部进风口必须安装 `Ø130 mm` 304 不锈钢防手指网片（或备用 `P02b` 11 辐条护栅）；风机吊装必须严格核查盲孔深度并使用 `M4×10` 螺丝（严禁 `M4×12` 顶穿绕组）；关机后须等待叶轮完全静止（至少 15 秒）方可拆卸机头换芯。
-3. **结构模态安全上限**：在完整装机（含 `P05a/P05b` 电控仓及全部内部模块）并通过 `phyphox` 敲击实测确认 `P04` 一阶模态 $f_1 \ge 162.5\text{ Hz}$ 之前，严禁解除 `≤ 85% / ≤ 3350 RPM` 默认限速。
+1. **电气过流与断电保护**：一期必须采用通过 3C 认证且带短路打嗝保护的 24 V 电源适配器、`≥ 0.75 mm² (18AWG)` 一体注塑全铜 DC5525 线（勿用拧螺丝 DC 转接头）以及 AC 侧物理开关/米家智能插座做整机总断电；接风机前须用万用表核验极性与调速板 `MOTOR±` 恒定 24 V 输出（防斩波调速器烧毁无刷驱动板）；如改做二期 ESP32 方案，功率链元件耐压须 `≥ 50 V`（`60 V` 肖特基 + `SMBJ28A` + `470 µF / 50 V` 电容），USB 烧录前必须断开 24 V / 5 V 外部供电。
+2. **机械防护与旋转停机**：底部进风口必须完整打印并保留 `P02` 一体 11 辐条 9 环防手指护栅（最大净缝 `4.65 mm`）；风机吊装须核查电机盲孔限深 `6.0 mm` 并配合 `P04` 10.2 mm 电机板使用 `M4×16` 十字三组合螺丝（带垫旋入 `4.0 mm`，漏垫仅 `5.8 mm < 6.0 mm`）；断电后须等待叶轮完全静止（至少 15 秒）方可拆卸机头换芯。
+3. **结构模态安全上限**：`P04` 必须保持 4 圈墙 + 15% Gyroid 填充；在完整装机（含 `P05` 顶盖及内部调速模块）并通过 `phyphox` 敲击实测确认 `P04` 一阶模态 $f_1 \ge 162.5\text{ Hz}$ 之前，不得掰断 `P05` 的 `85% / ≤ 3350 RPM` 机械限位柱或解除软件限速。
 
 **English Notice**:
 This open-hardware design involves **24 V DC / 3 A (72 W) power electronics**, a **high-speed rotating centrifugal impeller (up to 3900 RPM)**, and **3D-printed thermoplastic structural components (PETG)**. All files are provided **"AS IS"** without warranty of any kind and do **not** carry commercial safety certification (CCC / CE / UL). Builders and modifiers are solely responsible for electrical wiring verification, finger-guard installation, fastener torque/depth compliance, modal bench verification prior to unlocking speeds above `3350 RPM`, and adherence to local electrical and mechanical safety regulations.

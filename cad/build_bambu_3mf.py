@@ -1030,8 +1030,9 @@ def main():
                     ("brim_type", "no_brim"),
                 ]:
                     assert p04_meta.get(req_k) == req_v, f"P04 lock broken for {req_k}: got {p04_meta.get(req_k)!r}"
-            # Privacy check: zero local user path leaks in clean .3mf
-            assert b"/Users/oscar" not in final_3mf.read_bytes(), f"Privacy leak detected in {final_3mf}"
+            # Privacy check: zero local user home path leaks in clean .3mf
+            home_bytes = str(pathlib.Path.home()).encode("utf-8")
+            assert home_bytes not in final_3mf.read_bytes(), f"Privacy leak detected in {final_3mf}"
             print(f"[{h_key}] Wrote clean verified project 3MF -> {final_3mf} ({final_3mf.stat().st_size/1024/1024:.2f} MB)")
 
             # Step 3: Round-trip re-verify the final clean .3mf slices cleanly on all 6 plates with ZERO extra flags!
@@ -1082,7 +1083,7 @@ def main():
 
     rpt_path = out_dir / "bambu_3mf_slice_report.json"
     rpt_text = json.dumps(summary_all, indent=2, ensure_ascii=False) + "\n"
-    assert "/Users/oscar" not in rpt_text, "Privacy leak detected in slice report!"
+    assert str(pathlib.Path.home()) not in rpt_text, "Privacy leak detected in slice report!"
     rpt_path.write_text(rpt_text, encoding="utf-8")
     print(f"Saved official BambuStudio slice verification report -> {rpt_path}")
 

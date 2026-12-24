@@ -543,24 +543,25 @@ def _add_a1_plate_mesh(cx: float, cy: float, label: str, mat_bed, mat_border, ma
 
 def render_a1_print_plates(blend_path: str, d: dict, out_path: str):
     """
-    拓竹 A1 (256×256 mm) v6.0.0 四盘全免支撑 PETG 摆盘示意图（2×2 整齐布局，零 TPU 盘！）：
-      - Plate 1 (左上): P01_base 三叶蛛形防翘边底座 (~0.19-0.22 kg)
-      - Plate 2 (右上): P02_body_guard_vanes 拱形轻量化一体壳+护栅+导叶 (~0.68-0.84 kg)
-      - Plate 3 (左下): P04_hub_grille 倒放格栅贴床 (锁定 4 墙 + 15%，~0.92 kg)
-      - Plate 4 (右下): P05_pod_lid + P07_limit_knob + 3×P06_rod_sleeve_split_pair + P00_fit_test_coupons (~0.20 kg)
+    拓竹 A1 (256×256 mm) v6.0.0 官方 6 盘全免支撑防倒 PETG 摆盘示意图（3×2 整齐布局，与正式 .3mf 1:1 一致）：
+      - Plate 1 (左上): P00_fit_test_coupons 四合一公差试块 (20g / 51m)
+      - Plate 2 (中上): P01_base 三叶蛛形防翘边底座 (180g / 5h08m)
+      - Plate 3 (右上): P02_body_guard_vanes 拱形减重一体壳+护栅+导叶 (660g / 18h29m)
+      - Plate 4 (左下): P04_hub_grille 倒放格栅贴床，锁定 4 墙 15% (848g / 25h00m)
+      - Plate 5 (中下): P05_pod_lid + P07_limit_knob 矮件独立稳打盘 (85g / 2h43m)
+      - Plate 6 (右下): 9× P06 三段短柱套 (<=86.14mm) 3×3 融合 10mm 大底裙防晃盘 (95g / 6h18m)
     """
     bpy.ops.wm.open_mainfile(filepath=blend_path)
     upgrade_scene_materials()
-    configure_render_engine(1800, 1440, samples=44)
+    configure_render_engine(1920, 1280, samples=44)
 
     canonical = [
+        "P00_fit_test_coupons",
         "P01_base",
         "P02_body_guard_vanes",
         "P04_hub_grille",
         "P05_pod_lid",
-        "P06_rod_sleeve_split_pair",
         "P07_limit_knob",
-        "P00_fit_test_coupons",
     ]
     for o in list(bpy.data.objects):
         if o.type == "MESH" and o.name not in canonical:
@@ -579,15 +580,52 @@ def render_a1_print_plates(blend_path: str, d: dict, out_path: str):
         o.data.update()
         o.matrix_world = Matrix.Identity(4)
 
-    setup_studio_lighting_and_backdrop(floor_z=-4.5, scale=2.2)
+    # 导入真实的 3 段防晃短柱套 STL (stl/P06_3seg_short_A1/) 组成 Plate 6 的 3×3 矩阵
+    import struct as _struct
 
-    xs_col = [-175.0, 175.0]
-    ys_row = [180.0, -180.0]
+    def _import_binary_stl(stl_path: str, obj_name: str, mat) -> bpy.types.Object:
+        bm_s = bmesh.new()
+        with open(stl_path, "rb") as f:
+            f.read(80)
+            n_tri = _struct.unpack("<I", f.read(4))[0]
+            for _ in range(n_tri):
+                data = _struct.unpack("<12fH", f.read(50))
+                v1 = bm_s.verts.new(data[3:6])
+                v2 = bm_s.verts.new(data[6:9])
+                v3 = bm_s.verts.new(data[9:12])
+                try:
+                    bm_s.faces.new((v1, v2, v3))
+                except ValueError:
+                    pass
+        bmesh.ops.remove_doubles(bm_s, verts=bm_s.verts[:], dist=1e-4)
+        bmesh.ops.recalc_face_normals(bm_s, faces=bm_s.faces[:])
+        # 居中 XY 并把 Z_min 落到 0
+        xs = [v.co.x for v in bm_s.verts]
+        ys = [v.co.y for v in bm_s.verts]
+        zs = [v.co.z for v in bm_s.verts]
+        cx0, cy0, z0 = 0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys)), min(zs)
+        for v in bm_s.verts:
+            v.co.x -= cx0
+            v.co.y -= cy0
+            v.co.z -= z0
+        obj_s = bm_to_object(bm_s, obj_name)
+        obj_s.data.materials.append(mat)
+        return obj_s
+
+    mat_p06_amber = make_studio_material("R_P06_3Seg_Amber", (0.85, 0.58, 0.24, 1.0), roughness=0.38)
+    mat_brim_pad = make_studio_material("R_P06_FusedBrim", (0.76, 0.52, 0.22, 1.0), roughness=0.45)
+
+    setup_studio_lighting_and_backdrop(floor_z=-4.5, scale=2.8)
+
+    xs_col = [-335.0, 0.0, 335.0]
+    ys_row = [185.0, -185.0]
     plates = [
-        (xs_col[0], ys_row[0], "Plate 1: P01 Spider Base (~0.19-0.22kg)"),
-        (xs_col[1], ys_row[0], "Plate 2: P02 Body+Guard+Vanes (~0.68-0.84kg)"),
-        (xs_col[0], ys_row[1], "Plate 3: P04 Hub+Grille 4w (~0.92kg)"),
-        (xs_col[1], ys_row[1], "Plate 4: P05 + P07 + 3xP06_split + P00 (~0.20kg)"),
+        (xs_col[0], ys_row[0], "P1: P00 Fit Test (20g / 51m)"),
+        (xs_col[1], ys_row[0], "P2: P01 Base (180g / 5h08m)"),
+        (xs_col[2], ys_row[0], "P3: P02 Body+Guard (660g / 18h29m)"),
+        (xs_col[0], ys_row[1], "P4: P04 Hub 4w/15% (848g / 25h00m)"),
+        (xs_col[1], ys_row[1], "P5: P05 + P07 (85g / 2h43m)"),
+        (xs_col[2], ys_row[1], "P6: 9x P06 <=86mm (95g / 6h18m)"),
     ]
     mat_bed = make_studio_material("R_A1_PEI_Bed", (0.14, 0.14, 0.15, 1.0), metallic=0.22, roughness=0.52)
     mat_border = make_studio_material("R_A1_Border_Gold", (0.88, 0.64, 0.16, 1.0), metallic=0.35, roughness=0.32)
@@ -595,27 +633,39 @@ def render_a1_print_plates(blend_path: str, d: dict, out_path: str):
     for cx, cy, label in plates:
         _add_a1_plate_mesh(cx, cy, label, mat_bed, mat_border, mat_safe)
 
-    bpy.data.objects["P01_base"].location = (xs_col[0], ys_row[0], 0.0)
-    bpy.data.objects["P02_body_guard_vanes"].location = (xs_col[1], ys_row[0], 0.0)
+    bpy.data.objects["P00_fit_test_coupons"].location = (xs_col[0], ys_row[0], 0.0)
+    bpy.data.objects["P01_base"].location = (xs_col[1], ys_row[0], 0.0)
+    bpy.data.objects["P02_body_guard_vanes"].location = (xs_col[2], ys_row[0], 0.0)
     bpy.data.objects["P04_hub_grille"].location = (xs_col[0], ys_row[1], 0.0)
 
-    c4x, c4y = xs_col[1], ys_row[1]
-    bpy.data.objects["P05_pod_lid"].location = (c4x - 52.0, c4y + 48.0, 0.0)
-    bpy.data.objects["P07_limit_knob"].location = (c4x + 54.0, c4y + 62.0, 0.0)
-    bpy.data.objects["P00_fit_test_coupons"].location = (c4x - 42.0, c4y - 62.0, 0.0)
+    c5x, c5y = xs_col[1], ys_row[1]
+    bpy.data.objects["P05_pod_lid"].location = (c5x - 36.0, c5y + 10.0, 0.0)
+    bpy.data.objects["P07_limit_knob"].location = (c5x + 62.0, c5y - 8.0, 0.0)
 
-    # 3× P06_rod_sleeve_split_pair（A1 移动床默认推荐两段式，单段高 126.7 mm 稳打不倒件）
-    p06_src = bpy.data.objects["P06_rod_sleeve_split_pair"]
-    p06_src.location = (c4x + 58.0, c4y - 78.0, 0.0)
-    for k, (ox, oy) in enumerate(((58.0, -46.0), (58.0, -14.0)), start=2):
-        dup = p06_src.copy()
-        dup.data = p06_src.data
-        dup.name = f"P06_split_pair_plate_{k}"
-        bpy.context.scene.collection.objects.link(dup)
-        dup.location = (c4x + ox, c4y + oy, 0.0)
+    # Plate 6: 3×3 融合 10mm 大底裙 + 9 根 <=86.14mm 三段短柱套
+    c6x, c6y = xs_col[2], ys_row[1]
+    brim_pad = bm_to_object(make_box(c6x - 45.0, c6x + 45.0, c6y - 45.0, c6y + 45.0, 0.0, 0.35), "P06_Fused_Brim_Pad")
+    brim_pad.data.materials.append(mat_brim_pad)
+
+    seg_dir = PROJECT_ROOT / "stl" / "P06_3seg_short_A1"
+    seg_templates = {
+        "bottom": _import_binary_stl(str(seg_dir / "P06_3seg_bottom.stl"), "P06_3seg_bottom_0", mat_p06_amber),
+        "middle": _import_binary_stl(str(seg_dir / "P06_3seg_middle.stl"), "P06_3seg_middle_0", mat_p06_amber),
+        "top": _import_binary_stl(str(seg_dir / "P06_3seg_top.stl"), "P06_3seg_top_0", mat_p06_amber),
+    }
+    row_keys = [("bottom", -27.0), ("middle", 0.0), ("top", 27.0)]
+    for key, oy in row_keys:
+        src = seg_templates[key]
+        src.location = (c6x - 27.0, c6y + oy, 0.2)
+        for idx, ox in enumerate((0.0, 27.0), start=1):
+            dup = src.copy()
+            dup.data = src.data
+            dup.name = f"P06_3seg_{key}_{idx}"
+            bpy.context.scene.collection.objects.link(dup)
+            dup.location = (c6x + ox, c6y + oy, 0.2)
 
     targets = [o for o in bpy.data.objects if o.type in ("MESH", "FONT") and not o.name.startswith("STUDIO_Floor")]
-    setup_auto_camera(targets, azim_deg=-90.0, elev_deg=52.0, lens_mm=50.0, fill_ratio=0.88)
+    setup_auto_camera(targets, azim_deg=-90.0, elev_deg=54.0, lens_mm=52.0, fill_ratio=0.90)
     bpy.context.scene.render.filepath = out_path
     bpy.ops.render.render(write_still=True)
     print(f"  [RENDER 4/4] {out_path}")
@@ -631,6 +681,7 @@ def main(argv: List[str]):
     parser.add_argument("--blend", default=str(PROJECT_ROOT / "cad" / "purifier_assembly.blend"))
     parser.add_argument("--out-dir", default=str(PROJECT_ROOT / "renders"))
     parser.add_argument("--copy-to", default=None)
+    parser.add_argument("--only", choices=("all", "iso", "cutaway", "exploded", "plates"), default="all")
     args = parser.parse_args(argv)
 
     params, _ = load_params(args.params)
@@ -638,12 +689,14 @@ def main(argv: List[str]):
     os.makedirs(args.out_dir, exist_ok=True)
 
     outputs = [
-        ("assembly_iso.png", render_assembly_iso),
-        ("cutaway_airflow.png", render_cutaway_airflow),
-        ("exploded_view.png", render_exploded_view),
-        ("a1_print_plates.png", render_a1_print_plates),
+        ("iso", "assembly_iso.png", render_assembly_iso),
+        ("cutaway", "cutaway_airflow.png", render_cutaway_airflow),
+        ("exploded", "exploded_view.png", render_exploded_view),
+        ("plates", "a1_print_plates.png", render_a1_print_plates),
     ]
-    for fname, fn in outputs:
+    for key, fname, fn in outputs:
+        if args.only != "all" and args.only != key:
+            continue
         out_path = os.path.join(args.out_dir, fname)
         fn(args.blend, d, out_path)
         strip_png_text_metadata(out_path)
@@ -652,7 +705,7 @@ def main(argv: List[str]):
             os.makedirs(args.copy_to, exist_ok=True)
             shutil.copy2(out_path, os.path.join(args.copy_to, fname))
 
-    print("[render_views v6.0] All 4 engineering renders completed successfully.")
+    print(f"[render_views v6.0] Completed ({args.only}) successfully.")
 
 
 if __name__ == "__main__":

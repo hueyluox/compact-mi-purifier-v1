@@ -1,4 +1,4 @@
-> ⚠️ **【历史阶段 2 蓝图归档】** 本文为项目早期阶段 2 架构方案，已由实测验证后的 **v5.2.0** 全面演进取代；现行交付请以根目录 [README.md](../README.md) 与 [config/params.json](../config/params.json) 为准。
+> **【历史阶段 2 蓝图归档】** 本文为项目早期设计过程档案，已由实测验证后的 **v6.0.0** 全面取代；现行打印件、6 盘 `.3mf` 与采购清单请以根目录 [README.md](../README.md) 与 [config/params.json](../config/params.json) 为准。
 
 # 阶段 2 收敛：唯一主推工程蓝图（Opus 5.5 定案原稿存档）
 

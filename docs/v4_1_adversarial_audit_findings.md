@@ -1,4 +1,6 @@
-# v4.1 独立对抗式四路复审汇总（全盘暂停打印与下单）
+> **【历史审计归档（v4.1）】** 本文记录的是早期 v4.1 阶段的独立审计问题清单，文中全部问题已在现行 **v6.0.0**（6 种 8 件零热熔螺母方案）中根治并重新验证。最新正式版请看根目录 [README.md](../README.md)。
+
+# v4.1 独立对抗式四路复审汇总（历史归档）
 
 - **审计对象**：`compact-mi-purifier-v1` v4.1（`config/params.json` SHA-256 `9b5b252d0e39b7dccf90941d8b449ad63182e80317da9b35e46d62a4f2d51cee`）
 - **审计方**：`Opus 5.5`（独立读盘）+ Swarm 3 路只读独立审计员（`audit-aero-modal`、`audit-cad-safety`、`audit-ee-firmware`）
