@@ -111,13 +111,14 @@
 >   - 经典米家紫芯（293 mm）：[`3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf)
 >   - 米家 4 Lite 滤芯（310 mm）：[`3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf)
 >   - 独立防晃三段柱套单盘：[`3mf/compact-mi-purifier-v6.0.0-P06-3seg-A1-JAYO.3mf`](3mf/compact-mi-purifier-v6.0.0-P06-3seg-A1-JAYO.3mf)
-> - **0.6 mm 硬化钢喷嘴（拓竹官方 `Bambu PETG Basic` 双色单盘免 AMS、防错层降加速度版）**：
->   - 经典米家紫芯（293 mm，核心 5 盘 1,906 g / 53h 11m）：[`3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h293.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h293.3mf)
->   - 米家 4 Lite 滤芯（310 mm，核心 5 盘 1,915 g / 53h 27m）：[`3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h310.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h310.3mf)
+> - **0.6 mm 硬化钢喷嘴（拓竹官方 `Bambu PETG Basic` 双色单盘免 AMS、防翘边防错层 + 瘦身 P04 版）**：
+>   - 经典米家紫芯（293 mm，核心 5 盘 1,863 g / 53h 03m）：[`3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h293.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h293.3mf)
+>   - 米家 4 Lite 滤芯（310 mm，核心 5 盘 1,871 g / 53h 18m）：[`3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h310.3mf`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h310.3mf)
+>   - 独立单盘瘦身 `P04` 吊座（h293/h310 通用，含内嵌可手拧中心支撑柱，807 g / 21h 04m，100% 兼容旧版 P02/P05）：[`3mf/compact-mi-purifier-v6.0.0-P04-slim-A1-06mm-PETG-Basic.3mf`](3mf/compact-mi-purifier-v6.0.0-P04-slim-A1-06mm-PETG-Basic.3mf)
 
 以上 `.3mf` 均经官方 `Bambu Studio v02.09.02.65` 逐盘实切与 G-code 逐层核对（见 [`3mf/bambu_3mf_slice_report.json`](3mf/bambu_3mf_slice_report.json) 与 [`3mf/bambu_3mf_06mm_slice_report.json`](3mf/bambu_3mf_06mm_slice_report.json)）。0.4 mm 版内置完整 A1 官方启停模板、`250℃` 喷嘴、`80℃→75℃` 纹理热床、`14 mm³/s` 流量（实切峰值 `13.74 mm³/s`，匹配 JAYO 高速 PETG `240–255℃ / 100–300 mm/s` 区间）及高度范围自动变速；用拓竹官方 `Bambu PETG HF` 也可直接在左侧切换耗材，6 盘布局、变层高和 `P04` 4 墙锁死都会自动保留。
 
-**0.6 mm 硬化钢双色版补充说明**：内置深米色（盘 1/3/4/5，核心 3 盘 `1,573 g`，两卷 1 kg 料零中途换料：卷 1 单打盘 4 `851 g`，卷 2 打盘 3+盘 5+可选盘 1 `742 g`）与深棕色（盘 2/6，`333 g`，一卷搞定）单盘单色排盘，无需 AMS；自带 `0.4 mm` 螺旋 Z-hop、降加速度防错层（`3500 / 2500 / 4500 mm/s²`，盘 6 挤出 `≤ 1500 mm/s²`）、`0.30 / 0.24 / 0.20 mm` 相位对齐变层高（全机 23 处 0.20 mm 工艺膜全命中）与 `P04` 锁定 3 墙（`1.86 mm` / 15% Gyroid / 5 顶底）。装好 0.6 mm 硬化钢热端后，记得在 A1 屏幕喷嘴设置里选「0.6 mm 硬化钢」再以 100% 标准速度直打。
+**0.6 mm 硬化钢双色版补充说明**：内置深米色（盘 1/3/4/5，核心 3 盘 `1,530 g`，两卷 1 kg 料零中途换料：卷 1 单打盘 4 瘦身 `P04` `807 g`，卷 2 打盘 3+盘 5+可选盘 1 `743 g`）与深棕色（盘 2/6，`333 g`，一卷搞定）单盘单色排盘，无需 AMS；自带 `245℃` 抗拉丝喷嘴、`0.6 mm` 螺旋 Z-hop、10% 悬垂阈值触发 100% 满速吹风冷却、顶部渐进减速防错层（`3500 → 1500 mm/s²`，盘 6 挤出 `≤ 1500 mm/s²`）、`0.30 / 0.24 / 0.20 mm` 相位对齐变层高，以及经细网格 3D C3D10 有限元复核的瘦身版 `P04_slim`（`f1_worst = 153.1 Hz ≥ 150 Hz`，9 道同心环减薄至 `8 mm` 降阻且保留 `5.8 mm` 防手指间距，删去电机板上方 20.7 mm 内凹 44° 悬垂死肉，改用 `0.20 mm` 防粘缝内嵌可手拧中心支撑柱，切片若提示“悬浮悬臂”直接忽略即可）。装好 0.6 mm 硬化钢热端后，记得在 A1 屏幕喷嘴设置里选「0.6 mm 硬化钢」再以 100% 标准速度直打。
 
 ![拓竹 A1 官方 6 盘防倒排盘图](renders/a1_print_plates.png)
 
@@ -212,7 +213,7 @@ $$\Delta P_{\text{filter}}(Q) = aQ + bQ^2, \qquad a = 0.15\;\text{Pa}/(\text{m}^
 
 | 路径 | 内容 |
 |---|---|
-| [`3mf/`](3mf/) | 拓竹 Bambu Studio 官方实切验收的 6 盘 PETG `.3mf`（0.4 mm 版：[`h293`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf) / [`h310`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf) / [`独立 P06 三段短柱`](3mf/compact-mi-purifier-v6.0.0-P06-3seg-A1-JAYO.3mf)；0.6 mm 硬化钢双色防错层版：[`h293`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h293.3mf) / [`h310`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h310.3mf)）与切片验收报告（[`0.4mm`](3mf/bambu_3mf_slice_report.json) / [`0.6mm`](3mf/bambu_3mf_06mm_slice_report.json)） |
+| [`3mf/`](3mf/) | 拓竹 Bambu Studio 官方实切验收的 6 盘 PETG `.3mf`（0.4 mm 版：[`h293`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h293.3mf) / [`h310`](3mf/compact-mi-purifier-v6.0.0-A1-PETG-h310.3mf) / [`独立 P06 三段短柱`](3mf/compact-mi-purifier-v6.0.0-P06-3seg-A1-JAYO.3mf)；0.6 mm 硬化钢双色防错层版：[`h293`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h293.3mf) / [`h310`](3mf/compact-mi-purifier-v6.0.0-A1-06mm-PETG-Basic-h310.3mf) / [`单盘瘦身 P04`](3mf/compact-mi-purifier-v6.0.0-P04-slim-A1-06mm-PETG-Basic.3mf)）与切片验收报告（[`0.4mm`](3mf/bambu_3mf_slice_report.json) / [`0.6mm`](3mf/bambu_3mf_06mm_slice_report.json)） |
 | [`stl/h293/`](stl/h293/) · [`stl/h310/`](stl/h310/) · [`stl/P06_3seg_short_A1/`](stl/P06_3seg_short_A1/) | 双高度免支撑二进制 STL（`h293`/`h310` 16/16 闭流形零自交）+ 拓竹 A1 专用三段防晃短柱套 3 件 STL |
 | [`config/params.json`](config/params.json) | 唯一参数单源（`v6.0.0`，SHA-256 `5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40`） |
 | [`bom/bom.md`](bom/bom.md) · [`bom/bom.csv`](bom/bom.csv) | 5 包裹物料采购清单、实单防买错规格、卖家 7 问与二期拓展附录 |

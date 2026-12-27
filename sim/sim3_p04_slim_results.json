@@ -1,0 +1,229 @@
+{
+  "schema_version": "6.0.0",
+  "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+  "p04_slim_stl_sha256": "6c7cb4249772d7bf9f3b5af829454e0214e2dc975267947973b3e6515579e29b",
+  "slim_spec": {
+    "grille_depth_mm": 8.0,
+    "spoke_depth_mm": 25.0,
+    "dc_spoke_depth_mm": 25.0,
+    "spoke_max_w_mm": 4.0,
+    "spoke_te_w_mm": 2.2,
+    "upper_shell_r_in_mm": 119.3,
+    "fairing_wall_h_mm": 4.2,
+    "hub_r_in_mm": 37.5,
+    "motor_root_fillet_mm": 2.5,
+    "inner_rib_t_mm": 4.0,
+    "lower_gusset_t_mm": 4.0,
+    "strut_max_w_mm": 4.4,
+    "strut_te_w_mm": 3.0
+  },
+  "volume_summary": {
+    "orig_p04_cm3": 892.34,
+    "slim_p04_cm3": 772.09,
+    "saved_cm3": 120.25,
+    "saved_pct": 13.5
+  },
+  "base_mesh": {
+    "n_nodes": 68169,
+    "n_tets": 33395,
+    "fem_vol_cm3": 751.42,
+    "fem_vs_stl_vol_diff_pct": 2.68,
+    "petg_worst_with_pod": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 68169,
+      "n_free_dofs": 200955,
+      "max_rel_res6": 6.21e-12,
+      "elapsed_s": 2.16,
+      "freqs_hz": [
+        155.06,
+        167.74,
+        171.36,
+        296.6,
+        385.73,
+        444.14
+      ],
+      "f1_hz": 155.06
+    },
+    "petg_nominal_with_pod": {
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 68169,
+      "n_free_dofs": 200955,
+      "max_rel_res6": 4.21e-12,
+      "elapsed_s": 2.02,
+      "freqs_hz": [
+        166.2,
+        180.16,
+        182.75,
+        319.52,
+        420.44,
+        484.84
+      ],
+      "f1_hz": 166.2
+    },
+    "petg_stiff_with_pod": {
+      "E_gpa": 2.0,
+      "rho_g_cm3": 1.05,
+      "n_nodes": 68169,
+      "n_free_dofs": 200955,
+      "max_rel_res6": 6.73e-12,
+      "elapsed_s": 1.99,
+      "freqs_hz": [
+        176.69,
+        192.01,
+        193.51,
+        341.32,
+        454.02,
+        524.14
+      ],
+      "f1_hz": 176.69
+    },
+    "petg_worst_8ears_only": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 68169,
+      "n_free_dofs": 200955,
+      "max_rel_res6": 8.82e-12,
+      "elapsed_s": 2.12,
+      "freqs_hz": [
+        149.52,
+        161.64,
+        163.86,
+        271.9,
+        365.97,
+        436.55
+      ],
+      "f1_hz": 149.52
+    }
+  },
+  "fine_mesh": {
+    "n_nodes": 85343,
+    "n_tets": 41651,
+    "fem_vol_cm3": 751.38,
+    "fem_vs_stl_vol_diff_pct": 2.68,
+    "petg_worst_with_pod": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 85343,
+      "n_free_dofs": 251649,
+      "max_rel_res6": 4.36e-12,
+      "elapsed_s": 2.96,
+      "freqs_hz": [
+        153.12,
+        165.37,
+        170.2,
+        293.74,
+        382.6,
+        440.76
+      ],
+      "f1_hz": 153.12
+    },
+    "petg_nominal_with_pod": {
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "n_nodes": 85343,
+      "n_free_dofs": 251649,
+      "max_rel_res6": 8.04e-12,
+      "elapsed_s": 2.66,
+      "freqs_hz": [
+        164.22,
+        177.56,
+        181.53,
+        316.46,
+        417.09,
+        481.27
+      ],
+      "f1_hz": 164.22
+    },
+    "petg_worst_8ears_only": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "n_nodes": 85343,
+      "n_free_dofs": 251649,
+      "max_rel_res6": 2.18e-11,
+      "elapsed_s": 2.84,
+      "freqs_hz": [
+        147.91,
+        160.36,
+        161.07,
+        268.95,
+        361.93,
+        433.19
+      ],
+      "f1_hz": 147.91
+    },
+    "mesh_diff_worst_pct": 1.27,
+    "mesh_diff_nominal_pct": 1.21,
+    "mesh_diff_8ears_only_pct": 1.09,
+    "mesh_independence_pass_lt_3pct": true
+  },
+  "comparison_vs_orig_p04": {
+    "orig_f1_worst_hz": 155.85,
+    "slim_f1_worst_hz": 153.12,
+    "delta_f1_worst_hz": -2.73,
+    "orig_f1_nominal_hz": 167.45,
+    "slim_f1_nominal_hz": 164.22,
+    "delta_f1_nominal_hz": -3.23,
+    "orig_f1_8ears_only_hz": 150.22,
+    "slim_f1_8ears_only_hz": 147.91,
+    "delta_f1_8ears_only_hz": -2.31
+  },
+  "aerodynamics_comparison": {
+    "exit_annular_area_orig_mm2": 35888.0,
+    "exit_annular_area_slim_mm2": 35888.0,
+    "exit_area_gain_pct": 0.0,
+    "grille_depth_orig_mm": 25.0,
+    "grille_depth_slim_mm": 8.0,
+    "grille_l_over_dh_orig": 2.155,
+    "grille_l_over_dh_slim": 0.69,
+    "k_grille_friction_reduction_est": 0.09,
+    "operating_points": {
+      "sleep_17pct": {
+        "orig_q_m3h": 56.1,
+        "slim_conservative_q_m3h": 56.1,
+        "slim_realistic_q_m3h": 56.13,
+        "delta_q_realistic_m3h": 0.03,
+        "orig_dp_grille_pa": 0.19,
+        "slim_dp_grille_pa": 0.18,
+        "noise_dba": 35.9
+      },
+      "high_76pct": {
+        "orig_q_m3h": 377.97,
+        "slim_conservative_q_m3h": 377.97,
+        "slim_realistic_q_m3h": 378.33,
+        "delta_q_realistic_m3h": 0.36,
+        "orig_dp_grille_pa": 8.83,
+        "slim_dp_grille_pa": 8.38,
+        "noise_dba": 68.0
+      },
+      "boost_85pct": {
+        "orig_q_m3h": 428.01,
+        "slim_conservative_q_m3h": 428.01,
+        "slim_realistic_q_m3h": 428.42,
+        "delta_q_realistic_m3h": 0.41,
+        "orig_dp_grille_pa": 11.33,
+        "slim_dp_grille_pa": 10.75,
+        "noise_dba": 70.5
+      },
+      "unlocked_100pct": {
+        "orig_q_m3h": 511.36,
+        "slim_conservative_q_m3h": 511.36,
+        "slim_realistic_q_m3h": 511.85,
+        "delta_q_realistic_m3h": 0.49,
+        "orig_dp_grille_pa": 16.17,
+        "slim_dp_grille_pa": 15.35,
+        "noise_dba": 74.0
+      }
+    }
+  },
+  "criteria": {
+    "f1_worst_petg_conservative_hz": 153.12,
+    "f1_nominal_petg_conservative_hz": 164.22,
+    "f1_worst_8ears_only_hz": 147.91,
+    "opus_v6_gate_f1_ge_150hz": true,
+    "pass_safe_cap_3350rpm_2p5x_139p6hz": true,
+    "aero_equal_or_better": true,
+    "all_performance_gates_pass": true
+  }
+}

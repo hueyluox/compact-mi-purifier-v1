@@ -1,0 +1,71 @@
+{
+  "schema_version": "6.0.0",
+  "params_sha256": "5d1f79075e8d462a6187a662147fb5b5f8036cecac69e80d4afa1db5561c0b40",
+  "slim_spec": {
+    "grille_depth_mm": 8.0,
+    "spoke_depth_mm": 25.0,
+    "dc_spoke_depth_mm": 25.0,
+    "spoke_max_w_mm": 4.0,
+    "spoke_te_w_mm": 2.2,
+    "upper_shell_r_in_mm": 119.3,
+    "fairing_wall_h_mm": 4.2,
+    "hub_r_in_mm": 37.5,
+    "motor_root_fillet_mm": 2.5,
+    "inner_rib_t_mm": 4.0,
+    "lower_gusset_t_mm": 4.0,
+    "strut_max_w_mm": 4.4,
+    "strut_te_w_mm": 3.0
+  },
+  "stl_path": "stl/P04_slim_A1/P04_hub_grille_slim.stl",
+  "stl_sha256": "6c7cb4249772d7bf9f3b5af829454e0214e2dc975267947973b3e6515579e29b",
+  "support_stl_path": "stl/P04_slim_A1/P04_center_support_breakaway.stl",
+  "support_stl_sha256": "f12f90e0bd086dcd248de69dc72ea0bb730f4f060ffa3629412936f89fff5049",
+  "support_volume_cm3": 43.36,
+  "support_bbox_size_mm": [
+    69.6,
+    69.6,
+    118.1
+  ],
+  "support_overlap_with_p04_mm3": 0.0,
+  "triangles": 28516,
+  "bbox_size_mm": [
+    250.0,
+    250.0,
+    128.5
+  ],
+  "topology": {
+    "verts": 14249,
+    "faces": 29114,
+    "non_manifold_edges": 0,
+    "non_manifold_verts": 0,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "is_watertight": true,
+    "volume_mm3": 772086.11,
+    "self_intersections": 0
+  },
+  "binary_stl_check": {
+    "stl_triangles": 28516,
+    "stl_non_manifold_edges": 0,
+    "stl_boundary_edges": 0,
+    "stl_orientation_mismatch_edges": 0,
+    "stl_duplicate_tris": 0,
+    "stl_degenerate_tris": 0,
+    "stl_watertight": true
+  },
+  "compatibility": {
+    "p02_overlap_mm3": 0.0,
+    "p05_overlap_mm3": 0.0,
+    "impeller_overlap_mm3": 0.0,
+    "orig_p04_volume_cm3": 892.34,
+    "min_dc5525_floor_thickness_mm": 18.0,
+    "max_grille_ring_gap_mm": 5.8,
+    "all_compat_pass": true
+  },
+  "volume_summary": {
+    "orig_p04_cm3": 892.34,
+    "slim_p04_cm3": 772.09,
+    "saved_cm3": 120.25,
+    "saved_pct": 13.5
+  }
+}
