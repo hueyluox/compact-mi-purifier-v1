@@ -1,0 +1,1122 @@
+{
+  "schema_version": "9.1.0",
+  "params_v9_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+  "honest_estimation_disclaimer": "v7/v8/v9.1 克重与耗时均由经官方 BambuStudio 02.09.02.65 v6.0.0 实切校准的逐层 2D 切片路径物理模型估算（0 克重拟合参数、锁定 3 全局常数、v6 7 盘实切验证最大误差 < 4.5%），非本机 Bambu Studio 实际切片值；v9.1 已严格对齐真实墙线与防翘工艺：P02=3 墙 (1.86mm)、P04=4 墙 + 上下 5 壳 (2.48mm)、P06=5mm outer brim，绝不隐瞒真实增量。",
+  "v91_slicing_alignment": {
+    "P02_wall_loops": 3,
+    "P04_wall_loops": 4,
+    "P04_top_bottom_shells": 5,
+    "P06_brim_width_mm": 5.0,
+    "outrigger_feet_removed": true,
+    "P02_gap_fill_cm3": 1.43,
+    "P04_gap_fill_cm3": 1.48
+  },
+  "calibration_constants": {
+    "extrude_kin_eff": 0.9745,
+    "hop_retract_travel_s": 0.5633,
+    "layer_change_s": 3.5,
+    "plate_startup_end_s_fixed": 480.0,
+    "extrusion_vol_scale_fixed": 1.0,
+    "v6_max_plate_weight_err_pct": 4.48,
+    "v6_max_plate_time_err_pct": 4.42,
+    "v6_core_total_weight_err_pct": -1.15,
+    "v6_core_total_time_err_pct": -0.22,
+    "oos_h310_p01_weight_err_pct": 1.43,
+    "oos_h310_p01_time_err_pct": 2.26,
+    "calibration_lt_4p5pct_pass": true
+  },
+  "v6_real_gt": {
+    "core_plates": 5,
+    "head_envelope_vol_L": 12.422,
+    "whole_envelope_vol_L": 27.06,
+    "core_solid_vol_cm3": 2536.81,
+    "core_weight_g": 1862.9,
+    "core_time_sec": 190955,
+    "core_time_hm": "53h 02m",
+    "plates": {
+      "1": {
+        "name": "P00_fit_test_coupons",
+        "solid_vol_cm3": 27.58,
+        "weight_g": 20.07,
+        "time_sec": 2795,
+        "time_hm": "0h 46m",
+        "layers": 72,
+        "hops": 1106
+      },
+      "2": {
+        "name": "P01_base",
+        "solid_vol_cm3": 405.68,
+        "weight_g": 205.23,
+        "time_sec": 17586,
+        "time_hm": "4h 53m",
+        "layers": 232,
+        "hops": 5617
+      },
+      "3": {
+        "name": "P02_body_guard_vanes",
+        "solid_vol_cm3": 1103.97,
+        "weight_g": 647.76,
+        "time_sec": 69042,
+        "time_hm": "19h 10m",
+        "layers": 721,
+        "hops": 33529
+      },
+      "4": {
+        "name": "P04_hub_grille_slim",
+        "solid_vol_cm3": 815.45,
+        "weight_g": 807.38,
+        "time_sec": 75892,
+        "time_hm": "21h 04m",
+        "layers": 528,
+        "hops": 38254
+      },
+      "5": {
+        "name": "P05_pod_lid",
+        "solid_vol_cm3": 84.51,
+        "weight_g": 74.6,
+        "time_sec": 7161,
+        "time_hm": "1h 59m",
+        "layers": 250,
+        "hops": 2666
+      },
+      "6": {
+        "name": "P06_3seg_x9+P07_knob",
+        "solid_vol_cm3": 127.2,
+        "weight_g": 127.94,
+        "time_sec": 21274,
+        "time_hm": "5h 54m",
+        "layers": 322,
+        "hops": 14464
+      }
+    }
+  },
+  "v6_calibrated": {
+    "core_plates": 5,
+    "core_solid_vol_cm3": 2536.81,
+    "core_weight_g": 1841.49,
+    "core_time_sec": 190529.2,
+    "core_time_hm": "52h 55m",
+    "plates": {
+      "1": {
+        "name": "P00_fit_test_coupons",
+        "solid_vol_cm3": 27.58,
+        "weight_g": 19.4,
+        "time_sec": 2671.5,
+        "time_hm": "0h 44m",
+        "max_layers": 72,
+        "est_hops": 1123,
+        "gap_fill_cm3": 0.02,
+        "overhang_len_m": 0.42,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 520.2,
+          "overhang": 16.8,
+          "solid_skin": 581.2,
+          "bridge": 21.9,
+          "gap_fill": 4.6,
+          "sparse_infill": 126.8,
+          "brim": 0.0,
+          "hops_travel": 632.7,
+          "cooling_slowdown": 35.3
+        },
+        "weight_err_vs_gt_pct": -3.34,
+        "time_err_vs_gt_pct": -4.42
+      },
+      "2": {
+        "name": "P01_base",
+        "solid_vol_cm3": 405.68,
+        "weight_g": 207.87,
+        "time_sec": 17953.4,
+        "time_hm": "4h 59m",
+        "max_layers": 232,
+        "est_hops": 6022,
+        "gap_fill_cm3": 3.37,
+        "overhang_len_m": 1.42,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 6627.3,
+          "overhang": 56.6,
+          "solid_skin": 3269.3,
+          "bridge": 73.3,
+          "gap_fill": 525.6,
+          "sparse_infill": 2368.0,
+          "brim": 305.3,
+          "hops_travel": 3392.0,
+          "cooling_slowdown": 43.9
+        },
+        "weight_err_vs_gt_pct": 1.29,
+        "time_err_vs_gt_pct": 2.09
+      },
+      "3": {
+        "name": "P02_body_guard_vanes",
+        "solid_vol_cm3": 1103.97,
+        "weight_g": 620.33,
+        "time_sec": 69047.8,
+        "time_hm": "19h 10m",
+        "max_layers": 721,
+        "est_hops": 41124,
+        "gap_fill_cm3": 8.43,
+        "overhang_len_m": 111.03,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 26788.7,
+          "overhang": 5495.6,
+          "solid_skin": 2992.1,
+          "bridge": 45.0,
+          "gap_fill": 1569.9,
+          "sparse_infill": 5987.6,
+          "brim": 0.0,
+          "hops_travel": 23165.4,
+          "cooling_slowdown": 0.0
+        },
+        "weight_err_vs_gt_pct": -4.23,
+        "time_err_vs_gt_pct": 0.01
+      },
+      "4": {
+        "name": "P04_hub_grille_slim",
+        "solid_vol_cm3": 815.45,
+        "weight_g": 806.91,
+        "time_sec": 74610.2,
+        "time_hm": "20h 43m",
+        "max_layers": 528,
+        "est_hops": 33037,
+        "gap_fill_cm3": 16.62,
+        "overhang_len_m": 144.39,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 40272.9,
+          "overhang": 7107.9,
+          "solid_skin": 1480.0,
+          "bridge": 271.3,
+          "gap_fill": 2973.2,
+          "sparse_infill": 1567.0,
+          "brim": 0.0,
+          "hops_travel": 18609.9,
+          "cooling_slowdown": 0.0
+        },
+        "weight_err_vs_gt_pct": -0.06,
+        "time_err_vs_gt_pct": -1.69
+      },
+      "5": {
+        "name": "P05_pod_lid",
+        "solid_vol_cm3": 84.51,
+        "weight_g": 72.71,
+        "time_sec": 7200.5,
+        "time_hm": "2h 00m",
+        "max_layers": 250,
+        "est_hops": 1946,
+        "gap_fill_cm3": 0.91,
+        "overhang_len_m": 12.54,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 2679.4,
+          "overhang": 290.8,
+          "solid_skin": 1313.7,
+          "bridge": 50.4,
+          "gap_fill": 177.6,
+          "sparse_infill": 237.6,
+          "brim": 0.0,
+          "hops_travel": 1096.0,
+          "cooling_slowdown": 0.0
+        },
+        "weight_err_vs_gt_pct": -2.53,
+        "time_err_vs_gt_pct": 0.55
+      },
+      "6": {
+        "name": "P06_3seg_x9+P07_knob",
+        "solid_vol_cm3": 127.2,
+        "weight_g": 133.67,
+        "time_sec": 21717.3,
+        "time_hm": "6h 01m",
+        "max_layers": 322,
+        "est_hops": 16806,
+        "gap_fill_cm3": 1.93,
+        "overhang_len_m": 3.85,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 9698.2,
+          "overhang": 95.5,
+          "solid_skin": 156.5,
+          "bridge": 0.9,
+          "gap_fill": 376.8,
+          "sparse_infill": 184.9,
+          "brim": 130.4,
+          "hops_travel": 9467.1,
+          "cooling_slowdown": 0.0
+        },
+        "weight_err_vs_gt_pct": 4.48,
+        "time_err_vs_gt_pct": 2.08
+      }
+    }
+  },
+  "v7_calibrated": {
+    "core_plates": 5,
+    "head_envelope_vol_L": 9.305,
+    "whole_envelope_vol_L": 23.96,
+    "core_solid_vol_cm3": 2263.02,
+    "core_weight_g": 1700.96,
+    "core_time_sec": 158815.1,
+    "core_time_hm": "44h 06m",
+    "plates": {
+      "1": {
+        "name": "P00_fit_test_v7",
+        "solid_vol_cm3": 45.39,
+        "weight_g": 33.21,
+        "time_sec": 3990.4,
+        "time_hm": "1h 06m",
+        "max_layers": 72,
+        "est_hops": 2052,
+        "gap_fill_cm3": 0.12,
+        "overhang_len_m": 0.49,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 1103.4,
+          "overhang": 19.4,
+          "solid_skin": 701.1,
+          "bridge": 6.5,
+          "gap_fill": 23.6,
+          "sparse_infill": 246.7,
+          "brim": 0.0,
+          "hops_travel": 1155.9,
+          "cooling_slowdown": 1.8
+        }
+      },
+      "2": {
+        "name": "P01_base_v7",
+        "solid_vol_cm3": 509.77,
+        "weight_g": 281.14,
+        "time_sec": 23769.3,
+        "time_hm": "6h 36m",
+        "max_layers": 246,
+        "est_hops": 7544,
+        "gap_fill_cm3": 4.12,
+        "overhang_len_m": 3.87,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 8034.7,
+          "overhang": 154.8,
+          "solid_skin": 5277.4,
+          "bridge": 104.1,
+          "gap_fill": 642.8,
+          "sparse_infill": 3598.0,
+          "brim": 320.4,
+          "hops_travel": 4249.6,
+          "cooling_slowdown": 46.5
+        }
+      },
+      "3": {
+        "name": "P02_body_guard_vanes_v7",
+        "solid_vol_cm3": 1000.81,
+        "weight_g": 657.18,
+        "time_sec": 58613.5,
+        "time_hm": "16h 16m",
+        "max_layers": 666,
+        "est_hops": 21031,
+        "gap_fill_cm3": 6.55,
+        "overhang_len_m": 99.12,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 29503.0,
+          "overhang": 4883.4,
+          "solid_skin": 2418.4,
+          "bridge": 1.0,
+          "gap_fill": 1298.4,
+          "sparse_infill": 5851.5,
+          "brim": 0.0,
+          "hops_travel": 11846.9,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "4": {
+        "name": "P04_hub_grille_v7",
+        "solid_vol_cm3": 580.01,
+        "weight_g": 579.53,
+        "time_sec": 51554.0,
+        "time_hm": "14h 19m",
+        "max_layers": 423,
+        "est_hops": 21356,
+        "gap_fill_cm3": 3.69,
+        "overhang_len_m": 98.99,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 30366.4,
+          "overhang": 4949.5,
+          "solid_skin": 318.0,
+          "bridge": 44.9,
+          "gap_fill": 696.2,
+          "sparse_infill": 1188.4,
+          "brim": 0.0,
+          "hops_travel": 12030.1,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "5": {
+        "name": "P05_pod_lid_kpwm_v7",
+        "solid_vol_cm3": 38.08,
+        "weight_g": 42.75,
+        "time_sec": 4349.0,
+        "time_hm": "1h 12m",
+        "max_layers": 157,
+        "est_hops": 468,
+        "gap_fill_cm3": 0.02,
+        "overhang_len_m": 8.94,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 1933.6,
+          "overhang": 259.3,
+          "solid_skin": 831.0,
+          "bridge": 0.0,
+          "gap_fill": 3.5,
+          "sparse_infill": 28.4,
+          "brim": 0.0,
+          "hops_travel": 263.7,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "6": {
+        "name": "P06_std_x2+wire_x1",
+        "solid_vol_cm3": 134.35,
+        "weight_g": 140.36,
+        "time_sec": 20529.3,
+        "time_hm": "5h 42m",
+        "max_layers": 315,
+        "est_hops": 14387,
+        "gap_fill_cm3": 1.74,
+        "overhang_len_m": 3.96,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 9785.0,
+          "overhang": 109.6,
+          "solid_skin": 20.3,
+          "bridge": 0.0,
+          "gap_fill": 337.4,
+          "sparse_infill": 284.7,
+          "brim": 303.7,
+          "hops_travel": 8104.4,
+          "cooling_slowdown": 1.8
+        }
+      }
+    }
+  },
+  "v8_calibrated": {
+    "core_plates": 5,
+    "head_envelope_vol_L": 6.719,
+    "whole_envelope_vol_L": 18.95,
+    "core_solid_vol_cm3": 1269.51,
+    "core_weight_g": 1151.91,
+    "core_time_sec": 114476.7,
+    "core_time_hm": "31h 47m",
+    "plates": {
+      "1": {
+        "name": "P00_fit_test_v8",
+        "solid_vol_cm3": 45.3,
+        "weight_g": 28.69,
+        "time_sec": 3732.0,
+        "time_hm": "1h 02m",
+        "max_layers": 72,
+        "est_hops": 2006,
+        "gap_fill_cm3": 0.07,
+        "overhang_len_m": 0.51,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 757.1,
+          "overhang": 20.3,
+          "solid_skin": 769.7,
+          "bridge": 9.5,
+          "gap_fill": 14.1,
+          "sparse_infill": 297.1,
+          "brim": 0.0,
+          "hops_travel": 1130.1,
+          "cooling_slowdown": 2.1
+        }
+      },
+      "2": {
+        "name": "P01_base_v8",
+        "solid_vol_cm3": 372.77,
+        "weight_g": 304.08,
+        "time_sec": 29101.2,
+        "time_hm": "8h 05m",
+        "max_layers": 231,
+        "est_hops": 16090,
+        "gap_fill_cm3": 1.62,
+        "overhang_len_m": 1.7,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 12025.0,
+          "overhang": 74.2,
+          "solid_skin": 4865.4,
+          "bridge": 100.3,
+          "gap_fill": 251.8,
+          "sparse_infill": 1174.2,
+          "brim": 0.0,
+          "hops_travel": 9063.7,
+          "cooling_slowdown": 258.1
+        }
+      },
+      "3": {
+        "name": "P02_body_guard_vanes_v8",
+        "solid_vol_cm3": 370.61,
+        "weight_g": 379.35,
+        "time_sec": 34306.9,
+        "time_hm": "9h 31m",
+        "max_layers": 529,
+        "est_hops": 12719,
+        "gap_fill_cm3": 3.25,
+        "overhang_len_m": 69.11,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 18120.9,
+          "overhang": 3181.7,
+          "solid_skin": 2464.8,
+          "bridge": 5.7,
+          "gap_fill": 566.2,
+          "sparse_infill": 471.7,
+          "brim": 0.0,
+          "hops_travel": 7164.5,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "4": {
+        "name": "P04_hub_grille_v8",
+        "solid_vol_cm3": 419.71,
+        "weight_g": 349.57,
+        "time_sec": 32846.1,
+        "time_hm": "9h 07m",
+        "max_layers": 289,
+        "est_hops": 14650,
+        "gap_fill_cm3": 5.6,
+        "overhang_len_m": 63.53,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 17159.9,
+          "overhang": 2985.1,
+          "solid_skin": 283.7,
+          "bridge": 49.0,
+          "gap_fill": 994.9,
+          "sparse_infill": 1629.7,
+          "brim": 0.0,
+          "hops_travel": 8252.4,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "5": {
+        "name": "P05_pod_lid_kpwm_v8",
+        "solid_vol_cm3": 23.86,
+        "weight_g": 27.94,
+        "time_sec": 3182.0,
+        "time_hm": "0h 53m",
+        "max_layers": 125,
+        "est_hops": 398,
+        "gap_fill_cm3": 0.02,
+        "overhang_len_m": 6.76,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 889.8,
+          "overhang": 305.5,
+          "solid_skin": 738.8,
+          "bridge": 0.0,
+          "gap_fill": 3.4,
+          "sparse_infill": 14.8,
+          "brim": 0.0,
+          "hops_travel": 224.1,
+          "cooling_slowdown": 88.2
+        }
+      },
+      "6": {
+        "name": "P06_std_x2+wire_x1_v8",
+        "solid_vol_cm3": 82.56,
+        "weight_g": 90.97,
+        "time_sec": 15040.5,
+        "time_hm": "4h 10m",
+        "max_layers": 312,
+        "est_hops": 10969,
+        "gap_fill_cm3": 7.9,
+        "overhang_len_m": 2.54,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 5537.9,
+          "overhang": 112.2,
+          "solid_skin": 16.1,
+          "bridge": 0.0,
+          "gap_fill": 1433.6,
+          "sparse_infill": 43.1,
+          "brim": 128.3,
+          "hops_travel": 6179.1,
+          "cooling_slowdown": 18.2
+        }
+      }
+    }
+  },
+  "v9_calibrated": {
+    "core_plates": 4,
+    "head_envelope_vol_L": 6.251,
+    "whole_envelope_vol_L": 18.073,
+    "head_height_mm": 161.5,
+    "total_height_mm": 466.92,
+    "core_solid_vol_cm3": 771.65,
+    "core_weight_g": 810.15,
+    "core_time_sec": 71253.7,
+    "core_time_hm": "19h 47m",
+    "core_layers": 831,
+    "core_hops": 23638,
+    "plates": {
+      "1": {
+        "role": "CORE",
+        "name": "P01_spider_hub (Ø222 flush) + P05_lid (nested)",
+        "color": "dark_brown",
+        "objects": [
+          {
+            "name": "P01_spider_hub_v9",
+            "qty": 1,
+            "wall_loops": 2,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 12,
+            "brim_mm": 0.0
+          },
+          {
+            "name": "P05_pod_lid_kpwm_v9",
+            "qty": 1,
+            "wall_loops": 2,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 15,
+            "brim_mm": 0.0
+          }
+        ],
+        "solid_vol_cm3": 127.41,
+        "weight_g": 101.55,
+        "time_sec": 10329.0,
+        "time_hm": "2h 52m",
+        "max_layers": 146,
+        "est_hops": 4701,
+        "gap_fill_cm3": 0.79,
+        "overhang_len_m": 9.7,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 3905.3,
+          "overhang": 438.0,
+          "solid_skin": 1612.4,
+          "bridge": 109.2,
+          "gap_fill": 126.7,
+          "sparse_infill": 436.6,
+          "brim": 0.0,
+          "hops_travel": 2648.3,
+          "cooling_slowdown": 61.6
+        }
+      },
+      "2": {
+        "role": "CORE",
+        "name": "P02_drum_v9 (3-wall 1.86mm + EVA groove)",
+        "color": "warm_beige",
+        "objects": [
+          {
+            "name": "P02_drum_v9",
+            "qty": 1,
+            "wall_loops": 3,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 12,
+            "brim_mm": 0.0
+          }
+        ],
+        "solid_vol_cm3": 270.24,
+        "weight_g": 291.33,
+        "time_sec": 24926.9,
+        "time_hm": "6h 55m",
+        "max_layers": 393,
+        "est_hops": 5706,
+        "gap_fill_cm3": 1.43,
+        "overhang_len_m": 80.36,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 13243.5,
+          "overhang": 3694.2,
+          "solid_skin": 2422.7,
+          "bridge": 0.0,
+          "gap_fill": 253.3,
+          "sparse_infill": 243.7,
+          "brim": 0.0,
+          "hops_travel": 3214.0,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "3": {
+        "role": "CORE",
+        "name": "P04_monocoque_v9 (4-wall 5-shell 0deg knife + conduit)",
+        "color": "warm_beige",
+        "objects": [
+          {
+            "name": "P04_monocoque_v9",
+            "qty": 1,
+            "wall_loops": 4,
+            "shells": [
+              5,
+              5
+            ],
+            "infill_pct": 15,
+            "brim_mm": 0.0
+          }
+        ],
+        "solid_vol_cm3": 309.68,
+        "weight_g": 345.81,
+        "time_sec": 29306.2,
+        "time_hm": "8h 08m",
+        "max_layers": 231,
+        "est_hops": 11689,
+        "gap_fill_cm3": 1.48,
+        "overhang_len_m": 37.66,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 18912.5,
+          "overhang": 1759.1,
+          "solid_skin": 235.0,
+          "bridge": 18.4,
+          "gap_fill": 285.1,
+          "sparse_infill": 222.9,
+          "brim": 0.0,
+          "hops_travel": 6584.6,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "4": {
+        "role": "CORE",
+        "name": "P06_flat x3 (5mm brim) + Filter Shims (0.5/1.0mm x3)",
+        "color": "dark_brown",
+        "objects": [
+          {
+            "name": "P06_flat_std_v9",
+            "qty": 2,
+            "wall_loops": 2,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 15,
+            "brim_mm": 5.0
+          },
+          {
+            "name": "P06_flat_wire_v9",
+            "qty": 1,
+            "wall_loops": 2,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 15,
+            "brim_mm": 5.0
+          },
+          {
+            "name": "P06_filter_shims_v91",
+            "qty": 1,
+            "wall_loops": 2,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 15,
+            "brim_mm": 0.0
+          }
+        ],
+        "solid_vol_cm3": 64.32,
+        "weight_g": 71.46,
+        "time_sec": 6691.6,
+        "time_hm": "1h 51m",
+        "max_layers": 61,
+        "est_hops": 1542,
+        "gap_fill_cm3": 2.41,
+        "overhang_len_m": 21.95,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 2607.7,
+          "overhang": 877.9,
+          "solid_skin": 759.9,
+          "bridge": 45.2,
+          "gap_fill": 368.6,
+          "sparse_infill": 76.5,
+          "brim": 393.8,
+          "hops_travel": 868.5,
+          "cooling_slowdown": 0.0
+        }
+      }
+    }
+  },
+  "v9_test_kit_summary": {
+    "plates_n": 2,
+    "note": "A1 256x256 热床单盘放不下两只 Ø222 全直径旋卡环，故同心嵌套拆为 2 盘：T1 (P02 3w环 + KPWM三厚片) 与 T2 (P04 4w环 + P00公差块)。",
+    "total_solid_vol_cm3": 119.2,
+    "total_weight_g": 117.54,
+    "total_time_sec": 12369.7,
+    "total_time_hm": "3h 26m",
+    "essential_rings_plus_kpwm3_only_weight_g": 90.69,
+    "essential_rings_plus_kpwm3_only_time_hm": "2h 32m",
+    "plates": {
+      "T1": {
+        "role": "TEST",
+        "name": "Test Kit P1: Ø222 P02 Bayonet Ring + KPWM 3-Thick (nested)",
+        "color": "warm_beige",
+        "objects": [
+          {
+            "name": "P00_bayonet_ring_p02_v91",
+            "qty": 1,
+            "wall_loops": 3,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 12,
+            "brim_mm": 0.0
+          },
+          {
+            "name": "P00_kpwm_3thick_test_v91",
+            "qty": 1,
+            "wall_loops": 2,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 15,
+            "brim_mm": 0.0
+          }
+        ],
+        "solid_vol_cm3": 40.35,
+        "weight_g": 45.57,
+        "time_sec": 4946.5,
+        "time_hm": "1h 22m",
+        "max_layers": 67,
+        "est_hops": 952,
+        "gap_fill_cm3": 0.4,
+        "overhang_len_m": 22.88,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 1840.3,
+          "overhang": 1137.2,
+          "solid_skin": 610.3,
+          "bridge": 0.0,
+          "gap_fill": 78.4,
+          "sparse_infill": 29.7,
+          "brim": 0.0,
+          "hops_travel": 536.0,
+          "cooling_slowdown": 0.0
+        }
+      },
+      "T2": {
+        "role": "TEST",
+        "name": "Test Kit P2: Ø222 P04 Bayonet Ring + P00 Fit Block (nested)",
+        "color": "warm_beige",
+        "objects": [
+          {
+            "name": "P00_bayonet_ring_p04_v91",
+            "qty": 1,
+            "wall_loops": 4,
+            "shells": [
+              5,
+              5
+            ],
+            "infill_pct": 15,
+            "brim_mm": 0.0
+          },
+          {
+            "name": "P00_fit_test_v9",
+            "qty": 1,
+            "wall_loops": 2,
+            "shells": [
+              4,
+              4
+            ],
+            "infill_pct": 15,
+            "brim_mm": 0.0
+          }
+        ],
+        "solid_vol_cm3": 78.85,
+        "weight_g": 71.97,
+        "time_sec": 7423.2,
+        "time_hm": "2h 03m",
+        "max_layers": 70,
+        "est_hops": 3105,
+        "gap_fill_cm3": 0.41,
+        "overhang_len_m": 13.9,
+        "time_breakdown_sec": {
+          "startup_end": 480.0,
+          "walls": 3066.3,
+          "overhang": 675.3,
+          "solid_skin": 819.2,
+          "bridge": 17.0,
+          "gap_fill": 80.9,
+          "sparse_infill": 252.7,
+          "brim": 0.0,
+          "hops_travel": 1749.3,
+          "cooling_slowdown": 37.5
+        }
+      }
+    }
+  },
+  "v9_individual_parts": {
+    "P01_spider_hub_v9": {
+      "qty": 1,
+      "wall_loops": 2,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 103.03,
+      "solo_plate_weight_g": 74.18,
+      "net_part_weight_g": 72.98,
+      "solo_plate_time_sec": 8293.0,
+      "solo_plate_time_hm": "2h 18m",
+      "layers": 146,
+      "est_hops": 4329,
+      "gap_fill_cm3": 0.77,
+      "overhang_len_m": 2.65
+    },
+    "P05_pod_lid_kpwm_v9": {
+      "qty": 1,
+      "wall_loops": 2,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 24.37,
+      "solo_plate_weight_g": 28.57,
+      "net_part_weight_g": 27.37,
+      "solo_plate_time_sec": 3198.8,
+      "solo_plate_time_hm": "0h 53m",
+      "layers": 125,
+      "est_hops": 373,
+      "gap_fill_cm3": 0.02,
+      "overhang_len_m": 7.05
+    },
+    "P02_drum_v9": {
+      "qty": 1,
+      "wall_loops": 3,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 270.24,
+      "solo_plate_weight_g": 291.33,
+      "net_part_weight_g": 290.13,
+      "solo_plate_time_sec": 24926.9,
+      "solo_plate_time_hm": "6h 55m",
+      "layers": 393,
+      "est_hops": 5706,
+      "gap_fill_cm3": 1.43,
+      "overhang_len_m": 80.36
+    },
+    "P04_monocoque_v9": {
+      "qty": 1,
+      "wall_loops": 4,
+      "top_bottom_shells": [
+        5,
+        5
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 309.68,
+      "solo_plate_weight_g": 345.81,
+      "net_part_weight_g": 344.61,
+      "solo_plate_time_sec": 29306.2,
+      "solo_plate_time_hm": "8h 08m",
+      "layers": 231,
+      "est_hops": 11689,
+      "gap_fill_cm3": 1.48,
+      "overhang_len_m": 37.66
+    },
+    "P06_flat_std_v9_x2": {
+      "qty": 2,
+      "wall_loops": 2,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "outer_only",
+      "brim_width_mm": 5.0,
+      "solid_vol_cm3": 30.91,
+      "solo_plate_weight_g": 37.71,
+      "net_part_weight_g": 36.51,
+      "solo_plate_time_sec": 3574.0,
+      "solo_plate_time_hm": "0h 59m",
+      "layers": 34,
+      "est_hops": 542,
+      "gap_fill_cm3": 0.9,
+      "overhang_len_m": 12.08
+    },
+    "P06_flat_wire_v9_x1": {
+      "qty": 1,
+      "wall_loops": 2,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "outer_only",
+      "brim_width_mm": 5.0,
+      "solid_vol_cm3": 32.89,
+      "solo_plate_weight_g": 34.29,
+      "net_part_weight_g": 33.09,
+      "solo_plate_time_sec": 3623.5,
+      "solo_plate_time_hm": "1h 00m",
+      "layers": 61,
+      "est_hops": 936,
+      "gap_fill_cm3": 1.52,
+      "overhang_len_m": 9.87
+    },
+    "P06_filter_shims_v91": {
+      "qty": 1,
+      "wall_loops": 2,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 0.53,
+      "solo_plate_weight_g": 1.86,
+      "net_part_weight_g": 0.66,
+      "solo_plate_time_sec": 596.1,
+      "solo_plate_time_hm": "0h 09m",
+      "layers": 5,
+      "est_hops": 63,
+      "gap_fill_cm3": 0.0,
+      "overhang_len_m": 0.0
+    },
+    "P00_bayonet_ring_p02_v91": {
+      "qty": 1,
+      "wall_loops": 3,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 31.54,
+      "solo_plate_weight_g": 35.69,
+      "net_part_weight_g": 34.49,
+      "solo_plate_time_sec": 4150.5,
+      "solo_plate_time_hm": "1h 09m",
+      "layers": 67,
+      "est_hops": 848,
+      "gap_fill_cm3": 0.4,
+      "overhang_len_m": 22.88
+    },
+    "P00_bayonet_ring_p04_v91": {
+      "qty": 1,
+      "wall_loops": 4,
+      "top_bottom_shells": [
+        5,
+        5
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 38.66,
+      "solo_plate_weight_g": 45.12,
+      "net_part_weight_g": 43.92,
+      "solo_plate_time_sec": 4229.3,
+      "solo_plate_time_hm": "1h 10m",
+      "layers": 60,
+      "est_hops": 892,
+      "gap_fill_cm3": 0.37,
+      "overhang_len_m": 12.6
+    },
+    "P00_kpwm_3thick_test_v91": {
+      "qty": 1,
+      "wall_loops": 2,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 8.82,
+      "solo_plate_weight_g": 11.08,
+      "net_part_weight_g": 9.88,
+      "solo_plate_time_sec": 1314.5,
+      "solo_plate_time_hm": "0h 21m",
+      "layers": 11,
+      "est_hops": 103,
+      "gap_fill_cm3": 0.0,
+      "overhang_len_m": 0.0
+    },
+    "P00_fit_test_v9": {
+      "qty": 1,
+      "wall_loops": 2,
+      "top_bottom_shells": [
+        4,
+        4
+      ],
+      "brim_type": "no_brim",
+      "brim_width_mm": 0.0,
+      "solid_vol_cm3": 40.19,
+      "solo_plate_weight_g": 28.06,
+      "net_part_weight_g": 26.86,
+      "solo_plate_time_sec": 3893.4,
+      "solo_plate_time_hm": "1h 04m",
+      "layers": 70,
+      "est_hops": 2213,
+      "gap_fill_cm3": 0.04,
+      "overhang_len_m": 1.3
+    }
+  },
+  "fattest_core_part": {
+    "part": "P04_monocoque_v9",
+    "net_weight_g": 344.61,
+    "solid_vol_cm3": 309.68,
+    "share_of_core_weight_pct": 42.5
+  },
+  "anticheat_uniform_0p24_check": {
+    "profile": "Constant 0.24 mm layer height, uniform 100/125/125 mm/s speeds across ALL parts of v8 (5P) and v9.1 (4P, true 3w/4w+5mm brim)",
+    "v8_5p_weight_g": 1157.66,
+    "v8_5p_time_sec": 114644.6,
+    "v8_5p_time_hm": "31h 50m",
+    "v9_4p_weight_g": 814.8,
+    "v9_4p_time_sec": 70821.6,
+    "v9_4p_time_hm": "19h 40m",
+    "v9_vs_v8_weight_pct": -29.62,
+    "v9_vs_v8_time_pct": -38.23
+  },
+  "reduction_gates": {
+    "core_plates_v6_v7_v8_v91": [
+      5,
+      5,
+      5,
+      4
+    ],
+    "head_env_vs_v8_pct": -6.97,
+    "head_env_vs_v7_pct": -32.82,
+    "head_env_vs_v6_pct": -49.68,
+    "whole_env_vs_v8_pct": -4.63,
+    "whole_env_vs_v6_pct": -33.21,
+    "solid_vol_vs_v8_pct": -39.22,
+    "solid_vol_vs_v7_pct": -65.9,
+    "solid_vol_vs_v6_pct": -69.58,
+    "weight_vs_v8_pct": -29.67,
+    "weight_vs_v7_pct": -52.37,
+    "weight_vs_v6_gt_pct": -56.51,
+    "weight_vs_v6_cal_pct": -56.01,
+    "time_vs_v8_pct": -37.76,
+    "time_vs_v7_pct": -55.13,
+    "time_vs_v6_gt_pct": -62.69,
+    "time_vs_v6_cal_pct": -62.6,
+    "delta_vs_v90_honest_walls_g": 31.18,
+    "delta_vs_v90_honest_walls_min": 36.6,
+    "gate_cal_lt_4p5pct": true,
+    "gate_core_plates_le_4": true,
+    "gate_solid_vol_le_gate": true,
+    "gate_weight_le_gate": true,
+    "gate_time_le_gate": true,
+    "all_sim4_gates_pass": true
+  },
+  "elapsed_s": 367.8,
+  "chart_path": "v9/sim/charts/sim4_v6_v7_v8_v9_print_budget.png"
+}

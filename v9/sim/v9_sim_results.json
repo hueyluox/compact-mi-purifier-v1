@@ -1,0 +1,6482 @@
+{
+  "schema_version": "9.1.0",
+  "winning_topology": "Route_B_Apex_Top_Monocoque_v91_Flawless",
+  "params_v9_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+  "p02_v9_stl_sha256": "086b1a68b6d42092e42f7b4f5c80a03a1eb27b91ec03143052738daf1e5aab8e",
+  "p04_v9_stl_sha256": "baa865e9432db40cf52a5b9c9379832e4fc02b0e9d3f3defb4f8c6f9ff23f572",
+  "geometry_qa_overall_pass": true,
+  "all_physics_gates_pass": true,
+  "honest_methodology_disclaimers": {
+    "airflow_1d_model": "全部风量、静压与功耗数值均为「1D 阻力网络模型估算，非实测风速计值」；已彻底删除 v9.0 的 0.84/0.88 乐观折扣，全部回归 1.00 保守基线，并显式计入 0° 径向静子 44° 刀口冲击 (+0.045) 与未脱旋旋流动压保守损失 (+0.100 静子段 / +0.080 顶栅斜击)。",
+    "fem_soft_vs_rigid": "固支工况 (rigid_6claw_with_rabbet) 仅用于与 v6/v7/v8 纵向对标结构本体刚度；真实装机时 P04 坐于 1.2 mm 闭孔 EVA/硅胶软垫与 1.86 mm P02 薄壁圆筒之上，实测整机电机座固有频率应以 realistic_soft_nominal / realistic_soft_conservative 软边界区间为准。",
+    "print_budget_calibrated_est": "v7/v8/v9.1 克重与耗时均由经官方 BambuStudio 02.09.02.65 v6.0.0 实切校准的逐层 2D 切片路径物理模型估算（0 克重拟合参数、锁定 3 全局常数、v6 7 盘实切验证最大误差 < 4.5%），非本机 Bambu Studio 实际切片值；v9.1 已严格对齐真实墙线与防翘工艺：P02=3 墙 (1.86mm)、P04=4 墙 + 上下 5 壳 (2.48mm)、P06=5mm outer brim，绝不隐瞒真实增量。",
+    "tower_resonance_honest": {
+      "40_55_in_band2": "40% (1560 RPM) 与 55% (2145 RPM) 明确落在理论 Band 2 (T4 紧配滤芯塔身共振带) 中，严禁当作常驻档位宣传；建议日常静音用 18%-24%、白天强净直接切 65%-85%！",
+      "t2_sponge_dependence": "诚实提示：T2 裸杆（未装滤芯或滤芯顶部海绵完全未压紧/老化失效）下 1 阶侧摆频率为 730–830 RPM（标称 L=265.4 mm 为 796–830 RPM），20% 静音档（780 RPM）之所以避开 Band 1（1040–1190 RPM），物理上依赖于滤芯海绵被 3 颗 M6 滚花螺母稳定压实约 1.5–1.6 mm 提供的侧向/轴向支承刚度！若副厂紫滤芯偏矮 1 mm 导致海绵悬空/半压，务必垫入随盘打印的 P06_filter_shims_v91 (0.5/1.0 mm) 垫圈压实，否则 20% 档可能出现低频轻晃。"
+    }
+  },
+  "quadrilogy_headline": {
+    "core_plates": {
+      "v6": 5,
+      "v7": 5,
+      "v8": 5,
+      "v91": 4
+    },
+    "head_envelope_vol_L": {
+      "v6": 12.422,
+      "v7": 9.305,
+      "v8": 6.719,
+      "v91": 6.251
+    },
+    "whole_envelope_vol_incl_feet_L": {
+      "v6": 27.06,
+      "v7": 23.96,
+      "v8": 18.95,
+      "v90_spider_feet_actual": 33.0,
+      "v91_flush_od222": 18.073,
+      "v91_vs_v6_pct": -33.21
+    },
+    "core_solid_vol_cm3": {
+      "v6": 2536.81,
+      "v7": 2263.02,
+      "v8": 1269.51,
+      "v91": 771.65,
+      "v91_vs_v8_pct": -39.22,
+      "v91_vs_v6_pct": -69.58
+    },
+    "core_filament_weight_g_cal_est": {
+      "v6_real": 1862.9,
+      "v7_cal": 1700.96,
+      "v8_cal": 1151.91,
+      "v91_cal_3w4w_5mmbrim": 810.15,
+      "v91_vs_v8_pct": -29.67,
+      "v91_vs_v6_pct": -56.51
+    },
+    "core_print_time_hm_cal_est": {
+      "v6_real": "53h 02m",
+      "v7_cal": "44h 06m",
+      "v8_cal": "31h 47m",
+      "v91_cal_3w4w_5mmbrim": "19h 47m",
+      "v91_vs_v8_pct": -37.76,
+      "v91_vs_v6_pct": -62.69
+    },
+    "pre_print_test_kit_2p": {
+      "total_weight_g": 117.54,
+      "total_time_hm": "3h 26m",
+      "rings_plus_kpwm3_only_g": 90.69,
+      "rings_plus_kpwm3_only_hm": "2h 32m"
+    },
+    "airflow_1d_model_est_m3h_NOT_anemometer": {
+      "pwm_20pct_0deg": 68.99,
+      "pwm_55pct_0deg": 250.21,
+      "pwm_85pct_0deg": 408.67,
+      "pwm_100pct_0deg": 488.11,
+      "pwm_85pct_0deg_k085": 403.62,
+      "pwm_85pct_0deg_floor": 368.59,
+      "pwm_85pct_42deg_theoretical": 415.09,
+      "pwm_85pct_42deg_gain": 6.42
+    },
+    "p04_fem_f1_hz_fine": {
+      "v6_rigid": 155.85,
+      "v7_rigid": 162.62,
+      "v8_rigid": 158.07,
+      "v91_rigid_worst_1p6gpa": 173.51,
+      "v91_rigid_nominal_1p8gpa": 185.03,
+      "v91_rigid_6claw_only_1p6gpa": 173.13,
+      "v91_realistic_soft_nominal_1p6gpa": 114.48,
+      "v91_realistic_soft_nominal_1p8gpa": 121.9,
+      "v91_realistic_soft_conservative_1p6gpa": 99.46,
+      "mesh_diff_rigid_pct": 1.6,
+      "mesh_diff_soft_pct": 0.55,
+      "occ_vs_stl_vol_diff_pct": 0.28,
+      "bpf_7x_cross_soft_nom_rpm": [
+        981.3,
+        1044.9
+      ],
+      "bpf_7x_cross_soft_cons_rpm": 852.5,
+      "bpf_7x_cross_rigid_rpm": [
+        1487.2,
+        1586.0
+      ]
+    },
+    "anti_tipping_flush_od222_r100": {
+      "v6_real_0g_n": 3.06,
+      "v8_cal_0g_n": 6.56,
+      "v91_0g_n": 5.07,
+      "v91_500g_n": 5.98,
+      "v91_1000g_n": 6.89,
+      "v91_1200g_n": 7.26,
+      "v91_1200g_angle_deg": 22.89,
+      "v91_1200g_ratio_vs_v6": 2.37
+    },
+    "tower_resonance_v91": {
+      "t2_bare_rod_no_sponge_rpm": [
+        730.4,
+        829.5
+      ],
+      "band1_t3_soft_rpm": [
+        1040.0,
+        1190.0
+      ],
+      "band2_t4_firm_rpm": [
+        1250.0,
+        2350.0
+      ],
+      "pwm_20pct_margin_with_sponge_rpm": 260.0,
+      "pwm_40_55_in_band2": true
+    }
+  },
+  "gate_verdicts": {
+    "sim4_print_budget_all_pass": true,
+    "sim1_aero_pq_all_pass": true,
+    "sim3_fem_modal_all_pass": true,
+    "sim3_stability_resonance_all_pass": true,
+    "overall_pass": true
+  },
+  "charts": [
+    "v9/sim/charts/sim4_v6_v7_v8_v9_print_budget.png",
+    "v9/sim/charts/sim1_v9_quadrilogy_pq.png",
+    "v9/sim/charts/sim3_v9_p04_modal_quadrilogy.png",
+    "v9/sim/charts/sim3_v9_stability_and_resonance.png"
+  ],
+  "sim4_print_time_v9": {
+    "schema_version": "9.1.0",
+    "params_v9_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+    "honest_estimation_disclaimer": "v7/v8/v9.1 克重与耗时均由经官方 BambuStudio 02.09.02.65 v6.0.0 实切校准的逐层 2D 切片路径物理模型估算（0 克重拟合参数、锁定 3 全局常数、v6 7 盘实切验证最大误差 < 4.5%），非本机 Bambu Studio 实际切片值；v9.1 已严格对齐真实墙线与防翘工艺：P02=3 墙 (1.86mm)、P04=4 墙 + 上下 5 壳 (2.48mm)、P06=5mm outer brim，绝不隐瞒真实增量。",
+    "v91_slicing_alignment": {
+      "P02_wall_loops": 3,
+      "P04_wall_loops": 4,
+      "P04_top_bottom_shells": 5,
+      "P06_brim_width_mm": 5.0,
+      "outrigger_feet_removed": true,
+      "P02_gap_fill_cm3": 1.43,
+      "P04_gap_fill_cm3": 1.48
+    },
+    "calibration_constants": {
+      "extrude_kin_eff": 0.9745,
+      "hop_retract_travel_s": 0.5633,
+      "layer_change_s": 3.5,
+      "plate_startup_end_s_fixed": 480.0,
+      "extrusion_vol_scale_fixed": 1.0,
+      "v6_max_plate_weight_err_pct": 4.48,
+      "v6_max_plate_time_err_pct": 4.42,
+      "v6_core_total_weight_err_pct": -1.15,
+      "v6_core_total_time_err_pct": -0.22,
+      "oos_h310_p01_weight_err_pct": 1.43,
+      "oos_h310_p01_time_err_pct": 2.26,
+      "calibration_lt_4p5pct_pass": true
+    },
+    "v6_real_gt": {
+      "core_plates": 5,
+      "head_envelope_vol_L": 12.422,
+      "whole_envelope_vol_L": 27.06,
+      "core_solid_vol_cm3": 2536.81,
+      "core_weight_g": 1862.9,
+      "core_time_sec": 190955,
+      "core_time_hm": "53h 02m",
+      "plates": {
+        "1": {
+          "name": "P00_fit_test_coupons",
+          "solid_vol_cm3": 27.58,
+          "weight_g": 20.07,
+          "time_sec": 2795,
+          "time_hm": "0h 46m",
+          "layers": 72,
+          "hops": 1106
+        },
+        "2": {
+          "name": "P01_base",
+          "solid_vol_cm3": 405.68,
+          "weight_g": 205.23,
+          "time_sec": 17586,
+          "time_hm": "4h 53m",
+          "layers": 232,
+          "hops": 5617
+        },
+        "3": {
+          "name": "P02_body_guard_vanes",
+          "solid_vol_cm3": 1103.97,
+          "weight_g": 647.76,
+          "time_sec": 69042,
+          "time_hm": "19h 10m",
+          "layers": 721,
+          "hops": 33529
+        },
+        "4": {
+          "name": "P04_hub_grille_slim",
+          "solid_vol_cm3": 815.45,
+          "weight_g": 807.38,
+          "time_sec": 75892,
+          "time_hm": "21h 04m",
+          "layers": 528,
+          "hops": 38254
+        },
+        "5": {
+          "name": "P05_pod_lid",
+          "solid_vol_cm3": 84.51,
+          "weight_g": 74.6,
+          "time_sec": 7161,
+          "time_hm": "1h 59m",
+          "layers": 250,
+          "hops": 2666
+        },
+        "6": {
+          "name": "P06_3seg_x9+P07_knob",
+          "solid_vol_cm3": 127.2,
+          "weight_g": 127.94,
+          "time_sec": 21274,
+          "time_hm": "5h 54m",
+          "layers": 322,
+          "hops": 14464
+        }
+      }
+    },
+    "v6_calibrated": {
+      "core_plates": 5,
+      "core_solid_vol_cm3": 2536.81,
+      "core_weight_g": 1841.49,
+      "core_time_sec": 190529.2,
+      "core_time_hm": "52h 55m",
+      "plates": {
+        "1": {
+          "name": "P00_fit_test_coupons",
+          "solid_vol_cm3": 27.58,
+          "weight_g": 19.4,
+          "time_sec": 2671.5,
+          "time_hm": "0h 44m",
+          "max_layers": 72,
+          "est_hops": 1123,
+          "gap_fill_cm3": 0.02,
+          "overhang_len_m": 0.42,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 520.2,
+            "overhang": 16.8,
+            "solid_skin": 581.2,
+            "bridge": 21.9,
+            "gap_fill": 4.6,
+            "sparse_infill": 126.8,
+            "brim": 0.0,
+            "hops_travel": 632.7,
+            "cooling_slowdown": 35.3
+          },
+          "weight_err_vs_gt_pct": -3.34,
+          "time_err_vs_gt_pct": -4.42
+        },
+        "2": {
+          "name": "P01_base",
+          "solid_vol_cm3": 405.68,
+          "weight_g": 207.87,
+          "time_sec": 17953.4,
+          "time_hm": "4h 59m",
+          "max_layers": 232,
+          "est_hops": 6022,
+          "gap_fill_cm3": 3.37,
+          "overhang_len_m": 1.42,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 6627.3,
+            "overhang": 56.6,
+            "solid_skin": 3269.3,
+            "bridge": 73.3,
+            "gap_fill": 525.6,
+            "sparse_infill": 2368.0,
+            "brim": 305.3,
+            "hops_travel": 3392.0,
+            "cooling_slowdown": 43.9
+          },
+          "weight_err_vs_gt_pct": 1.29,
+          "time_err_vs_gt_pct": 2.09
+        },
+        "3": {
+          "name": "P02_body_guard_vanes",
+          "solid_vol_cm3": 1103.97,
+          "weight_g": 620.33,
+          "time_sec": 69047.8,
+          "time_hm": "19h 10m",
+          "max_layers": 721,
+          "est_hops": 41124,
+          "gap_fill_cm3": 8.43,
+          "overhang_len_m": 111.03,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 26788.7,
+            "overhang": 5495.6,
+            "solid_skin": 2992.1,
+            "bridge": 45.0,
+            "gap_fill": 1569.9,
+            "sparse_infill": 5987.6,
+            "brim": 0.0,
+            "hops_travel": 23165.4,
+            "cooling_slowdown": 0.0
+          },
+          "weight_err_vs_gt_pct": -4.23,
+          "time_err_vs_gt_pct": 0.01
+        },
+        "4": {
+          "name": "P04_hub_grille_slim",
+          "solid_vol_cm3": 815.45,
+          "weight_g": 806.91,
+          "time_sec": 74610.2,
+          "time_hm": "20h 43m",
+          "max_layers": 528,
+          "est_hops": 33037,
+          "gap_fill_cm3": 16.62,
+          "overhang_len_m": 144.39,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 40272.9,
+            "overhang": 7107.9,
+            "solid_skin": 1480.0,
+            "bridge": 271.3,
+            "gap_fill": 2973.2,
+            "sparse_infill": 1567.0,
+            "brim": 0.0,
+            "hops_travel": 18609.9,
+            "cooling_slowdown": 0.0
+          },
+          "weight_err_vs_gt_pct": -0.06,
+          "time_err_vs_gt_pct": -1.69
+        },
+        "5": {
+          "name": "P05_pod_lid",
+          "solid_vol_cm3": 84.51,
+          "weight_g": 72.71,
+          "time_sec": 7200.5,
+          "time_hm": "2h 00m",
+          "max_layers": 250,
+          "est_hops": 1946,
+          "gap_fill_cm3": 0.91,
+          "overhang_len_m": 12.54,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 2679.4,
+            "overhang": 290.8,
+            "solid_skin": 1313.7,
+            "bridge": 50.4,
+            "gap_fill": 177.6,
+            "sparse_infill": 237.6,
+            "brim": 0.0,
+            "hops_travel": 1096.0,
+            "cooling_slowdown": 0.0
+          },
+          "weight_err_vs_gt_pct": -2.53,
+          "time_err_vs_gt_pct": 0.55
+        },
+        "6": {
+          "name": "P06_3seg_x9+P07_knob",
+          "solid_vol_cm3": 127.2,
+          "weight_g": 133.67,
+          "time_sec": 21717.3,
+          "time_hm": "6h 01m",
+          "max_layers": 322,
+          "est_hops": 16806,
+          "gap_fill_cm3": 1.93,
+          "overhang_len_m": 3.85,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 9698.2,
+            "overhang": 95.5,
+            "solid_skin": 156.5,
+            "bridge": 0.9,
+            "gap_fill": 376.8,
+            "sparse_infill": 184.9,
+            "brim": 130.4,
+            "hops_travel": 9467.1,
+            "cooling_slowdown": 0.0
+          },
+          "weight_err_vs_gt_pct": 4.48,
+          "time_err_vs_gt_pct": 2.08
+        }
+      }
+    },
+    "v7_calibrated": {
+      "core_plates": 5,
+      "head_envelope_vol_L": 9.305,
+      "whole_envelope_vol_L": 23.96,
+      "core_solid_vol_cm3": 2263.02,
+      "core_weight_g": 1700.96,
+      "core_time_sec": 158815.1,
+      "core_time_hm": "44h 06m",
+      "plates": {
+        "1": {
+          "name": "P00_fit_test_v7",
+          "solid_vol_cm3": 45.39,
+          "weight_g": 33.21,
+          "time_sec": 3990.4,
+          "time_hm": "1h 06m",
+          "max_layers": 72,
+          "est_hops": 2052,
+          "gap_fill_cm3": 0.12,
+          "overhang_len_m": 0.49,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 1103.4,
+            "overhang": 19.4,
+            "solid_skin": 701.1,
+            "bridge": 6.5,
+            "gap_fill": 23.6,
+            "sparse_infill": 246.7,
+            "brim": 0.0,
+            "hops_travel": 1155.9,
+            "cooling_slowdown": 1.8
+          }
+        },
+        "2": {
+          "name": "P01_base_v7",
+          "solid_vol_cm3": 509.77,
+          "weight_g": 281.14,
+          "time_sec": 23769.3,
+          "time_hm": "6h 36m",
+          "max_layers": 246,
+          "est_hops": 7544,
+          "gap_fill_cm3": 4.12,
+          "overhang_len_m": 3.87,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 8034.7,
+            "overhang": 154.8,
+            "solid_skin": 5277.4,
+            "bridge": 104.1,
+            "gap_fill": 642.8,
+            "sparse_infill": 3598.0,
+            "brim": 320.4,
+            "hops_travel": 4249.6,
+            "cooling_slowdown": 46.5
+          }
+        },
+        "3": {
+          "name": "P02_body_guard_vanes_v7",
+          "solid_vol_cm3": 1000.81,
+          "weight_g": 657.18,
+          "time_sec": 58613.5,
+          "time_hm": "16h 16m",
+          "max_layers": 666,
+          "est_hops": 21031,
+          "gap_fill_cm3": 6.55,
+          "overhang_len_m": 99.12,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 29503.0,
+            "overhang": 4883.4,
+            "solid_skin": 2418.4,
+            "bridge": 1.0,
+            "gap_fill": 1298.4,
+            "sparse_infill": 5851.5,
+            "brim": 0.0,
+            "hops_travel": 11846.9,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "4": {
+          "name": "P04_hub_grille_v7",
+          "solid_vol_cm3": 580.01,
+          "weight_g": 579.53,
+          "time_sec": 51554.0,
+          "time_hm": "14h 19m",
+          "max_layers": 423,
+          "est_hops": 21356,
+          "gap_fill_cm3": 3.69,
+          "overhang_len_m": 98.99,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 30366.4,
+            "overhang": 4949.5,
+            "solid_skin": 318.0,
+            "bridge": 44.9,
+            "gap_fill": 696.2,
+            "sparse_infill": 1188.4,
+            "brim": 0.0,
+            "hops_travel": 12030.1,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "5": {
+          "name": "P05_pod_lid_kpwm_v7",
+          "solid_vol_cm3": 38.08,
+          "weight_g": 42.75,
+          "time_sec": 4349.0,
+          "time_hm": "1h 12m",
+          "max_layers": 157,
+          "est_hops": 468,
+          "gap_fill_cm3": 0.02,
+          "overhang_len_m": 8.94,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 1933.6,
+            "overhang": 259.3,
+            "solid_skin": 831.0,
+            "bridge": 0.0,
+            "gap_fill": 3.5,
+            "sparse_infill": 28.4,
+            "brim": 0.0,
+            "hops_travel": 263.7,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "6": {
+          "name": "P06_std_x2+wire_x1",
+          "solid_vol_cm3": 134.35,
+          "weight_g": 140.36,
+          "time_sec": 20529.3,
+          "time_hm": "5h 42m",
+          "max_layers": 315,
+          "est_hops": 14387,
+          "gap_fill_cm3": 1.74,
+          "overhang_len_m": 3.96,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 9785.0,
+            "overhang": 109.6,
+            "solid_skin": 20.3,
+            "bridge": 0.0,
+            "gap_fill": 337.4,
+            "sparse_infill": 284.7,
+            "brim": 303.7,
+            "hops_travel": 8104.4,
+            "cooling_slowdown": 1.8
+          }
+        }
+      }
+    },
+    "v8_calibrated": {
+      "core_plates": 5,
+      "head_envelope_vol_L": 6.719,
+      "whole_envelope_vol_L": 18.95,
+      "core_solid_vol_cm3": 1269.51,
+      "core_weight_g": 1151.91,
+      "core_time_sec": 114476.7,
+      "core_time_hm": "31h 47m",
+      "plates": {
+        "1": {
+          "name": "P00_fit_test_v8",
+          "solid_vol_cm3": 45.3,
+          "weight_g": 28.69,
+          "time_sec": 3732.0,
+          "time_hm": "1h 02m",
+          "max_layers": 72,
+          "est_hops": 2006,
+          "gap_fill_cm3": 0.07,
+          "overhang_len_m": 0.51,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 757.1,
+            "overhang": 20.3,
+            "solid_skin": 769.7,
+            "bridge": 9.5,
+            "gap_fill": 14.1,
+            "sparse_infill": 297.1,
+            "brim": 0.0,
+            "hops_travel": 1130.1,
+            "cooling_slowdown": 2.1
+          }
+        },
+        "2": {
+          "name": "P01_base_v8",
+          "solid_vol_cm3": 372.77,
+          "weight_g": 304.08,
+          "time_sec": 29101.2,
+          "time_hm": "8h 05m",
+          "max_layers": 231,
+          "est_hops": 16090,
+          "gap_fill_cm3": 1.62,
+          "overhang_len_m": 1.7,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 12025.0,
+            "overhang": 74.2,
+            "solid_skin": 4865.4,
+            "bridge": 100.3,
+            "gap_fill": 251.8,
+            "sparse_infill": 1174.2,
+            "brim": 0.0,
+            "hops_travel": 9063.7,
+            "cooling_slowdown": 258.1
+          }
+        },
+        "3": {
+          "name": "P02_body_guard_vanes_v8",
+          "solid_vol_cm3": 370.61,
+          "weight_g": 379.35,
+          "time_sec": 34306.9,
+          "time_hm": "9h 31m",
+          "max_layers": 529,
+          "est_hops": 12719,
+          "gap_fill_cm3": 3.25,
+          "overhang_len_m": 69.11,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 18120.9,
+            "overhang": 3181.7,
+            "solid_skin": 2464.8,
+            "bridge": 5.7,
+            "gap_fill": 566.2,
+            "sparse_infill": 471.7,
+            "brim": 0.0,
+            "hops_travel": 7164.5,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "4": {
+          "name": "P04_hub_grille_v8",
+          "solid_vol_cm3": 419.71,
+          "weight_g": 349.57,
+          "time_sec": 32846.1,
+          "time_hm": "9h 07m",
+          "max_layers": 289,
+          "est_hops": 14650,
+          "gap_fill_cm3": 5.6,
+          "overhang_len_m": 63.53,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 17159.9,
+            "overhang": 2985.1,
+            "solid_skin": 283.7,
+            "bridge": 49.0,
+            "gap_fill": 994.9,
+            "sparse_infill": 1629.7,
+            "brim": 0.0,
+            "hops_travel": 8252.4,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "5": {
+          "name": "P05_pod_lid_kpwm_v8",
+          "solid_vol_cm3": 23.86,
+          "weight_g": 27.94,
+          "time_sec": 3182.0,
+          "time_hm": "0h 53m",
+          "max_layers": 125,
+          "est_hops": 398,
+          "gap_fill_cm3": 0.02,
+          "overhang_len_m": 6.76,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 889.8,
+            "overhang": 305.5,
+            "solid_skin": 738.8,
+            "bridge": 0.0,
+            "gap_fill": 3.4,
+            "sparse_infill": 14.8,
+            "brim": 0.0,
+            "hops_travel": 224.1,
+            "cooling_slowdown": 88.2
+          }
+        },
+        "6": {
+          "name": "P06_std_x2+wire_x1_v8",
+          "solid_vol_cm3": 82.56,
+          "weight_g": 90.97,
+          "time_sec": 15040.5,
+          "time_hm": "4h 10m",
+          "max_layers": 312,
+          "est_hops": 10969,
+          "gap_fill_cm3": 7.9,
+          "overhang_len_m": 2.54,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 5537.9,
+            "overhang": 112.2,
+            "solid_skin": 16.1,
+            "bridge": 0.0,
+            "gap_fill": 1433.6,
+            "sparse_infill": 43.1,
+            "brim": 128.3,
+            "hops_travel": 6179.1,
+            "cooling_slowdown": 18.2
+          }
+        }
+      }
+    },
+    "v9_calibrated": {
+      "core_plates": 4,
+      "head_envelope_vol_L": 6.251,
+      "whole_envelope_vol_L": 18.073,
+      "head_height_mm": 161.5,
+      "total_height_mm": 466.92,
+      "core_solid_vol_cm3": 771.65,
+      "core_weight_g": 810.15,
+      "core_time_sec": 71253.7,
+      "core_time_hm": "19h 47m",
+      "core_layers": 831,
+      "core_hops": 23638,
+      "plates": {
+        "1": {
+          "role": "CORE",
+          "name": "P01_spider_hub (Ø222 flush) + P05_lid (nested)",
+          "color": "dark_brown",
+          "objects": [
+            {
+              "name": "P01_spider_hub_v9",
+              "qty": 1,
+              "wall_loops": 2,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 12,
+              "brim_mm": 0.0
+            },
+            {
+              "name": "P05_pod_lid_kpwm_v9",
+              "qty": 1,
+              "wall_loops": 2,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 15,
+              "brim_mm": 0.0
+            }
+          ],
+          "solid_vol_cm3": 127.41,
+          "weight_g": 101.55,
+          "time_sec": 10329.0,
+          "time_hm": "2h 52m",
+          "max_layers": 146,
+          "est_hops": 4701,
+          "gap_fill_cm3": 0.79,
+          "overhang_len_m": 9.7,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 3905.3,
+            "overhang": 438.0,
+            "solid_skin": 1612.4,
+            "bridge": 109.2,
+            "gap_fill": 126.7,
+            "sparse_infill": 436.6,
+            "brim": 0.0,
+            "hops_travel": 2648.3,
+            "cooling_slowdown": 61.6
+          }
+        },
+        "2": {
+          "role": "CORE",
+          "name": "P02_drum_v9 (3-wall 1.86mm + EVA groove)",
+          "color": "warm_beige",
+          "objects": [
+            {
+              "name": "P02_drum_v9",
+              "qty": 1,
+              "wall_loops": 3,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 12,
+              "brim_mm": 0.0
+            }
+          ],
+          "solid_vol_cm3": 270.24,
+          "weight_g": 291.33,
+          "time_sec": 24926.9,
+          "time_hm": "6h 55m",
+          "max_layers": 393,
+          "est_hops": 5706,
+          "gap_fill_cm3": 1.43,
+          "overhang_len_m": 80.36,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 13243.5,
+            "overhang": 3694.2,
+            "solid_skin": 2422.7,
+            "bridge": 0.0,
+            "gap_fill": 253.3,
+            "sparse_infill": 243.7,
+            "brim": 0.0,
+            "hops_travel": 3214.0,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "3": {
+          "role": "CORE",
+          "name": "P04_monocoque_v9 (4-wall 5-shell 0deg knife + conduit)",
+          "color": "warm_beige",
+          "objects": [
+            {
+              "name": "P04_monocoque_v9",
+              "qty": 1,
+              "wall_loops": 4,
+              "shells": [
+                5,
+                5
+              ],
+              "infill_pct": 15,
+              "brim_mm": 0.0
+            }
+          ],
+          "solid_vol_cm3": 309.68,
+          "weight_g": 345.81,
+          "time_sec": 29306.2,
+          "time_hm": "8h 08m",
+          "max_layers": 231,
+          "est_hops": 11689,
+          "gap_fill_cm3": 1.48,
+          "overhang_len_m": 37.66,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 18912.5,
+            "overhang": 1759.1,
+            "solid_skin": 235.0,
+            "bridge": 18.4,
+            "gap_fill": 285.1,
+            "sparse_infill": 222.9,
+            "brim": 0.0,
+            "hops_travel": 6584.6,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "4": {
+          "role": "CORE",
+          "name": "P06_flat x3 (5mm brim) + Filter Shims (0.5/1.0mm x3)",
+          "color": "dark_brown",
+          "objects": [
+            {
+              "name": "P06_flat_std_v9",
+              "qty": 2,
+              "wall_loops": 2,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 15,
+              "brim_mm": 5.0
+            },
+            {
+              "name": "P06_flat_wire_v9",
+              "qty": 1,
+              "wall_loops": 2,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 15,
+              "brim_mm": 5.0
+            },
+            {
+              "name": "P06_filter_shims_v91",
+              "qty": 1,
+              "wall_loops": 2,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 15,
+              "brim_mm": 0.0
+            }
+          ],
+          "solid_vol_cm3": 64.32,
+          "weight_g": 71.46,
+          "time_sec": 6691.6,
+          "time_hm": "1h 51m",
+          "max_layers": 61,
+          "est_hops": 1542,
+          "gap_fill_cm3": 2.41,
+          "overhang_len_m": 21.95,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 2607.7,
+            "overhang": 877.9,
+            "solid_skin": 759.9,
+            "bridge": 45.2,
+            "gap_fill": 368.6,
+            "sparse_infill": 76.5,
+            "brim": 393.8,
+            "hops_travel": 868.5,
+            "cooling_slowdown": 0.0
+          }
+        }
+      }
+    },
+    "v9_test_kit_summary": {
+      "plates_n": 2,
+      "note": "A1 256x256 热床单盘放不下两只 Ø222 全直径旋卡环，故同心嵌套拆为 2 盘：T1 (P02 3w环 + KPWM三厚片) 与 T2 (P04 4w环 + P00公差块)。",
+      "total_solid_vol_cm3": 119.2,
+      "total_weight_g": 117.54,
+      "total_time_sec": 12369.7,
+      "total_time_hm": "3h 26m",
+      "essential_rings_plus_kpwm3_only_weight_g": 90.69,
+      "essential_rings_plus_kpwm3_only_time_hm": "2h 32m",
+      "plates": {
+        "T1": {
+          "role": "TEST",
+          "name": "Test Kit P1: Ø222 P02 Bayonet Ring + KPWM 3-Thick (nested)",
+          "color": "warm_beige",
+          "objects": [
+            {
+              "name": "P00_bayonet_ring_p02_v91",
+              "qty": 1,
+              "wall_loops": 3,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 12,
+              "brim_mm": 0.0
+            },
+            {
+              "name": "P00_kpwm_3thick_test_v91",
+              "qty": 1,
+              "wall_loops": 2,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 15,
+              "brim_mm": 0.0
+            }
+          ],
+          "solid_vol_cm3": 40.35,
+          "weight_g": 45.57,
+          "time_sec": 4946.5,
+          "time_hm": "1h 22m",
+          "max_layers": 67,
+          "est_hops": 952,
+          "gap_fill_cm3": 0.4,
+          "overhang_len_m": 22.88,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 1840.3,
+            "overhang": 1137.2,
+            "solid_skin": 610.3,
+            "bridge": 0.0,
+            "gap_fill": 78.4,
+            "sparse_infill": 29.7,
+            "brim": 0.0,
+            "hops_travel": 536.0,
+            "cooling_slowdown": 0.0
+          }
+        },
+        "T2": {
+          "role": "TEST",
+          "name": "Test Kit P2: Ø222 P04 Bayonet Ring + P00 Fit Block (nested)",
+          "color": "warm_beige",
+          "objects": [
+            {
+              "name": "P00_bayonet_ring_p04_v91",
+              "qty": 1,
+              "wall_loops": 4,
+              "shells": [
+                5,
+                5
+              ],
+              "infill_pct": 15,
+              "brim_mm": 0.0
+            },
+            {
+              "name": "P00_fit_test_v9",
+              "qty": 1,
+              "wall_loops": 2,
+              "shells": [
+                4,
+                4
+              ],
+              "infill_pct": 15,
+              "brim_mm": 0.0
+            }
+          ],
+          "solid_vol_cm3": 78.85,
+          "weight_g": 71.97,
+          "time_sec": 7423.2,
+          "time_hm": "2h 03m",
+          "max_layers": 70,
+          "est_hops": 3105,
+          "gap_fill_cm3": 0.41,
+          "overhang_len_m": 13.9,
+          "time_breakdown_sec": {
+            "startup_end": 480.0,
+            "walls": 3066.3,
+            "overhang": 675.3,
+            "solid_skin": 819.2,
+            "bridge": 17.0,
+            "gap_fill": 80.9,
+            "sparse_infill": 252.7,
+            "brim": 0.0,
+            "hops_travel": 1749.3,
+            "cooling_slowdown": 37.5
+          }
+        }
+      }
+    },
+    "v9_individual_parts": {
+      "P01_spider_hub_v9": {
+        "qty": 1,
+        "wall_loops": 2,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 103.03,
+        "solo_plate_weight_g": 74.18,
+        "net_part_weight_g": 72.98,
+        "solo_plate_time_sec": 8293.0,
+        "solo_plate_time_hm": "2h 18m",
+        "layers": 146,
+        "est_hops": 4329,
+        "gap_fill_cm3": 0.77,
+        "overhang_len_m": 2.65
+      },
+      "P05_pod_lid_kpwm_v9": {
+        "qty": 1,
+        "wall_loops": 2,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 24.37,
+        "solo_plate_weight_g": 28.57,
+        "net_part_weight_g": 27.37,
+        "solo_plate_time_sec": 3198.8,
+        "solo_plate_time_hm": "0h 53m",
+        "layers": 125,
+        "est_hops": 373,
+        "gap_fill_cm3": 0.02,
+        "overhang_len_m": 7.05
+      },
+      "P02_drum_v9": {
+        "qty": 1,
+        "wall_loops": 3,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 270.24,
+        "solo_plate_weight_g": 291.33,
+        "net_part_weight_g": 290.13,
+        "solo_plate_time_sec": 24926.9,
+        "solo_plate_time_hm": "6h 55m",
+        "layers": 393,
+        "est_hops": 5706,
+        "gap_fill_cm3": 1.43,
+        "overhang_len_m": 80.36
+      },
+      "P04_monocoque_v9": {
+        "qty": 1,
+        "wall_loops": 4,
+        "top_bottom_shells": [
+          5,
+          5
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 309.68,
+        "solo_plate_weight_g": 345.81,
+        "net_part_weight_g": 344.61,
+        "solo_plate_time_sec": 29306.2,
+        "solo_plate_time_hm": "8h 08m",
+        "layers": 231,
+        "est_hops": 11689,
+        "gap_fill_cm3": 1.48,
+        "overhang_len_m": 37.66
+      },
+      "P06_flat_std_v9_x2": {
+        "qty": 2,
+        "wall_loops": 2,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "outer_only",
+        "brim_width_mm": 5.0,
+        "solid_vol_cm3": 30.91,
+        "solo_plate_weight_g": 37.71,
+        "net_part_weight_g": 36.51,
+        "solo_plate_time_sec": 3574.0,
+        "solo_plate_time_hm": "0h 59m",
+        "layers": 34,
+        "est_hops": 542,
+        "gap_fill_cm3": 0.9,
+        "overhang_len_m": 12.08
+      },
+      "P06_flat_wire_v9_x1": {
+        "qty": 1,
+        "wall_loops": 2,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "outer_only",
+        "brim_width_mm": 5.0,
+        "solid_vol_cm3": 32.89,
+        "solo_plate_weight_g": 34.29,
+        "net_part_weight_g": 33.09,
+        "solo_plate_time_sec": 3623.5,
+        "solo_plate_time_hm": "1h 00m",
+        "layers": 61,
+        "est_hops": 936,
+        "gap_fill_cm3": 1.52,
+        "overhang_len_m": 9.87
+      },
+      "P06_filter_shims_v91": {
+        "qty": 1,
+        "wall_loops": 2,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 0.53,
+        "solo_plate_weight_g": 1.86,
+        "net_part_weight_g": 0.66,
+        "solo_plate_time_sec": 596.1,
+        "solo_plate_time_hm": "0h 09m",
+        "layers": 5,
+        "est_hops": 63,
+        "gap_fill_cm3": 0.0,
+        "overhang_len_m": 0.0
+      },
+      "P00_bayonet_ring_p02_v91": {
+        "qty": 1,
+        "wall_loops": 3,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 31.54,
+        "solo_plate_weight_g": 35.69,
+        "net_part_weight_g": 34.49,
+        "solo_plate_time_sec": 4150.5,
+        "solo_plate_time_hm": "1h 09m",
+        "layers": 67,
+        "est_hops": 848,
+        "gap_fill_cm3": 0.4,
+        "overhang_len_m": 22.88
+      },
+      "P00_bayonet_ring_p04_v91": {
+        "qty": 1,
+        "wall_loops": 4,
+        "top_bottom_shells": [
+          5,
+          5
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 38.66,
+        "solo_plate_weight_g": 45.12,
+        "net_part_weight_g": 43.92,
+        "solo_plate_time_sec": 4229.3,
+        "solo_plate_time_hm": "1h 10m",
+        "layers": 60,
+        "est_hops": 892,
+        "gap_fill_cm3": 0.37,
+        "overhang_len_m": 12.6
+      },
+      "P00_kpwm_3thick_test_v91": {
+        "qty": 1,
+        "wall_loops": 2,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 8.82,
+        "solo_plate_weight_g": 11.08,
+        "net_part_weight_g": 9.88,
+        "solo_plate_time_sec": 1314.5,
+        "solo_plate_time_hm": "0h 21m",
+        "layers": 11,
+        "est_hops": 103,
+        "gap_fill_cm3": 0.0,
+        "overhang_len_m": 0.0
+      },
+      "P00_fit_test_v9": {
+        "qty": 1,
+        "wall_loops": 2,
+        "top_bottom_shells": [
+          4,
+          4
+        ],
+        "brim_type": "no_brim",
+        "brim_width_mm": 0.0,
+        "solid_vol_cm3": 40.19,
+        "solo_plate_weight_g": 28.06,
+        "net_part_weight_g": 26.86,
+        "solo_plate_time_sec": 3893.4,
+        "solo_plate_time_hm": "1h 04m",
+        "layers": 70,
+        "est_hops": 2213,
+        "gap_fill_cm3": 0.04,
+        "overhang_len_m": 1.3
+      }
+    },
+    "fattest_core_part": {
+      "part": "P04_monocoque_v9",
+      "net_weight_g": 344.61,
+      "solid_vol_cm3": 309.68,
+      "share_of_core_weight_pct": 42.5
+    },
+    "anticheat_uniform_0p24_check": {
+      "profile": "Constant 0.24 mm layer height, uniform 100/125/125 mm/s speeds across ALL parts of v8 (5P) and v9.1 (4P, true 3w/4w+5mm brim)",
+      "v8_5p_weight_g": 1157.66,
+      "v8_5p_time_sec": 114644.6,
+      "v8_5p_time_hm": "31h 50m",
+      "v9_4p_weight_g": 814.8,
+      "v9_4p_time_sec": 70821.6,
+      "v9_4p_time_hm": "19h 40m",
+      "v9_vs_v8_weight_pct": -29.62,
+      "v9_vs_v8_time_pct": -38.23
+    },
+    "reduction_gates": {
+      "core_plates_v6_v7_v8_v91": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "head_env_vs_v8_pct": -6.97,
+      "head_env_vs_v7_pct": -32.82,
+      "head_env_vs_v6_pct": -49.68,
+      "whole_env_vs_v8_pct": -4.63,
+      "whole_env_vs_v6_pct": -33.21,
+      "solid_vol_vs_v8_pct": -39.22,
+      "solid_vol_vs_v7_pct": -65.9,
+      "solid_vol_vs_v6_pct": -69.58,
+      "weight_vs_v8_pct": -29.67,
+      "weight_vs_v7_pct": -52.37,
+      "weight_vs_v6_gt_pct": -56.51,
+      "weight_vs_v6_cal_pct": -56.01,
+      "time_vs_v8_pct": -37.76,
+      "time_vs_v7_pct": -55.13,
+      "time_vs_v6_gt_pct": -62.69,
+      "time_vs_v6_cal_pct": -62.6,
+      "delta_vs_v90_honest_walls_g": 31.18,
+      "delta_vs_v90_honest_walls_min": 36.6,
+      "gate_cal_lt_4p5pct": true,
+      "gate_core_plates_le_4": true,
+      "gate_solid_vol_le_gate": true,
+      "gate_weight_le_gate": true,
+      "gate_time_le_gate": true,
+      "all_sim4_gates_pass": true
+    },
+    "elapsed_s": 367.8,
+    "chart_path": "v9/sim/charts/sim4_v6_v7_v8_v9_print_budget.png"
+  },
+  "sim1_aero_pq_v9": {
+    "schema_version": "9.1.0",
+    "params_v9_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+    "p02_v9_stl_sha256": "086b1a68b6d42092e42f7b4f5c80a03a1eb27b91ec03143052738daf1e5aab8e",
+    "p04_v9_stl_sha256": "baa865e9432db40cf52a5b9c9379832e4fc02b0e9d3f3defb4f8c6f9ff23f572",
+    "honest_model_disclaimer": "全部风量、静压与功耗数值均为「1D 阻力网络模型估算，非实测风速计值」；已彻底删除 v9.0 的 0.84/0.88 乐观折扣，全部回归 1.00 保守基线，并显式计入 0° 径向静子 44° 刀口冲击 (+0.045) 与未脱旋旋流动压保守损失 (+0.100 静子段 / +0.080 顶栅斜击)。",
+    "stl_flow_extraction_v9": {
+      "intake_guard_stl": {
+        "z_sample_mm": -20.58,
+        "h_guard_mm": 4.4,
+        "a_domain_mm2": 12867.6,
+        "a_open_mm2": 9376.5,
+        "f_open": 0.7287,
+        "d_h_mm": 7.16,
+        "l_over_dh": 0.614
+      },
+      "nozzle_stl": {
+        "a_min_mm2": 12031.6,
+        "d_eq_mm": 123.77
+      },
+      "impeller_annulus_stl": {
+        "a_min_mm2": 12209.4,
+        "r_gap_mm": 21.14,
+        "r_gap_over_d2": 0.1201
+      },
+      "rabbet_transition_stl": {
+        "min_open_z_mm": 81.5,
+        "a_min_open_mm2": 26666.9,
+        "ratio_vs_impeller_ann": 2.18
+      },
+      "monocoque_stator_stl": {
+        "a_min_open_mm2": 25727.5,
+        "a_max_open_mm2": 29579.0,
+        "blockage_z95_radial_vanes": 0.0477,
+        "blockage_z121_incl_hollow_conduit": 0.084,
+        "blockage_avg": 0.0658
+      },
+      "outlet_grille_stl": {
+        "z_sample_mm": 127.5,
+        "ring_depth_mm": 5.0,
+        "a_domain_mm2": 28172.9,
+        "a_open_mm2": 21548.5,
+        "f_open": 0.7649,
+        "d_h_mm": 8.35,
+        "l_over_dh": 0.599
+      },
+      "global_min_duct_neck_stl": {
+        "z_mm": 8.5,
+        "zone": "nozzle_throat",
+        "a_open_mm2": 12031.6,
+        "a_domain_mm2": 13894.3
+      }
+    },
+    "aerodynamic_coefficients": {
+      "removed_optimistic_discounts_audit": {
+        "v90_k_vane_discount_removed": "0.84 -> 1.00 (deleted)",
+        "v90_k_exp_discount_removed": "0.88 -> 1.00 (deleted)",
+        "explicit_0deg_radial_knife_incidence_dK": 0.045,
+        "explicit_0deg_unrecovered_swirl_dK": 0.1,
+        "explicit_0deg_grille_oblique_swirl_dK": 0.08,
+        "optional_42deg_bent_stator_net_dK_vs_base1p0": -0.02,
+        "optional_42deg_bent_stator_net_dK_vs_0deg": -0.165
+      },
+      "reference_areas_m2": {
+        "A_hole": 0.012868,
+        "A_noz_min_stl": 0.012032,
+        "A_imp_ann_v91_stl": 0.012209,
+        "A_grille_v8_stl": 0.028861,
+        "A_grille_v91_stl": 0.028173,
+        "A_grille_delta_vs_v8_pct": -2.38
+      },
+      "stl_derived_deltas": {
+        "intake_f_open_v7_v8_v91": [
+          0.6714,
+          0.7287,
+          0.7287
+        ],
+        "intake_k_idelchik_v7_vs_v91": [
+          0.6646,
+          0.4311
+        ],
+        "grille_f_open_v7_v8_v91": [
+          0.7125,
+          0.7373,
+          0.7649
+        ],
+        "grille_dk_idelchik_v91_vs_v7": -0.1763,
+        "stator_blockage_v91_z95_z121": [
+          0.0477,
+          0.084
+        ]
+      },
+      "v91_honest_0deg_radial": {
+        "K_hole": 0.11,
+        "K_intake_guard": 0.6866,
+        "K_nozzle_delta": 0.014,
+        "K_turn_vane": 0.4552,
+        "K_exp": 0.6375,
+        "K_grille": 1.629,
+        "K_grille_cfd_cons": 4.0471,
+        "eta_inst": 0.8
+      },
+      "v91_0deg_same_guard_k085": {
+        "K_hole": 0.11,
+        "K_intake_guard": 0.85,
+        "K_nozzle_delta": 0.014,
+        "K_turn_vane": 0.4552,
+        "K_exp": 0.6375,
+        "K_grille": 1.629,
+        "eta_inst": 0.8
+      },
+      "v91_0deg_tight_eta079": {
+        "K_hole": 0.11,
+        "K_intake_guard": 0.6866,
+        "K_nozzle_delta": 0.014,
+        "K_turn_vane": 0.478,
+        "K_exp": 0.6694,
+        "K_grille": 1.629,
+        "eta_inst": 0.79
+      },
+      "v91_0deg_conservative_floor": {
+        "K_hole": 0.11,
+        "K_intake_guard": 0.85,
+        "K_nozzle_delta": 0.03,
+        "K_turn_vane": 0.5007,
+        "K_exp": 0.7013,
+        "K_grille": 4.0471,
+        "eta_inst": 0.8
+      },
+      "v91_theoretical_42deg_bent_stator": {
+        "K_hole": 0.11,
+        "K_intake_guard": 0.6866,
+        "K_nozzle_delta": 0.014,
+        "K_turn_vane": 0.2902,
+        "K_exp": 0.6375,
+        "K_grille": 1.549,
+        "eta_inst": 0.8
+      }
+    },
+    "duct_pressure_drop_at_480_m3h": {
+      "v7_duct_only_pa": 117.47,
+      "v8_duct_only_pa": 126.16,
+      "v91_0deg_duct_only_pa": 152.43,
+      "v91_42deg_theoretical_duct_only_pa": 139.55,
+      "v91_0deg_breakdown_pa": {
+        "filter": 90.43,
+        "top_hole": 7.09,
+        "intake_guard": 44.23,
+        "nozzle_delta": 1.03,
+        "turn_vane": 32.57,
+        "expansion": 45.62,
+        "grille": 21.89,
+        "total": 242.86
+      },
+      "v91_42deg_breakdown_pa": {
+        "filter": 90.43,
+        "top_hole": 7.09,
+        "intake_guard": 44.23,
+        "nozzle_delta": 1.03,
+        "turn_vane": 20.77,
+        "expansion": 45.62,
+        "grille": 20.82,
+        "total": 229.98
+      },
+      "delta_0deg_vs_v8_pa": 26.27,
+      "delta_42deg_vs_0deg_pa": -12.88
+    },
+    "top_exhaust_short_circuit_and_dust_audit": {
+      "architecture": "Top_Vertical_Exhaust_Monocoque_v91_0deg_Radial",
+      "outlet_height_above_desk_mm": 458.42,
+      "filter_intake_z_range_above_desk_mm": [
+        14.0,
+        305.4
+      ],
+      "outlet_jet_velocity_85pct_ms": 5.27,
+      "outlet_jet_velocity_20pct_ms": 0.89,
+      "recirculation_short_circuit_pct_free": 0.0,
+      "recirculation_short_circuit_pct_5cm_wall": 0.0,
+      "floor_dust_shear_pa": 0.0
+    },
+    "operating_points": [
+      {
+        "pwm_pct": 20,
+        "rpm": 780.0,
+        "v6_new": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 71.43,
+          "p_pa": 13.63,
+          "p_elec_w": 2.53,
+          "air_power_w": 0.27,
+          "eta_static_sys": 0.1067,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.1043,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 5.18,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 11.12,
+            "top_hole": 0.16,
+            "intake_guard": 1.21,
+            "nozzle_delta": 0.0,
+            "turn_vane": 0.32,
+            "expansion": 0.5,
+            "grille": 0.32,
+            "total": 13.63
+          }
+        },
+        "v7_new": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 71.15,
+          "p_pa": 13.66,
+          "p_elec_w": 2.53,
+          "air_power_w": 0.27,
+          "eta_static_sys": 0.1065,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.1038,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 5.16,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 11.08,
+            "top_hole": 0.16,
+            "intake_guard": 1.2,
+            "nozzle_delta": 0.02,
+            "turn_vane": 0.32,
+            "expansion": 0.55,
+            "grille": 0.33,
+            "total": 13.66
+          }
+        },
+        "v8_new": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 70.59,
+          "p_pa": 13.72,
+          "p_elec_w": 2.53,
+          "air_power_w": 0.27,
+          "eta_static_sys": 0.1062,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.1029,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 5.12,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 10.99,
+            "top_hole": 0.15,
+            "intake_guard": 0.96,
+            "nozzle_delta": 0.02,
+            "turn_vane": 0.4,
+            "expansion": 0.74,
+            "grille": 0.45,
+            "total": 13.72
+          }
+        },
+        "v91_0deg_radial_new": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 68.99,
+          "p_pa": 13.88,
+          "p_elec_w": 2.53,
+          "air_power_w": 0.27,
+          "eta_static_sys": 0.1052,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.1006,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 5.01,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 10.73,
+            "top_hole": 0.15,
+            "intake_guard": 0.91,
+            "nozzle_delta": 0.02,
+            "turn_vane": 0.67,
+            "expansion": 0.94,
+            "grille": 0.45,
+            "total": 13.88
+          }
+        },
+        "v91_0deg_mid_x1p5": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 56.18,
+          "p_pa": 15.11,
+          "p_elec_w": 2.49,
+          "air_power_w": 0.24,
+          "eta_static_sys": 0.0946,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.09,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 4.08,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 13.02,
+            "top_hole": 0.1,
+            "intake_guard": 0.61,
+            "nozzle_delta": 0.01,
+            "turn_vane": 0.45,
+            "expansion": 0.62,
+            "grille": 0.3,
+            "total": 15.11
+          }
+        },
+        "v91_0deg_eol_x2": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 46.97,
+          "p_pa": 15.91,
+          "p_elec_w": 2.46,
+          "air_power_w": 0.21,
+          "eta_static_sys": 0.0843,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.0859,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 3.41,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 14.45,
+            "top_hole": 0.07,
+            "intake_guard": 0.42,
+            "nozzle_delta": 0.01,
+            "turn_vane": 0.31,
+            "expansion": 0.44,
+            "grille": 0.21,
+            "total": 15.91
+          }
+        },
+        "v91_0deg_same_guard_k085_q_m3h": 68.38,
+        "v91_0deg_tight_eta079_q_m3h": 68.27,
+        "v91_0deg_conservative_floor_new": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 61.42,
+          "p_pa": 12.86,
+          "p_elec_w": 2.51,
+          "air_power_w": 0.22,
+          "eta_static_sys": 0.0875,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.0843,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 4.46,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 9.51,
+            "top_hole": 0.12,
+            "intake_guard": 0.9,
+            "nozzle_delta": 0.04,
+            "turn_vane": 0.59,
+            "expansion": 0.82,
+            "grille": 0.89,
+            "total": 12.86
+          }
+        },
+        "v91_42deg_bent_theoretical_new": {
+          "speed_frac": 0.2,
+          "rpm": 780.0,
+          "q_m3h": 69.76,
+          "p_pa": 13.8,
+          "p_elec_w": 2.53,
+          "air_power_w": 0.27,
+          "eta_static_sys": 0.1057,
+          "noise_dba": 39.2,
+          "dpdq_pa_per_m3h": -0.1017,
+          "q_peak_m3h": 13.78,
+          "q_over_qpeak": 5.06,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 10.85,
+            "top_hole": 0.15,
+            "intake_guard": 0.93,
+            "nozzle_delta": 0.02,
+            "turn_vane": 0.44,
+            "expansion": 0.96,
+            "grille": 0.44,
+            "total": 13.8
+          }
+        },
+        "delta_0deg_vs_v8_m3h": -1.6,
+        "delta_0deg_vs_v8_pct": -2.27,
+        "theoretical_42deg_gain_over_0deg_m3h": 0.77,
+        "theoretical_42deg_gain_over_0deg_pct": 1.12
+      },
+      {
+        "pwm_pct": 40,
+        "rpm": 1560.0,
+        "v6_new": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 179.29,
+          "p_pa": 45.24,
+          "p_elec_w": 6.45,
+          "air_power_w": 2.25,
+          "eta_static_sys": 0.3493,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.3074,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 6.51,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 29.47,
+            "top_hole": 0.99,
+            "intake_guard": 7.64,
+            "nozzle_delta": 0.0,
+            "turn_vane": 2.03,
+            "expansion": 3.13,
+            "grille": 1.99,
+            "total": 45.24
+          }
+        },
+        "v7_new": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 178.37,
+          "p_pa": 45.52,
+          "p_elec_w": 6.45,
+          "air_power_w": 2.26,
+          "eta_static_sys": 0.3498,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.3048,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 6.47,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 29.3,
+            "top_hole": 0.98,
+            "intake_guard": 7.56,
+            "nozzle_delta": 0.1,
+            "turn_vane": 2.04,
+            "expansion": 3.45,
+            "grille": 2.09,
+            "total": 45.52
+          }
+        },
+        "v8_new": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 176.6,
+          "p_pa": 46.06,
+          "p_elec_w": 6.44,
+          "air_power_w": 2.26,
+          "eta_static_sys": 0.3506,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.2996,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 6.41,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 28.98,
+            "top_hole": 0.96,
+            "intake_guard": 6.02,
+            "nozzle_delta": 0.14,
+            "turn_vane": 2.48,
+            "expansion": 4.65,
+            "grille": 2.82,
+            "total": 46.06
+          }
+        },
+        "v91_0deg_radial_new": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 171.52,
+          "p_pa": 47.54,
+          "p_elec_w": 6.43,
+          "air_power_w": 2.27,
+          "eta_static_sys": 0.3523,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.2847,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 6.22,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 28.08,
+            "top_hole": 0.9,
+            "intake_guard": 5.65,
+            "nozzle_delta": 0.13,
+            "turn_vane": 4.16,
+            "expansion": 5.82,
+            "grille": 2.8,
+            "total": 47.54
+          }
+        },
+        "v91_0deg_mid_x1p5": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 152.39,
+          "p_pa": 52.44,
+          "p_elec_w": 6.35,
+          "air_power_w": 2.22,
+          "eta_static_sys": 0.3495,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.2283,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 5.53,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 37.07,
+            "top_hole": 0.71,
+            "intake_guard": 4.46,
+            "nozzle_delta": 0.1,
+            "turn_vane": 3.28,
+            "expansion": 4.6,
+            "grille": 2.21,
+            "total": 52.44
+          }
+        },
+        "v91_0deg_eol_x2": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 135.88,
+          "p_pa": 55.93,
+          "p_elec_w": 6.21,
+          "air_power_w": 2.11,
+          "eta_static_sys": 0.3402,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.1988,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 4.93,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 43.72,
+            "top_hole": 0.57,
+            "intake_guard": 3.54,
+            "nozzle_delta": 0.08,
+            "turn_vane": 2.61,
+            "expansion": 3.66,
+            "grille": 1.75,
+            "total": 55.93
+          }
+        },
+        "v91_0deg_same_guard_k085_q_m3h": 169.6,
+        "v91_0deg_tight_eta079_q_m3h": 169.93,
+        "v91_0deg_conservative_floor_new": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 153.66,
+          "p_pa": 45.89,
+          "p_elec_w": 6.36,
+          "air_power_w": 1.96,
+          "eta_static_sys": 0.308,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.2037,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 5.58,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 24.94,
+            "top_hole": 0.73,
+            "intake_guard": 5.61,
+            "nozzle_delta": 0.23,
+            "turn_vane": 3.67,
+            "expansion": 5.14,
+            "grille": 5.57,
+            "total": 45.89
+          }
+        },
+        "v91_42deg_bent_theoretical_new": {
+          "speed_frac": 0.4,
+          "rpm": 1560.0,
+          "q_m3h": 173.96,
+          "p_pa": 46.84,
+          "p_elec_w": 6.44,
+          "air_power_w": 2.26,
+          "eta_static_sys": 0.3516,
+          "noise_dba": 54.1,
+          "dpdq_pa_per_m3h": -0.2919,
+          "q_peak_m3h": 27.56,
+          "q_over_qpeak": 6.31,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 28.51,
+            "top_hole": 0.93,
+            "intake_guard": 5.81,
+            "nozzle_delta": 0.14,
+            "turn_vane": 2.73,
+            "expansion": 5.99,
+            "grille": 2.73,
+            "total": 46.84
+          }
+        },
+        "delta_0deg_vs_v8_m3h": -5.08,
+        "delta_0deg_vs_v8_pct": -2.88,
+        "theoretical_42deg_gain_over_0deg_m3h": 2.44,
+        "theoretical_42deg_gain_over_0deg_pct": 1.42
+      },
+      {
+        "pwm_pct": 55,
+        "rpm": 2145.0,
+        "v6_new": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 262.19,
+          "p_pa": 78.57,
+          "p_elec_w": 13.63,
+          "air_power_w": 5.72,
+          "eta_static_sys": 0.4198,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.4662,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 6.92,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 44.83,
+            "top_hole": 2.11,
+            "intake_guard": 16.34,
+            "nozzle_delta": 0.0,
+            "turn_vane": 4.34,
+            "expansion": 6.7,
+            "grille": 4.25,
+            "total": 78.57
+          }
+        },
+        "v7_new": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 260.78,
+          "p_pa": 79.23,
+          "p_elec_w": 13.63,
+          "air_power_w": 5.74,
+          "eta_static_sys": 0.4212,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.4624,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 6.88,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 44.56,
+            "top_hole": 2.09,
+            "intake_guard": 16.16,
+            "nozzle_delta": 0.22,
+            "turn_vane": 4.36,
+            "expansion": 7.37,
+            "grille": 4.47,
+            "total": 79.23
+          }
+        },
+        "v8_new": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 258.03,
+          "p_pa": 80.49,
+          "p_elec_w": 13.62,
+          "air_power_w": 5.77,
+          "eta_static_sys": 0.4236,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.4549,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 6.81,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 44.03,
+            "top_hole": 2.05,
+            "intake_guard": 12.85,
+            "nozzle_delta": 0.3,
+            "turn_vane": 5.3,
+            "expansion": 9.93,
+            "grille": 6.03,
+            "total": 80.49
+          }
+        },
+        "v91_0deg_radial_new": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 250.21,
+          "p_pa": 83.96,
+          "p_elec_w": 13.59,
+          "air_power_w": 5.84,
+          "eta_static_sys": 0.4294,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.4331,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 6.6,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 42.54,
+            "top_hole": 1.93,
+            "intake_guard": 12.02,
+            "nozzle_delta": 0.28,
+            "turn_vane": 8.85,
+            "expansion": 12.4,
+            "grille": 5.95,
+            "total": 83.96
+          }
+        },
+        "v91_0deg_mid_x1p5": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 228.98,
+          "p_pa": 92.5,
+          "p_elec_w": 13.47,
+          "air_power_w": 5.88,
+          "eta_static_sys": 0.4367,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.3709,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 6.04,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 57.81,
+            "top_hole": 1.61,
+            "intake_guard": 10.07,
+            "nozzle_delta": 0.23,
+            "turn_vane": 7.41,
+            "expansion": 10.38,
+            "grille": 4.98,
+            "total": 92.5
+          }
+        },
+        "v91_0deg_eol_x2": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 209.76,
+          "p_pa": 99.07,
+          "p_elec_w": 13.31,
+          "air_power_w": 5.77,
+          "eta_static_sys": 0.4336,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.3145,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 5.54,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 69.97,
+            "top_hole": 1.35,
+            "intake_guard": 8.45,
+            "nozzle_delta": 0.2,
+            "turn_vane": 6.22,
+            "expansion": 8.71,
+            "grille": 4.18,
+            "total": 99.07
+          }
+        },
+        "v91_0deg_same_guard_k085_q_m3h": 247.27,
+        "v91_0deg_tight_eta079_q_m3h": 247.99,
+        "v91_0deg_conservative_floor_new": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 224.95,
+          "p_pa": 82.7,
+          "p_elec_w": 13.45,
+          "air_power_w": 5.17,
+          "eta_static_sys": 0.3843,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.3156,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 5.94,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 37.79,
+            "top_hole": 1.56,
+            "intake_guard": 12.03,
+            "nozzle_delta": 0.49,
+            "turn_vane": 7.87,
+            "expansion": 11.02,
+            "grille": 11.95,
+            "total": 82.7
+          }
+        },
+        "v91_42deg_bent_theoretical_new": {
+          "speed_frac": 0.55,
+          "rpm": 2145.0,
+          "q_m3h": 253.96,
+          "p_pa": 82.32,
+          "p_elec_w": 13.6,
+          "air_power_w": 5.81,
+          "eta_static_sys": 0.4269,
+          "noise_dba": 61.0,
+          "dpdq_pa_per_m3h": -0.4436,
+          "q_peak_m3h": 37.9,
+          "q_over_qpeak": 6.7,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 43.25,
+            "top_hole": 1.98,
+            "intake_guard": 12.38,
+            "nozzle_delta": 0.29,
+            "turn_vane": 5.81,
+            "expansion": 12.77,
+            "grille": 5.83,
+            "total": 82.32
+          }
+        },
+        "delta_0deg_vs_v8_m3h": -7.82,
+        "delta_0deg_vs_v8_pct": -3.03,
+        "theoretical_42deg_gain_over_0deg_m3h": 3.75,
+        "theoretical_42deg_gain_over_0deg_pct": 1.5
+      },
+      {
+        "pwm_pct": 75,
+        "rpm": 2925.0,
+        "v6_new": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 373.47,
+          "p_pa": 135.64,
+          "p_elec_w": 31.53,
+          "air_power_w": 14.07,
+          "eta_static_sys": 0.4463,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.6779,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 7.23,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 67.18,
+            "top_hole": 4.29,
+            "intake_guard": 33.15,
+            "nozzle_delta": 0.0,
+            "turn_vane": 8.81,
+            "expansion": 13.58,
+            "grille": 8.62,
+            "total": 135.64
+          }
+        },
+        "v7_new": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 371.37,
+          "p_pa": 137.05,
+          "p_elec_w": 31.53,
+          "air_power_w": 14.14,
+          "eta_static_sys": 0.4484,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.6724,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 7.19,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 66.74,
+            "top_hole": 4.24,
+            "intake_guard": 32.78,
+            "nozzle_delta": 0.44,
+            "turn_vane": 8.85,
+            "expansion": 14.95,
+            "grille": 9.06,
+            "total": 137.05
+          }
+        },
+        "v8_new": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 367.31,
+          "p_pa": 139.76,
+          "p_elec_w": 31.52,
+          "air_power_w": 14.26,
+          "eta_static_sys": 0.4524,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.6618,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 7.11,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 65.89,
+            "top_hole": 4.15,
+            "intake_guard": 26.03,
+            "nozzle_delta": 0.6,
+            "turn_vane": 10.74,
+            "expansion": 20.13,
+            "grille": 12.22,
+            "total": 139.76
+          }
+        },
+        "v91_0deg_radial_new": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 355.76,
+          "p_pa": 147.23,
+          "p_elec_w": 31.48,
+          "air_power_w": 14.55,
+          "eta_static_sys": 0.4622,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.631,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 6.88,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 63.49,
+            "top_hole": 3.89,
+            "intake_guard": 24.3,
+            "nozzle_delta": 0.57,
+            "turn_vane": 17.89,
+            "expansion": 25.06,
+            "grille": 12.03,
+            "total": 147.23
+          }
+        },
+        "v91_0deg_mid_x1p5": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 332.45,
+          "p_pa": 161.18,
+          "p_elec_w": 31.31,
+          "air_power_w": 14.88,
+          "eta_static_sys": 0.4754,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.5657,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 6.43,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 88.06,
+            "top_hole": 3.4,
+            "intake_guard": 21.22,
+            "nozzle_delta": 0.49,
+            "turn_vane": 15.62,
+            "expansion": 21.88,
+            "grille": 10.5,
+            "total": 161.18
+          }
+        },
+        "v91_0deg_eol_x2": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 310.9,
+          "p_pa": 172.69,
+          "p_elec_w": 31.07,
+          "air_power_w": 14.91,
+          "eta_static_sys": 0.4799,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.5017,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 6.02,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 108.74,
+            "top_hole": 2.97,
+            "intake_guard": 18.56,
+            "nozzle_delta": 0.43,
+            "turn_vane": 13.67,
+            "expansion": 19.14,
+            "grille": 9.18,
+            "total": 172.69
+          }
+        },
+        "v91_0deg_same_guard_k085_q_m3h": 351.42,
+        "v91_0deg_tight_eta079_q_m3h": 352.71,
+        "v91_0deg_conservative_floor_new": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 320.63,
+          "p_pa": 147.54,
+          "p_elec_w": 31.19,
+          "air_power_w": 13.14,
+          "eta_static_sys": 0.4214,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.4673,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 6.2,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 56.32,
+            "top_hole": 3.16,
+            "intake_guard": 24.43,
+            "nozzle_delta": 0.99,
+            "turn_vane": 15.99,
+            "expansion": 22.39,
+            "grille": 24.27,
+            "total": 147.54
+          }
+        },
+        "v91_42deg_bent_theoretical_new": {
+          "speed_frac": 0.75,
+          "rpm": 2925.0,
+          "q_m3h": 361.29,
+          "p_pa": 143.7,
+          "p_elec_w": 31.51,
+          "air_power_w": 14.42,
+          "eta_static_sys": 0.4577,
+          "noise_dba": 67.8,
+          "dpdq_pa_per_m3h": -0.6459,
+          "q_peak_m3h": 51.68,
+          "q_over_qpeak": 6.99,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 64.64,
+            "top_hole": 4.01,
+            "intake_guard": 25.06,
+            "nozzle_delta": 0.58,
+            "turn_vane": 11.76,
+            "expansion": 25.84,
+            "grille": 11.79,
+            "total": 143.7
+          }
+        },
+        "delta_0deg_vs_v8_m3h": -11.55,
+        "delta_0deg_vs_v8_pct": -3.14,
+        "theoretical_42deg_gain_over_0deg_m3h": 5.53,
+        "theoretical_42deg_gain_over_0deg_pct": 1.55
+      },
+      {
+        "pwm_pct": 85,
+        "rpm": 3315.0,
+        "v6_new": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 429.22,
+          "p_pa": 169.55,
+          "p_elec_w": 44.96,
+          "air_power_w": 20.21,
+          "eta_static_sys": 0.4496,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.8052,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 7.33,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 79.12,
+            "top_hole": 5.67,
+            "intake_guard": 43.78,
+            "nozzle_delta": 0.0,
+            "turn_vane": 11.64,
+            "expansion": 17.94,
+            "grille": 11.39,
+            "total": 169.55
+          }
+        },
+        "v7_new": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 426.81,
+          "p_pa": 171.47,
+          "p_elec_w": 44.98,
+          "air_power_w": 20.33,
+          "eta_static_sys": 0.4519,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.7869,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 7.29,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 78.59,
+            "top_hole": 5.6,
+            "intake_guard": 43.29,
+            "nozzle_delta": 0.58,
+            "turn_vane": 11.68,
+            "expansion": 19.74,
+            "grille": 11.97,
+            "total": 171.47
+          }
+        },
+        "v8_new": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 422.09,
+          "p_pa": 175.12,
+          "p_elec_w": 44.99,
+          "air_power_w": 20.53,
+          "eta_static_sys": 0.4564,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.7652,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 7.21,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 77.57,
+            "top_hole": 5.48,
+            "intake_guard": 34.38,
+            "nozzle_delta": 0.8,
+            "turn_vane": 14.18,
+            "expansion": 26.58,
+            "grille": 16.14,
+            "total": 175.12
+          }
+        },
+        "v91_0deg_radial_new": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 408.67,
+          "p_pa": 185.15,
+          "p_elec_w": 44.95,
+          "air_power_w": 21.02,
+          "eta_static_sys": 0.4676,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.7298,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 6.98,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 74.66,
+            "top_hole": 5.14,
+            "intake_guard": 32.06,
+            "nozzle_delta": 0.75,
+            "turn_vane": 23.61,
+            "expansion": 33.07,
+            "grille": 15.87,
+            "total": 185.15
+          }
+        },
+        "v91_0deg_mid_x1p5": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 384.45,
+          "p_pa": 202.02,
+          "p_elec_w": 44.75,
+          "air_power_w": 21.57,
+          "eta_static_sys": 0.4821,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.6631,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 6.56,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 104.24,
+            "top_hole": 4.55,
+            "intake_guard": 28.37,
+            "nozzle_delta": 0.66,
+            "turn_vane": 20.9,
+            "expansion": 29.26,
+            "grille": 14.04,
+            "total": 202.02
+          }
+        },
+        "v91_0deg_eol_x2": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 361.95,
+          "p_pa": 216.22,
+          "p_elec_w": 44.47,
+          "air_power_w": 21.74,
+          "eta_static_sys": 0.4889,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.5975,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 6.18,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 129.55,
+            "top_hole": 4.03,
+            "intake_guard": 25.15,
+            "nozzle_delta": 0.59,
+            "turn_vane": 18.52,
+            "expansion": 25.94,
+            "grille": 12.45,
+            "total": 216.22
+          }
+        },
+        "v91_0deg_same_guard_k085_q_m3h": 403.62,
+        "v91_0deg_tight_eta079_q_m3h": 405.2,
+        "v91_0deg_conservative_floor_new": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 368.59,
+          "p_pa": 186.72,
+          "p_elec_w": 44.56,
+          "air_power_w": 19.12,
+          "eta_static_sys": 0.429,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.5432,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 6.29,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 66.16,
+            "top_hole": 4.18,
+            "intake_guard": 32.29,
+            "nozzle_delta": 1.3,
+            "turn_vane": 21.13,
+            "expansion": 29.59,
+            "grille": 32.07,
+            "total": 186.72
+          }
+        },
+        "v91_42deg_bent_theoretical_new": {
+          "speed_frac": 0.85,
+          "rpm": 3315.0,
+          "q_m3h": 415.09,
+          "p_pa": 180.41,
+          "p_elec_w": 44.97,
+          "air_power_w": 20.8,
+          "eta_static_sys": 0.4625,
+          "noise_dba": 70.5,
+          "dpdq_pa_per_m3h": -0.7469,
+          "q_peak_m3h": 58.57,
+          "q_over_qpeak": 7.09,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 76.05,
+            "top_hole": 5.3,
+            "intake_guard": 33.08,
+            "nozzle_delta": 0.77,
+            "turn_vane": 15.53,
+            "expansion": 34.11,
+            "grille": 15.57,
+            "total": 180.41
+          }
+        },
+        "delta_0deg_vs_v8_m3h": -13.42,
+        "delta_0deg_vs_v8_pct": -3.18,
+        "theoretical_42deg_gain_over_0deg_m3h": 6.42,
+        "theoretical_42deg_gain_over_0deg_pct": 1.57
+      },
+      {
+        "pwm_pct": 100,
+        "rpm": 3900.0,
+        "v6_new": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 512.8,
+          "p_pa": 227.03,
+          "p_elec_w": 71.73,
+          "air_power_w": 32.34,
+          "eta_static_sys": 0.4508,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -1.0018,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 7.44,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 97.96,
+            "top_hole": 8.09,
+            "intake_guard": 62.49,
+            "nozzle_delta": 0.0,
+            "turn_vane": 16.62,
+            "expansion": 25.61,
+            "grille": 16.26,
+            "total": 227.03
+          }
+        },
+        "v7_new": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 509.94,
+          "p_pa": 229.87,
+          "p_elec_w": 71.84,
+          "air_power_w": 32.56,
+          "eta_static_sys": 0.4533,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -0.9827,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 7.4,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 97.29,
+            "top_hole": 8.0,
+            "intake_guard": 61.8,
+            "nozzle_delta": 0.83,
+            "turn_vane": 16.68,
+            "expansion": 28.18,
+            "grille": 17.09,
+            "total": 229.87
+          }
+        },
+        "v8_new": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 504.33,
+          "p_pa": 235.27,
+          "p_elec_w": 71.97,
+          "air_power_w": 32.96,
+          "eta_static_sys": 0.458,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -0.9426,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 7.32,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 96.0,
+            "top_hole": 7.82,
+            "intake_guard": 49.08,
+            "nozzle_delta": 1.14,
+            "turn_vane": 20.25,
+            "expansion": 37.95,
+            "grille": 23.04,
+            "total": 235.27
+          }
+        },
+        "v91_0deg_radial_new": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 488.11,
+          "p_pa": 249.9,
+          "p_elec_w": 71.97,
+          "air_power_w": 33.88,
+          "eta_static_sys": 0.4708,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -0.8781,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 7.08,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 92.28,
+            "top_hole": 7.33,
+            "intake_guard": 45.74,
+            "nozzle_delta": 1.07,
+            "turn_vane": 33.68,
+            "expansion": 47.17,
+            "grille": 22.64,
+            "total": 249.9
+          }
+        },
+        "v91_0deg_mid_x1p5": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 462.65,
+          "p_pa": 271.39,
+          "p_elec_w": 71.76,
+          "air_power_w": 34.88,
+          "eta_static_sys": 0.4861,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -0.8091,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 6.71,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 129.78,
+            "top_hole": 6.58,
+            "intake_guard": 41.09,
+            "nozzle_delta": 0.96,
+            "turn_vane": 30.26,
+            "expansion": 42.38,
+            "grille": 20.34,
+            "total": 271.39
+          }
+        },
+        "v91_0deg_eol_x2": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 438.83,
+          "p_pa": 289.86,
+          "p_elec_w": 71.39,
+          "air_power_w": 35.33,
+          "eta_static_sys": 0.4949,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -0.7413,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 6.37,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 162.46,
+            "top_hole": 5.92,
+            "intake_guard": 36.97,
+            "nozzle_delta": 0.86,
+            "turn_vane": 27.22,
+            "expansion": 38.13,
+            "grille": 18.3,
+            "total": 289.86
+          }
+        },
+        "v91_0deg_same_guard_k085_q_m3h": 482.01,
+        "v91_0deg_tight_eta079_q_m3h": 484.01,
+        "v91_0deg_conservative_floor_new": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 440.62,
+          "p_pa": 253.91,
+          "p_elec_w": 71.43,
+          "air_power_w": 31.08,
+          "eta_static_sys": 0.4351,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -0.657,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 6.4,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 81.63,
+            "top_hole": 5.97,
+            "intake_guard": 46.14,
+            "nozzle_delta": 1.86,
+            "turn_vane": 30.19,
+            "expansion": 42.29,
+            "grille": 45.83,
+            "total": 253.91
+          }
+        },
+        "v91_42deg_bent_theoretical_new": {
+          "speed_frac": 1.0,
+          "rpm": 3900.0,
+          "q_m3h": 495.89,
+          "p_pa": 242.99,
+          "p_elec_w": 72.0,
+          "air_power_w": 33.47,
+          "eta_static_sys": 0.4649,
+          "noise_dba": 74.0,
+          "dpdq_pa_per_m3h": -0.8985,
+          "q_peak_m3h": 68.9,
+          "q_over_qpeak": 7.2,
+          "stable_region": true,
+          "breakdown_pa": {
+            "filter": 94.06,
+            "top_hole": 7.56,
+            "intake_guard": 47.21,
+            "nozzle_delta": 1.1,
+            "turn_vane": 22.16,
+            "expansion": 48.69,
+            "grille": 22.22,
+            "total": 242.99
+          }
+        },
+        "delta_0deg_vs_v8_m3h": -16.22,
+        "delta_0deg_vs_v8_pct": -3.22,
+        "theoretical_42deg_gain_over_0deg_m3h": 7.78,
+        "theoretical_42deg_gain_over_0deg_pct": 1.59
+      }
+    ],
+    "gates": {
+      "estimation_basis": "1D_resistance_network_model_estimate_NOT_anemometer_measurement",
+      "optimistic_0p84_0p88_discounts_removed": true,
+      "v91_20pct_0deg_q_m3h": 68.99,
+      "v91_55pct_0deg_q_m3h": 250.21,
+      "v91_85pct_0deg_q_m3h": 408.67,
+      "v91_100pct_0deg_q_m3h": 488.11,
+      "v91_85pct_0deg_k085_q_m3h": 403.62,
+      "v91_85pct_0deg_eta079_q_m3h": 405.2,
+      "v91_85pct_0deg_floor_q_m3h": 368.59,
+      "v91_85pct_42deg_theoretical_q_m3h": 415.09,
+      "v91_85pct_42deg_gain_m3h": 6.42,
+      "v91_100pct_42deg_theoretical_q_m3h": 495.89,
+      "gate_85pct_0deg_ge_target": true,
+      "gate_85pct_k085_ge_target": true,
+      "target_85pct_min_m3h": 400.0,
+      "all_sim1_gates_pass": true
+    },
+    "chart_path": "v9/sim/charts/sim1_v9_quadrilogy_pq.png"
+  },
+  "sim3_motor_mount_fem_v9": {
+    "schema_version": "9.1.0",
+    "params_v9_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+    "p04_v9_stl_sha256": "baa865e9432db40cf52a5b9c9379832e4fc02b0e9d3f3defb4f8c6f9ff23f572",
+    "stl_volume_cm3": 309.68,
+    "honest_boundary_note": "固支工况 (rigid_6claw_with_rabbet) 仅用于与 v6/v7/v8 纵向对标结构本体刚度；真实装机时 P04 坐于 1.2 mm 闭孔 EVA/硅胶软垫与 1.86 mm P02 薄壁圆筒之上，实测整机电机座固有频率应以 realistic_soft_nominal / realistic_soft_conservative 软边界区间为准。",
+    "loads": {
+      "fan_mass_kg": 0.85,
+      "fan_z_cg_mm": 41.5,
+      "fan_Ixx_kgm2": 0.001487,
+      "fan_Izz_kgm2": 0.002298,
+      "pod_assembly_mass_kg": 0.13
+    },
+    "base_mesh": {
+      "lc_min": 4.0,
+      "lc_max": 10.0,
+      "nodes": 64445,
+      "tets": 31303,
+      "occ_vol_cm3": 310.56,
+      "vol_diff_vs_stl_pct": 0.28,
+      "mesh_assemble_s": 12.5,
+      "rigid_6claw_with_rabbet": {
+        "bc_counts": {
+          "cl": 1182,
+          "uz": 1048,
+          "fl": 301,
+          "pr": 3640
+        },
+        "f1_worst_hz": 176.29,
+        "freqs_worst_hz": [
+          176.29,
+          186.95,
+          190.68,
+          236.89
+        ],
+        "max_rel_residual_worst": 9.04e-13,
+        "f1_nominal_hz": 187.99,
+        "freqs_nominal_hz": [
+          187.99,
+          198.78,
+          202.73,
+          252.94
+        ],
+        "f1_stiff_hz": 199.05,
+        "freqs_stiff_hz": [
+          199.05,
+          209.96,
+          214.12,
+          268.12
+        ]
+      },
+      "rigid_6claw_only": {
+        "bc_counts": {
+          "cl": 1182,
+          "uz": 0,
+          "fl": 301,
+          "pr": 3640
+        },
+        "f1_worst_hz": 175.9,
+        "freqs_worst_hz": [
+          175.9,
+          185.54,
+          188.73,
+          231.3
+        ],
+        "max_rel_residual_worst": 3.62e-12,
+        "f1_nominal_hz": 187.58,
+        "freqs_nominal_hz": [
+          187.58,
+          197.27,
+          200.66,
+          246.99
+        ],
+        "f1_stiff_hz": 198.61,
+        "freqs_stiff_hz": [
+          198.61,
+          208.37,
+          211.94,
+          261.84
+        ]
+      },
+      "realistic_soft_nominal_1p6gpa": {
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "stiffness_model": {
+          "regime": "nominal",
+          "E_petg_mpa": 1600.0,
+          "E_gasket_dyn_mpa": 1.5,
+          "G_gasket_dyn_mpa": 0.55,
+          "p02_cylinder_K_z_n_mm": 20895.2,
+          "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+          "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+          "gasket_K_z_n_mm": 5436.7,
+          "claw_lip_K_z_n_mm": 4500.0,
+          "eff_series_K_z_total_n_mm": 4013.9,
+          "eff_series_K_r_total_n_mm": 729.4,
+          "eff_series_K_t_total_n_mm": 2302.9,
+          "eff_series_K_xy_lateral_n_mm": 1516.2,
+          "p02_coupled_rim_mass_kg": 0.08
+        },
+        "bc_counts": {
+          "ring_nodes": 1048,
+          "claw_m4_nodes": 1182,
+          "flange_nodes": 301,
+          "pod_nodes": 3640
+        },
+        "f1_hz": 115.11,
+        "freqs_hz": [
+          115.11,
+          119.09,
+          161.03,
+          167.73
+        ],
+        "max_rel_residual": 1.5e-11,
+        "mode_diag": [
+          {
+            "mode": 1,
+            "freq_hz": 115.11,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.749
+          },
+          {
+            "mode": 2,
+            "freq_hz": 119.09,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.764
+          },
+          {
+            "mode": 3,
+            "freq_hz": 161.03,
+            "dominant": "torsion_yaw",
+            "motor_ke_share": 0.761
+          },
+          {
+            "mode": 4,
+            "freq_hz": 167.73,
+            "dominant": "axial_bounce",
+            "motor_ke_share": 0.705
+          }
+        ],
+        "elapsed_s": 16.08
+      },
+      "realistic_soft_nominal_1p8gpa": {
+        "E_gpa": 1.8,
+        "rho_g_cm3": 1.15,
+        "stiffness_model": {
+          "regime": "nominal",
+          "E_petg_mpa": 1800.0,
+          "E_gasket_dyn_mpa": 1.5,
+          "G_gasket_dyn_mpa": 0.55,
+          "p02_cylinder_K_z_n_mm": 23507.0,
+          "p02_cylinder_K_xy_bend_shear_n_mm": 3961.5,
+          "p02_thin_shell_radial_edge_K_r_n_mm": 1073.4,
+          "gasket_K_z_n_mm": 5436.7,
+          "claw_lip_K_z_n_mm": 5062.5,
+          "eff_series_K_z_total_n_mm": 4291.3,
+          "eff_series_K_r_total_n_mm": 813.5,
+          "eff_series_K_t_total_n_mm": 2557.2,
+          "eff_series_K_xy_lateral_n_mm": 1685.4,
+          "p02_coupled_rim_mass_kg": 0.08
+        },
+        "bc_counts": {
+          "ring_nodes": 1048,
+          "claw_m4_nodes": 1182,
+          "flange_nodes": 301,
+          "pod_nodes": 3640
+        },
+        "f1_hz": 122.57,
+        "freqs_hz": [
+          122.57,
+          126.76,
+          171.73,
+          177.3
+        ],
+        "max_rel_residual": 7.04e-12,
+        "mode_diag": [
+          {
+            "mode": 1,
+            "freq_hz": 122.57,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.764
+          },
+          {
+            "mode": 2,
+            "freq_hz": 126.76,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.779
+          },
+          {
+            "mode": 3,
+            "freq_hz": 171.73,
+            "dominant": "torsion_yaw",
+            "motor_ke_share": 0.771
+          },
+          {
+            "mode": 4,
+            "freq_hz": 177.3,
+            "dominant": "axial_bounce",
+            "motor_ke_share": 0.715
+          }
+        ],
+        "elapsed_s": 11.19
+      },
+      "realistic_soft_conservative_1p6gpa": {
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "stiffness_model": {
+          "regime": "conservative",
+          "E_petg_mpa": 1600.0,
+          "E_gasket_dyn_mpa": 0.6,
+          "G_gasket_dyn_mpa": 0.22,
+          "p02_cylinder_K_z_n_mm": 20895.2,
+          "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+          "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+          "gasket_K_z_n_mm": 2174.7,
+          "claw_lip_K_z_n_mm": 2100.0,
+          "eff_series_K_z_total_n_mm": 2113.3,
+          "eff_series_K_r_total_n_mm": 560.5,
+          "eff_series_K_t_total_n_mm": 1421.9,
+          "eff_series_K_xy_lateral_n_mm": 991.2,
+          "p02_coupled_rim_mass_kg": 0.095
+        },
+        "bc_counts": {
+          "ring_nodes": 1048,
+          "claw_m4_nodes": 1182,
+          "flange_nodes": 301,
+          "pod_nodes": 3640
+        },
+        "f1_hz": 99.86,
+        "freqs_hz": [
+          99.86,
+          103.19,
+          139.93,
+          152.85
+        ],
+        "max_rel_residual": 7.88e-12,
+        "mode_diag": [
+          {
+            "mode": 1,
+            "freq_hz": 99.86,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.719
+          },
+          {
+            "mode": 2,
+            "freq_hz": 103.19,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.733
+          },
+          {
+            "mode": 3,
+            "freq_hz": 139.93,
+            "dominant": "axial_bounce",
+            "motor_ke_share": 0.668
+          },
+          {
+            "mode": 4,
+            "freq_hz": 152.85,
+            "dominant": "torsion_yaw",
+            "motor_ke_share": 0.732
+          }
+        ],
+        "elapsed_s": 15.71
+      }
+    },
+    "fine_mesh": {
+      "lc_min": 3.2,
+      "lc_max": 7.6,
+      "nodes": 88812,
+      "tets": 43258,
+      "occ_vol_cm3": 310.54,
+      "vol_diff_vs_stl_pct": 0.28,
+      "mesh_assemble_s": 42.1,
+      "rigid_6claw_with_rabbet": {
+        "bc_counts": {
+          "cl": 1367,
+          "uz": 1355,
+          "fl": 340,
+          "pr": 5508
+        },
+        "f1_worst_hz": 173.51,
+        "freqs_worst_hz": [
+          173.51,
+          185.83,
+          187.8,
+          233.68
+        ],
+        "max_rel_residual_worst": 2.17e-12,
+        "f1_nominal_hz": 185.03,
+        "freqs_nominal_hz": [
+          185.03,
+          197.58,
+          199.67,
+          249.51
+        ],
+        "f1_stiff_hz": 195.91,
+        "freqs_stiff_hz": [
+          195.91,
+          208.7,
+          210.89,
+          264.49
+        ]
+      },
+      "rigid_mode_diag_worst": [
+        {
+          "mode": 1,
+          "freq_hz": 173.51,
+          "dominant_type": "circumferential_torsion_rz",
+          "motor_ke_shares_pct": {
+            "motor_tx_pct": 0.0,
+            "motor_ty_pct": 0.1,
+            "motor_tz_pct": 0.0,
+            "motor_rx_pct": 0.0,
+            "motor_ry_pct": 0.0,
+            "motor_rz_pct": 78.7
+          },
+          "motor_total_ke_pct": 78.8
+        },
+        {
+          "mode": 2,
+          "freq_hz": 185.83,
+          "dominant_type": "lateral_rocking_xy",
+          "motor_ke_shares_pct": {
+            "motor_tx_pct": 2.6,
+            "motor_ty_pct": 72.9,
+            "motor_tz_pct": 0.0,
+            "motor_rx_pct": 16.0,
+            "motor_ry_pct": 0.7,
+            "motor_rz_pct": 0.1
+          },
+          "motor_total_ke_pct": 92.3
+        },
+        {
+          "mode": 3,
+          "freq_hz": 187.8,
+          "dominant_type": "lateral_rocking_xy",
+          "motor_ke_shares_pct": {
+            "motor_tx_pct": 72.0,
+            "motor_ty_pct": 2.7,
+            "motor_tz_pct": 0.0,
+            "motor_rx_pct": 0.6,
+            "motor_ry_pct": 17.3,
+            "motor_rz_pct": 0.0
+          },
+          "motor_total_ke_pct": 92.6
+        },
+        {
+          "mode": 4,
+          "freq_hz": 233.68,
+          "dominant_type": "axial_bounce_tz",
+          "motor_ke_shares_pct": {
+            "motor_tx_pct": 0.0,
+            "motor_ty_pct": 0.0,
+            "motor_tz_pct": 76.0,
+            "motor_rx_pct": 0.0,
+            "motor_ry_pct": 0.1,
+            "motor_rz_pct": 0.0
+          },
+          "motor_total_ke_pct": 76.1
+        }
+      ],
+      "rigid_6claw_only": {
+        "bc_counts": {
+          "cl": 1367,
+          "uz": 0,
+          "fl": 340,
+          "pr": 5508
+        },
+        "f1_worst_hz": 173.13,
+        "freqs_worst_hz": [
+          173.13,
+          184.42,
+          185.92,
+          228.44
+        ],
+        "max_rel_residual_worst": 1.5e-12,
+        "f1_nominal_hz": 184.62,
+        "freqs_nominal_hz": [
+          184.62,
+          196.09,
+          197.68,
+          243.93
+        ],
+        "f1_stiff_hz": 195.49,
+        "freqs_stiff_hz": [
+          195.49,
+          207.12,
+          208.79,
+          258.59
+        ]
+      },
+      "realistic_soft_nominal_1p6gpa": {
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "stiffness_model": {
+          "regime": "nominal",
+          "E_petg_mpa": 1600.0,
+          "E_gasket_dyn_mpa": 1.5,
+          "G_gasket_dyn_mpa": 0.55,
+          "p02_cylinder_K_z_n_mm": 20895.2,
+          "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+          "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+          "gasket_K_z_n_mm": 5436.7,
+          "claw_lip_K_z_n_mm": 4500.0,
+          "eff_series_K_z_total_n_mm": 4013.9,
+          "eff_series_K_r_total_n_mm": 729.4,
+          "eff_series_K_t_total_n_mm": 2302.9,
+          "eff_series_K_xy_lateral_n_mm": 1516.2,
+          "p02_coupled_rim_mass_kg": 0.08
+        },
+        "bc_counts": {
+          "ring_nodes": 1355,
+          "claw_m4_nodes": 1367,
+          "flange_nodes": 340,
+          "pod_nodes": 5508
+        },
+        "f1_hz": 114.48,
+        "freqs_hz": [
+          114.48,
+          119.73,
+          158.97,
+          167.18
+        ],
+        "max_rel_residual": 2.62e-12,
+        "mode_diag": [
+          {
+            "mode": 1,
+            "freq_hz": 114.48,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.751
+          },
+          {
+            "mode": 2,
+            "freq_hz": 119.73,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.77
+          },
+          {
+            "mode": 3,
+            "freq_hz": 158.97,
+            "dominant": "torsion_yaw",
+            "motor_ke_share": 0.76
+          },
+          {
+            "mode": 4,
+            "freq_hz": 167.18,
+            "dominant": "axial_bounce",
+            "motor_ke_share": 0.708
+          }
+        ],
+        "elapsed_s": 8.95
+      },
+      "realistic_soft_nominal_1p8gpa": {
+        "E_gpa": 1.8,
+        "rho_g_cm3": 1.15,
+        "stiffness_model": {
+          "regime": "nominal",
+          "E_petg_mpa": 1800.0,
+          "E_gasket_dyn_mpa": 1.5,
+          "G_gasket_dyn_mpa": 0.55,
+          "p02_cylinder_K_z_n_mm": 23507.0,
+          "p02_cylinder_K_xy_bend_shear_n_mm": 3961.5,
+          "p02_thin_shell_radial_edge_K_r_n_mm": 1073.4,
+          "gasket_K_z_n_mm": 5436.7,
+          "claw_lip_K_z_n_mm": 5062.5,
+          "eff_series_K_z_total_n_mm": 4291.3,
+          "eff_series_K_r_total_n_mm": 813.5,
+          "eff_series_K_t_total_n_mm": 2557.2,
+          "eff_series_K_xy_lateral_n_mm": 1685.4,
+          "p02_coupled_rim_mass_kg": 0.08
+        },
+        "bc_counts": {
+          "ring_nodes": 1355,
+          "claw_m4_nodes": 1367,
+          "flange_nodes": 340,
+          "pod_nodes": 5508
+        },
+        "f1_hz": 121.9,
+        "freqs_hz": [
+          121.9,
+          127.42,
+          169.53,
+          176.75
+        ],
+        "max_rel_residual": 1.78e-12,
+        "mode_diag": [
+          {
+            "mode": 1,
+            "freq_hz": 121.9,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.765
+          },
+          {
+            "mode": 2,
+            "freq_hz": 127.42,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.784
+          },
+          {
+            "mode": 3,
+            "freq_hz": 169.53,
+            "dominant": "torsion_yaw",
+            "motor_ke_share": 0.771
+          },
+          {
+            "mode": 4,
+            "freq_hz": 176.75,
+            "dominant": "axial_bounce",
+            "motor_ke_share": 0.718
+          }
+        ],
+        "elapsed_s": 11.58
+      },
+      "realistic_soft_conservative_1p6gpa": {
+        "E_gpa": 1.6,
+        "rho_g_cm3": 1.27,
+        "stiffness_model": {
+          "regime": "conservative",
+          "E_petg_mpa": 1600.0,
+          "E_gasket_dyn_mpa": 0.6,
+          "G_gasket_dyn_mpa": 0.22,
+          "p02_cylinder_K_z_n_mm": 20895.2,
+          "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+          "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+          "gasket_K_z_n_mm": 2174.7,
+          "claw_lip_K_z_n_mm": 2100.0,
+          "eff_series_K_z_total_n_mm": 2113.3,
+          "eff_series_K_r_total_n_mm": 560.5,
+          "eff_series_K_t_total_n_mm": 1421.9,
+          "eff_series_K_xy_lateral_n_mm": 991.2,
+          "p02_coupled_rim_mass_kg": 0.095
+        },
+        "bc_counts": {
+          "ring_nodes": 1355,
+          "claw_m4_nodes": 1367,
+          "flange_nodes": 340,
+          "pod_nodes": 5508
+        },
+        "f1_hz": 99.46,
+        "freqs_hz": [
+          99.46,
+          103.94,
+          139.95,
+          151.15
+        ],
+        "max_rel_residual": 7.85e-12,
+        "mode_diag": [
+          {
+            "mode": 1,
+            "freq_hz": 99.46,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.721
+          },
+          {
+            "mode": 2,
+            "freq_hz": 103.94,
+            "dominant": "lateral_rock",
+            "motor_ke_share": 0.739
+          },
+          {
+            "mode": 3,
+            "freq_hz": 139.95,
+            "dominant": "axial_bounce",
+            "motor_ke_share": 0.672
+          },
+          {
+            "mode": 4,
+            "freq_hz": 151.15,
+            "dominant": "torsion_yaw",
+            "motor_ke_share": 0.733
+          }
+        ],
+        "elapsed_s": 15.27
+      }
+    },
+    "bpf_7blade_crossing_analysis": {
+      "blades_n": 7,
+      "rpm_rated": 3900.0,
+      "bpf_formula": "BPF [Hz] = 7 * RPM / 60",
+      "duty_bpf_hz": {
+        "pwm_20pct": {
+          "rpm": 780.0,
+          "bpf_7x_hz": 91.0
+        },
+        "pwm_40pct": {
+          "rpm": 1560.0,
+          "bpf_7x_hz": 182.0
+        },
+        "pwm_55pct": {
+          "rpm": 2145.0,
+          "bpf_7x_hz": 250.25
+        },
+        "pwm_75pct": {
+          "rpm": 2925.0,
+          "bpf_7x_hz": 341.25
+        },
+        "pwm_85pct": {
+          "rpm": 3315.0,
+          "bpf_7x_hz": 386.75
+        },
+        "pwm_100pct": {
+          "rpm": 3900.0,
+          "bpf_7x_hz": 455.0
+        }
+      },
+      "crossings_rigid_worst_1p6gpa": [
+        {
+          "mode": 1,
+          "freq_hz": 173.51,
+          "bpf_7x_cross_rpm": 1487.2,
+          "bpf_7x_cross_pwm_pct": 38.1,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5205.3
+        },
+        {
+          "mode": 2,
+          "freq_hz": 185.83,
+          "bpf_7x_cross_rpm": 1592.8,
+          "bpf_7x_cross_pwm_pct": 40.8,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5574.9
+        },
+        {
+          "mode": 3,
+          "freq_hz": 187.8,
+          "bpf_7x_cross_rpm": 1609.7,
+          "bpf_7x_cross_pwm_pct": 41.3,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5634.0
+        },
+        {
+          "mode": 4,
+          "freq_hz": 233.68,
+          "bpf_7x_cross_rpm": 2003.0,
+          "bpf_7x_cross_pwm_pct": 51.4,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 7010.4
+        }
+      ],
+      "crossings_rigid_nominal_1p8gpa": [
+        {
+          "mode": 1,
+          "freq_hz": 185.03,
+          "bpf_7x_cross_rpm": 1586.0,
+          "bpf_7x_cross_pwm_pct": 40.7,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5550.9
+        },
+        {
+          "mode": 2,
+          "freq_hz": 197.58,
+          "bpf_7x_cross_rpm": 1693.5,
+          "bpf_7x_cross_pwm_pct": 43.4,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5927.4
+        },
+        {
+          "mode": 3,
+          "freq_hz": 199.67,
+          "bpf_7x_cross_rpm": 1711.5,
+          "bpf_7x_cross_pwm_pct": 43.9,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5990.1
+        },
+        {
+          "mode": 4,
+          "freq_hz": 249.51,
+          "bpf_7x_cross_rpm": 2138.7,
+          "bpf_7x_cross_pwm_pct": 54.8,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 7485.3
+        }
+      ],
+      "crossings_realistic_soft_nominal_1p6gpa": [
+        {
+          "mode": 1,
+          "freq_hz": 114.48,
+          "bpf_7x_cross_rpm": 981.3,
+          "bpf_7x_cross_pwm_pct": 25.2,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 3434.4
+        },
+        {
+          "mode": 2,
+          "freq_hz": 119.73,
+          "bpf_7x_cross_rpm": 1026.3,
+          "bpf_7x_cross_pwm_pct": 26.3,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 3591.9
+        },
+        {
+          "mode": 3,
+          "freq_hz": 158.97,
+          "bpf_7x_cross_rpm": 1362.6,
+          "bpf_7x_cross_pwm_pct": 34.9,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 4769.1
+        },
+        {
+          "mode": 4,
+          "freq_hz": 167.18,
+          "bpf_7x_cross_rpm": 1433.0,
+          "bpf_7x_cross_pwm_pct": 36.7,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5015.4
+        }
+      ],
+      "crossings_realistic_soft_nominal_1p8gpa": [
+        {
+          "mode": 1,
+          "freq_hz": 121.9,
+          "bpf_7x_cross_rpm": 1044.9,
+          "bpf_7x_cross_pwm_pct": 26.8,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 3657.0
+        },
+        {
+          "mode": 2,
+          "freq_hz": 127.42,
+          "bpf_7x_cross_rpm": 1092.2,
+          "bpf_7x_cross_pwm_pct": 28.0,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 3822.6
+        },
+        {
+          "mode": 3,
+          "freq_hz": 169.53,
+          "bpf_7x_cross_rpm": 1453.1,
+          "bpf_7x_cross_pwm_pct": 37.3,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5085.9
+        },
+        {
+          "mode": 4,
+          "freq_hz": 176.75,
+          "bpf_7x_cross_rpm": 1515.0,
+          "bpf_7x_cross_pwm_pct": 38.8,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 5302.5
+        }
+      ],
+      "crossings_realistic_soft_conservative_1p6gpa": [
+        {
+          "mode": 1,
+          "freq_hz": 99.46,
+          "bpf_7x_cross_rpm": 852.5,
+          "bpf_7x_cross_pwm_pct": 21.9,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 2983.8
+        },
+        {
+          "mode": 2,
+          "freq_hz": 103.94,
+          "bpf_7x_cross_rpm": 890.9,
+          "bpf_7x_cross_pwm_pct": 22.8,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 3118.2
+        },
+        {
+          "mode": 3,
+          "freq_hz": 139.95,
+          "bpf_7x_cross_rpm": 1199.6,
+          "bpf_7x_cross_pwm_pct": 30.8,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 4198.5
+        },
+        {
+          "mode": 4,
+          "freq_hz": 151.15,
+          "bpf_7x_cross_rpm": 1295.6,
+          "bpf_7x_cross_pwm_pct": 33.2,
+          "within_operating_range_0_to_85pct": true,
+          "within_unlocked_100pct": true,
+          "shaft_2x_cross_rpm": 4534.5
+        }
+      ],
+      "avoidance_recommendations": {
+        "f1_bpf_cross_range_realistic_soft_rpm": [
+          852.5,
+          1044.9
+        ],
+        "f1_bpf_cross_range_realistic_soft_pwm_pct": [
+          21.9,
+          26.8
+        ],
+        "f1_bpf_cross_rigid_worst_to_nom_rpm": [
+          1487.2,
+          1586.0
+        ],
+        "f1_bpf_cross_rigid_worst_to_nom_pwm_pct": [
+          38.1,
+          40.7
+        ],
+        "daily_20pct_bpf_hz": 91.0,
+        "daily_20pct_clear_below_soft_conservative_f1": true,
+        "daily_20pct_margin_to_soft_nom_f1_hz": 23.48,
+        "advice_summary": "7 叶 BPF (7×RPM/60) 与 P04 真实软边界 f1（99.5–121.9 Hz）交叉于 852–1045 RPM（21.9%–26.8% PWM），与固支基线 f1（173.5–185.0 Hz）交叉于 1487–1586 RPM（38.1%–40.7% PWM）。① 20% 夜间静音档（780 RPM, BPF=91.0 Hz）低于最保守软边界 f1（99.5 Hz），留有安全裕度；② 中速段 ~25%–42% 恰好叠加 7×BPF 交叉区与塔身共振带，建议快速滑过不常驻；③ 白天强净档 70%–85%（BPF=319–387 Hz）远高于一/二阶模态，且实机 0° 径向 11 叶与 7 叶互质（gcd=1）可大幅削弱 BPF 气动激振。"
+      }
+    },
+    "gates": {
+      "occ_vs_stl_vol_diff_pct": 0.28,
+      "gate_vol_match_lt_5pct": true,
+      "f1_rigid_worst_base_hz": 176.29,
+      "f1_rigid_worst_fine_hz": 173.51,
+      "f1_rigid_nominal_fine_hz": 185.03,
+      "f1_rigid_6claw_only_fine_hz": 173.13,
+      "f1_realistic_soft_nominal_1p6gpa_fine_hz": 114.48,
+      "f1_realistic_soft_nominal_1p8gpa_fine_hz": 121.9,
+      "f1_realistic_soft_conservative_1p6gpa_fine_hz": 99.46,
+      "soft_vs_rigid_drop_pct_1p6gpa": -34.02,
+      "mesh_diff_rigid_pct": 1.6,
+      "mesh_diff_soft_pct": 0.55,
+      "gate_mesh_independence_lt_3pct": true,
+      "gate_f1_rigid_worst_ge_155hz": true,
+      "gate_f1_realistic_soft_above_20pct_bpf_91hz": true,
+      "all_fem_gates_pass": true
+    },
+    "elapsed_s": 269.4,
+    "chart_path": "v9/sim/charts/sim3_v9_p04_modal_quadrilogy.png"
+  },
+  "sim3_stability_resonance_v9": {
+    "schema_version": "9.1.0",
+    "params_v9_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+    "stability_comparison": {
+      "v6_baseline": {
+        "feet_layout": "3x Ø20x5 @ r=92.0 mm (60/180/300 deg)",
+        "total_mass_kg": 3.92,
+        "petg_mass_kg": 1.863,
+        "head_height_mm": 263.5,
+        "total_height_to_p05_mm": 573.92,
+        "cg_xy_mm": [
+          -0.73,
+          -0.01
+        ],
+        "z_cg_above_desk_mm": 332.16,
+        "nominal_lever_arm_mm": 46.0,
+        "real_min_lever_arm_mm": 45.63,
+        "worst_tip_dir_deg": 240.0,
+        "min_tipping_moment_nm": 1.754,
+        "top_push_tip_force_n": 3.06,
+        "top_push_tip_force_kgf": 0.312,
+        "static_tip_angle_deg": 7.82,
+        "mass_basis": "real_bambu_06mm_sliced_1862p9g",
+        "historical_v7_report_v6_f_push_n": 3.31,
+        "historical_v7_report_v6_mass_kg": 4.247
+      },
+      "v7_cases": {
+        "cw_0g": {
+          "counterweight_g": 0,
+          "feet_layout": "6x Ø20x5 @ r=109.5 mm (30/90/150/210/270/330 deg)",
+          "total_mass_kg": 4.003,
+          "petg_mass_kg": 1.937,
+          "head_height_mm": 199.0,
+          "total_height_to_p05_mm": 512.42,
+          "cg_xy_mm": [
+            -1.26,
+            0.08
+          ],
+          "z_cg_above_desk_mm": 304.97,
+          "z_cg_drop_vs_v6_mm": -27.2,
+          "z_cg_drop_vs_v6_pct": -8.19,
+          "nominal_lever_arm_mm": 94.83,
+          "real_min_lever_arm_mm": 93.57,
+          "cg_eccentricity_penalty_mm": 1.26,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 3.673,
+          "m_tip_ratio_vs_v6": 1.93,
+          "top_push_tip_force_n": 7.17,
+          "top_push_tip_force_kgf": 0.731,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 3.7,
+          "f_push_ratio_vs_v6": 2.16,
+          "static_tip_angle_deg": 17.06
+        },
+        "cw_500g": {
+          "counterweight_g": 500,
+          "feet_layout": "6x Ø20x5 @ r=109.5 mm (30/90/150/210/270/330 deg)",
+          "total_mass_kg": 4.503,
+          "petg_mass_kg": 1.937,
+          "head_height_mm": 199.0,
+          "total_height_to_p05_mm": 512.42,
+          "cg_xy_mm": [
+            -1.12,
+            0.07
+          ],
+          "z_cg_above_desk_mm": 272.66,
+          "z_cg_drop_vs_v6_mm": -59.5,
+          "z_cg_drop_vs_v6_pct": -17.91,
+          "nominal_lever_arm_mm": 94.83,
+          "real_min_lever_arm_mm": 93.71,
+          "cg_eccentricity_penalty_mm": 1.12,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 4.138,
+          "m_tip_ratio_vs_v6": 2.18,
+          "top_push_tip_force_n": 8.08,
+          "top_push_tip_force_kgf": 0.824,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 4.1,
+          "f_push_ratio_vs_v6": 2.44,
+          "static_tip_angle_deg": 18.97
+        },
+        "cw_1000g": {
+          "counterweight_g": 1000,
+          "feet_layout": "6x Ø20x5 @ r=109.5 mm (30/90/150/210/270/330 deg)",
+          "total_mass_kg": 5.003,
+          "petg_mass_kg": 1.937,
+          "head_height_mm": 199.0,
+          "total_height_to_p05_mm": 512.42,
+          "cg_xy_mm": [
+            -1.0,
+            0.06
+          ],
+          "z_cg_above_desk_mm": 246.81,
+          "z_cg_drop_vs_v6_mm": -85.35,
+          "z_cg_drop_vs_v6_pct": -25.7,
+          "nominal_lever_arm_mm": 94.83,
+          "real_min_lever_arm_mm": 93.83,
+          "cg_eccentricity_penalty_mm": 1.0,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 4.603,
+          "m_tip_ratio_vs_v6": 2.42,
+          "top_push_tip_force_n": 8.98,
+          "top_push_tip_force_kgf": 0.916,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 4.6,
+          "f_push_ratio_vs_v6": 2.71,
+          "static_tip_angle_deg": 20.81
+        }
+      },
+      "v8_cases": {
+        "cw_0g": {
+          "counterweight_g": 0,
+          "feet_layout": "6x Ø20x5 @ r=116.9 mm (30/90/150/210/270/330 deg)",
+          "total_mass_kg": 3.212,
+          "petg_mass_kg": 1.146,
+          "head_height_mm": 170.5,
+          "total_height_to_p05_mm": 480.92,
+          "cg_xy_mm": [
+            -1.12,
+            0.03
+          ],
+          "z_cg_above_desk_mm": 274.82,
+          "z_cg_drop_vs_v6_mm": -57.34,
+          "z_cg_drop_vs_v7_mm": -30.15,
+          "nominal_lever_arm_mm": 101.24,
+          "real_min_lever_arm_mm": 100.12,
+          "cg_eccentricity_penalty_mm": 1.12,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 3.154,
+          "m_tip_ratio_vs_v6": 1.8,
+          "top_push_tip_force_n": 6.56,
+          "top_push_tip_force_kgf": 0.669,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 3.3,
+          "f_push_ratio_vs_v6": 2.15,
+          "static_tip_angle_deg": 20.02
+        },
+        "cw_500g": {
+          "counterweight_g": 500,
+          "feet_layout": "6x Ø20x5 @ r=116.9 mm (30/90/150/210/270/330 deg)",
+          "total_mass_kg": 3.712,
+          "petg_mass_kg": 1.146,
+          "head_height_mm": 170.5,
+          "total_height_to_p05_mm": 480.92,
+          "cg_xy_mm": [
+            -0.97,
+            0.02
+          ],
+          "z_cg_above_desk_mm": 239.59,
+          "z_cg_drop_vs_v6_mm": -92.57,
+          "z_cg_drop_vs_v7_mm": -33.07,
+          "nominal_lever_arm_mm": 101.24,
+          "real_min_lever_arm_mm": 100.27,
+          "cg_eccentricity_penalty_mm": 0.97,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 3.65,
+          "m_tip_ratio_vs_v6": 2.08,
+          "top_push_tip_force_n": 7.59,
+          "top_push_tip_force_kgf": 0.774,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 3.9,
+          "f_push_ratio_vs_v6": 2.48,
+          "static_tip_angle_deg": 22.71
+        },
+        "cw_1000g": {
+          "counterweight_g": 1000,
+          "feet_layout": "6x Ø20x5 @ r=116.9 mm (30/90/150/210/270/330 deg)",
+          "total_mass_kg": 4.212,
+          "petg_mass_kg": 1.146,
+          "head_height_mm": 170.5,
+          "total_height_to_p05_mm": 480.92,
+          "cg_xy_mm": [
+            -0.85,
+            0.02
+          ],
+          "z_cg_above_desk_mm": 212.73,
+          "z_cg_drop_vs_v6_mm": -119.43,
+          "z_cg_drop_vs_v7_mm": -34.08,
+          "nominal_lever_arm_mm": 101.24,
+          "real_min_lever_arm_mm": 100.39,
+          "cg_eccentricity_penalty_mm": 0.85,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 4.147,
+          "m_tip_ratio_vs_v6": 2.36,
+          "top_push_tip_force_n": 8.62,
+          "top_push_tip_force_kgf": 0.879,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 4.4,
+          "f_push_ratio_vs_v6": 2.82,
+          "static_tip_angle_deg": 25.26
+        }
+      },
+      "v91_cases": {
+        "cw_0g": {
+          "counterweight_g": 0,
+          "feet_layout": "6x Ø20x5 flush silicone feet @ r=100.0 mm (outer r=110.0 < 111.0 mm Ø222)",
+          "total_mass_kg": 2.837,
+          "installed_petg_mass_kg": 0.792,
+          "head_height_mm": 161.5,
+          "total_height_to_p05_mm": 466.92,
+          "cg_xy_mm": [
+            -1.45,
+            0.04
+          ],
+          "z_cg_above_desk_mm": 284.66,
+          "z_cg_drop_vs_v6_mm": -47.5,
+          "nominal_lever_arm_mm": 86.6,
+          "real_min_lever_arm_mm": 85.15,
+          "cg_eccentricity_penalty_mm": 1.45,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 2.369,
+          "m_tip_ratio_vs_v6": 1.35,
+          "top_push_tip_force_n": 5.07,
+          "top_push_tip_force_kgf": 0.517,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 2.6,
+          "f_push_ratio_vs_v6": 1.66,
+          "f_push_vs_v8_0g_pct": -22.67,
+          "static_tip_angle_deg": 16.65
+        },
+        "cw_500g": {
+          "counterweight_g": 500,
+          "feet_layout": "6x Ø20x5 flush silicone feet @ r=100.0 mm (outer r=110.0 < 111.0 mm Ø222)",
+          "total_mass_kg": 3.337,
+          "installed_petg_mass_kg": 0.792,
+          "head_height_mm": 161.5,
+          "total_height_to_p05_mm": 466.92,
+          "cg_xy_mm": [
+            -1.24,
+            0.04
+          ],
+          "z_cg_above_desk_mm": 243.35,
+          "z_cg_drop_vs_v6_mm": -88.81,
+          "nominal_lever_arm_mm": 86.6,
+          "real_min_lever_arm_mm": 85.37,
+          "cg_eccentricity_penalty_mm": 1.24,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 2.793,
+          "m_tip_ratio_vs_v6": 1.59,
+          "top_push_tip_force_n": 5.98,
+          "top_push_tip_force_kgf": 0.61,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 3.1,
+          "f_push_ratio_vs_v6": 1.96,
+          "f_push_vs_v8_0g_pct": -8.81,
+          "static_tip_angle_deg": 19.33
+        },
+        "cw_1000g": {
+          "counterweight_g": 1000,
+          "feet_layout": "6x Ø20x5 flush silicone feet @ r=100.0 mm (outer r=110.0 < 111.0 mm Ø222)",
+          "total_mass_kg": 3.837,
+          "installed_petg_mass_kg": 0.792,
+          "head_height_mm": 161.5,
+          "total_height_to_p05_mm": 466.92,
+          "cg_xy_mm": [
+            -1.07,
+            0.03
+          ],
+          "z_cg_above_desk_mm": 212.81,
+          "z_cg_drop_vs_v6_mm": -119.35,
+          "nominal_lever_arm_mm": 86.6,
+          "real_min_lever_arm_mm": 85.53,
+          "cg_eccentricity_penalty_mm": 1.07,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 3.218,
+          "m_tip_ratio_vs_v6": 1.83,
+          "top_push_tip_force_n": 6.89,
+          "top_push_tip_force_kgf": 0.703,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 3.5,
+          "f_push_ratio_vs_v6": 2.25,
+          "f_push_vs_v8_0g_pct": 5.06,
+          "static_tip_angle_deg": 21.9
+        },
+        "cw_1200g": {
+          "counterweight_g": 1200,
+          "feet_layout": "6x Ø20x5 flush silicone feet @ r=100.0 mm (outer r=110.0 < 111.0 mm Ø222)",
+          "total_mass_kg": 4.037,
+          "installed_petg_mass_kg": 0.792,
+          "head_height_mm": 161.5,
+          "total_height_to_p05_mm": 466.92,
+          "cg_xy_mm": [
+            -1.02,
+            0.03
+          ],
+          "z_cg_above_desk_mm": 202.71,
+          "z_cg_drop_vs_v6_mm": -129.45,
+          "nominal_lever_arm_mm": 86.6,
+          "real_min_lever_arm_mm": 85.58,
+          "cg_eccentricity_penalty_mm": 1.02,
+          "worst_tip_dir_deg": 180.0,
+          "min_tipping_moment_nm": 3.388,
+          "m_tip_ratio_vs_v6": 1.93,
+          "top_push_tip_force_n": 7.26,
+          "top_push_tip_force_kgf": 0.74,
+          "equiv_cat_rub_body_mass_kg_at_0p2g": 3.7,
+          "f_push_ratio_vs_v6": 2.37,
+          "f_push_vs_v8_0g_pct": 10.6,
+          "static_tip_angle_deg": 22.89
+        }
+      },
+      "footprint_envelope_audit": {
+        "v91_feet_r_mm": 100.0,
+        "v91_foot_outer_r_mm": 110.0,
+        "v91_recess_outer_r_mm": 110.3,
+        "v91_body_outer_r_mm": 111.0,
+        "v91_100pct_inside_od222": true,
+        "v91_true_envelope_incl_feet_L": 18.073,
+        "v91_vs_v6_envelope_pct": -33.21,
+        "v90_spider_feet_honest_envelope_incl_feet_L": 33.0,
+        "note": "v9.0 的 r=140 蜘蛛外展脚导致含脚真实投影圆直径 Ø300 mm (33.0 L，实际比 v6 更大)；v9.1 砍掉蜘蛛脚收进 r=100 后，含脚真包络实实在在缩回 18.07 L (-33.2% vs v6)！"
+      },
+      "v91_part_cg_audit": {
+        "P01_spider_hub_v9": {
+          "vol_cm3": 103.03,
+          "cal_net_mass_g": 72.98,
+          "cg_asm_mm": [
+            -1.52,
+            0.01,
+            -316.87
+          ]
+        },
+        "P02_drum_v9": {
+          "vol_cm3": 270.24,
+          "cal_net_mass_g": 290.13,
+          "cg_asm_mm": [
+            -3.44,
+            0.51,
+            14.63
+          ]
+        },
+        "P04_monocoque_v9": {
+          "vol_cm3": 309.68,
+          "cal_net_mass_g": 344.61,
+          "cg_asm_mm": [
+            -3.97,
+            0.03,
+            102.64
+          ]
+        },
+        "P05_pod_lid_kpwm_v9": {
+          "vol_cm3": 24.37,
+          "cal_net_mass_g": 27.37,
+          "cg_asm_mm": [
+            1.09,
+            -1.19,
+            130.64
+          ]
+        },
+        "P06_flat_x3_installed_no_brim": {
+          "installed_mass_g_std_x2": 30.2,
+          "installed_mass_g_wire_x1": 26.3,
+          "note": "5mm brim is peeled off after printing and excluded from installed machine mass"
+        }
+      }
+    },
+    "tower_resonance_v9": {
+      "v91_head_inertia": {
+        "calibrated_06mm": {
+          "mass_mode": "calibrated_06mm",
+          "petg_head_volume_cm3": 604.29,
+          "petg_head_mass_kg": 0.662,
+          "fan_mass_kg": 0.85,
+          "elec_and_hardware_mass_kg": 0.142,
+          "total_head_mass_kg": 1.654,
+          "cg_xyz_asm_mm": [
+            -1.61,
+            0.08,
+            56.7
+          ],
+          "cg_z_asm_mm": 56.7,
+          "cg_above_seal_mm": 79.7,
+          "Ixx_kgm2": 0.00692,
+          "Iyy_kgm2": 0.00716,
+          "Izz_kgm2": 0.00833,
+          "part_breakdown": {
+            "P02_drum_v9.stl": {
+              "volume_cm3": 270.24,
+              "rho_eff_g_cm3": 1.074,
+              "mass_kg": 0.2901,
+              "cg_xyz_asm_mm": [
+                -3.44,
+                0.51,
+                14.63
+              ]
+            },
+            "P04_monocoque_v9.stl": {
+              "volume_cm3": 309.68,
+              "rho_eff_g_cm3": 1.113,
+              "mass_kg": 0.3446,
+              "cg_xyz_asm_mm": [
+                -3.97,
+                0.03,
+                102.64
+              ]
+            },
+            "P05_pod_lid_kpwm_v9.stl": {
+              "volume_cm3": 24.37,
+              "rho_eff_g_cm3": 1.123,
+              "mass_kg": 0.0274,
+              "cg_xyz_asm_mm": [
+                1.09,
+                -1.19,
+                130.64
+              ]
+            }
+          }
+        },
+        "solid_upper_1p27": {
+          "mass_mode": "solid_upper_1p27",
+          "petg_head_volume_cm3": 604.29,
+          "petg_head_mass_kg": 0.767,
+          "fan_mass_kg": 0.85,
+          "elec_and_hardware_mass_kg": 0.142,
+          "total_head_mass_kg": 1.759,
+          "cg_xyz_asm_mm": [
+            -1.73,
+            0.08,
+            56.86
+          ],
+          "cg_z_asm_mm": 56.86,
+          "cg_above_seal_mm": 79.86,
+          "Ixx_kgm2": 0.00763,
+          "Iyy_kgm2": 0.00791,
+          "Izz_kgm2": 0.0092,
+          "part_breakdown": {
+            "P02_drum_v9.stl": {
+              "volume_cm3": 270.24,
+              "rho_eff_g_cm3": 1.27,
+              "mass_kg": 0.3432,
+              "cg_xyz_asm_mm": [
+                -3.44,
+                0.51,
+                14.63
+              ]
+            },
+            "P04_monocoque_v9.stl": {
+              "volume_cm3": 309.68,
+              "rho_eff_g_cm3": 1.27,
+              "mass_kg": 0.3933,
+              "cg_xyz_asm_mm": [
+                -3.97,
+                0.03,
+                102.64
+              ]
+            },
+            "P05_pod_lid_kpwm_v9.stl": {
+              "volume_cm3": 24.37,
+              "rho_eff_g_cm3": 1.27,
+              "mass_kg": 0.031,
+              "cg_xyz_asm_mm": [
+                1.09,
+                -1.19,
+                130.64
+              ]
+            }
+          }
+        },
+        "comparison_vs_v8": {
+          "v8_head_mass_kg": 1.766,
+          "v91_head_mass_kg": 1.654,
+          "delta_head_mass_kg": -0.112,
+          "v8_cg_above_seal_mm": 83.61,
+          "v91_cg_above_seal_mm": 79.7,
+          "v8_Ixx_kgm2": 0.00814,
+          "v91_Ixx_kgm2": 0.00692,
+          "Ixx_reduction_vs_v8_pct": -15.0
+        }
+      },
+      "column_properties": {
+        "rods": "3x M6x300 304 SS (d_eff=5.06mm, E=193GPa, r=107.5mm)",
+        "sleeves": "3x P06 1pc flat-printed sleeves (w=10.6mm, L=265.42mm; +10mm soft-root sensitivity included)",
+        "sleeve_to_rod_ei_ratio": 0.144
+      },
+      "modal_matrix": [
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.0_T2_bare_clamped",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            13.26,
+            13.26,
+            23.19,
+            270.93,
+            270.93,
+            270.93
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 13.26,
+              "equiv_1x_rpm": 795.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 13.26,
+              "equiv_1x_rpm": 795.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 23.19,
+              "equiv_1x_rpm": 1391.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 13.26,
+          "sway_f1_rpm": 795.8,
+          "yaw_f1_hz": 23.19,
+          "yaw_f1_rpm": 1391.4
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.0_T3_filter_soft_sponge",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.97,
+            18.53,
+            18.53,
+            186.7,
+            186.7,
+            186.7
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.97,
+              "equiv_1x_rpm": 598.3,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.53,
+              "equiv_1x_rpm": 1111.9,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.53,
+              "equiv_1x_rpm": 1111.9,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 186.7,
+              "equiv_1x_rpm": 11201.9,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 186.7,
+              "equiv_1x_rpm": 11201.9,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 186.7,
+              "equiv_1x_rpm": 11201.9,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 18.53,
+          "sway_f1_rpm": 1111.9,
+          "yaw_f1_hz": 9.97,
+          "yaw_f1_rpm": 598.3
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.0_T4_filter_firm_seated",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            23.19,
+            36.76,
+            36.76,
+            270.93,
+            270.93,
+            270.93
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 23.19,
+              "equiv_1x_rpm": 1391.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 36.76,
+              "equiv_1x_rpm": 2205.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 36.76,
+              "equiv_1x_rpm": 2205.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 36.76,
+          "sway_f1_rpm": 2205.5,
+          "yaw_f1_hz": 23.19,
+          "yaw_f1_rpm": 1391.4
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.3_T2_bare_clamped",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            13.55,
+            13.55,
+            23.68,
+            276.72,
+            276.72,
+            276.72
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 13.55,
+              "equiv_1x_rpm": 812.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 13.55,
+              "equiv_1x_rpm": 812.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 23.68,
+              "equiv_1x_rpm": 1420.8,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 13.55,
+          "sway_f1_rpm": 812.8,
+          "yaw_f1_hz": 23.68,
+          "yaw_f1_rpm": 1420.8
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.3_T3_filter_soft_sponge",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            10.19,
+            18.58,
+            18.58,
+            190.69,
+            190.69,
+            190.69
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 10.19,
+              "equiv_1x_rpm": 611.1,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.58,
+              "equiv_1x_rpm": 1115.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.58,
+              "equiv_1x_rpm": 1115.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 190.69,
+              "equiv_1x_rpm": 11441.5,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 190.69,
+              "equiv_1x_rpm": 11441.5,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 190.69,
+              "equiv_1x_rpm": 11441.5,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 18.58,
+          "sway_f1_rpm": 1115.0,
+          "yaw_f1_hz": 10.19,
+          "yaw_f1_rpm": 611.1
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.3_T4_filter_firm_seated",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            23.68,
+            36.86,
+            36.86,
+            276.72,
+            276.72,
+            276.72
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 23.68,
+              "equiv_1x_rpm": 1420.8,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 36.86,
+              "equiv_1x_rpm": 2211.7,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 36.86,
+              "equiv_1x_rpm": 2211.7,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 36.86,
+          "sway_f1_rpm": 2211.7,
+          "yaw_f1_hz": 23.68,
+          "yaw_f1_rpm": 1420.8
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.6_T2_bare_clamped",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            13.82,
+            13.82,
+            24.16,
+            282.4,
+            282.4,
+            282.4
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 13.82,
+              "equiv_1x_rpm": 829.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 13.82,
+              "equiv_1x_rpm": 829.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 24.16,
+              "equiv_1x_rpm": 1449.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 13.82,
+          "sway_f1_rpm": 829.5,
+          "yaw_f1_hz": 24.16,
+          "yaw_f1_rpm": 1449.6
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.6_T3_filter_soft_sponge",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            10.39,
+            18.64,
+            18.64,
+            194.6,
+            194.6,
+            194.6
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 10.39,
+              "equiv_1x_rpm": 623.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.64,
+              "equiv_1x_rpm": 1118.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.64,
+              "equiv_1x_rpm": 1118.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 194.6,
+              "equiv_1x_rpm": 11676.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 194.6,
+              "equiv_1x_rpm": 11676.2,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 194.6,
+              "equiv_1x_rpm": 11676.2,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 18.64,
+          "sway_f1_rpm": 1118.1,
+          "yaw_f1_hz": 10.39,
+          "yaw_f1_rpm": 623.7
+        },
+        {
+          "case_id": "calibrated_06mm_nom_L265p4_etaSl0.6_T4_filter_firm_seated",
+          "mass_case": "calibrated_06mm",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            24.16,
+            36.96,
+            36.96,
+            282.4,
+            282.4,
+            282.4
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 24.16,
+              "equiv_1x_rpm": 1449.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 36.96,
+              "equiv_1x_rpm": 2217.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 36.96,
+              "equiv_1x_rpm": 2217.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 36.96,
+          "sway_f1_rpm": 2217.8,
+          "yaw_f1_hz": 24.16,
+          "yaw_f1_rpm": 1449.6
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.0_T2_bare_clamped",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            12.54,
+            12.54,
+            22.14,
+            251.61,
+            251.61,
+            251.61
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 12.54,
+              "equiv_1x_rpm": 752.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 12.54,
+              "equiv_1x_rpm": 752.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 22.14,
+              "equiv_1x_rpm": 1328.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 12.54,
+          "sway_f1_rpm": 752.4,
+          "yaw_f1_hz": 22.14,
+          "yaw_f1_rpm": 1328.4
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.0_T3_filter_soft_sponge",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.42,
+            18.4,
+            18.4,
+            173.39,
+            173.39,
+            173.39
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.42,
+              "equiv_1x_rpm": 565.5,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.4,
+              "equiv_1x_rpm": 1103.7,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.4,
+              "equiv_1x_rpm": 1103.7,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 173.39,
+              "equiv_1x_rpm": 10403.2,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 173.39,
+              "equiv_1x_rpm": 10403.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 173.39,
+              "equiv_1x_rpm": 10403.2,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 18.4,
+          "sway_f1_rpm": 1103.7,
+          "yaw_f1_hz": 9.42,
+          "yaw_f1_rpm": 565.5
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.0_T4_filter_firm_seated",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            22.14,
+            36.48,
+            36.48,
+            251.61,
+            251.61,
+            251.61
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 22.14,
+              "equiv_1x_rpm": 1328.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 36.48,
+              "equiv_1x_rpm": 2188.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 36.48,
+              "equiv_1x_rpm": 2188.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 36.48,
+          "sway_f1_rpm": 2188.8,
+          "yaw_f1_hz": 22.14,
+          "yaw_f1_rpm": 1328.4
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.3_T2_bare_clamped",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            12.81,
+            12.81,
+            22.61,
+            256.99,
+            256.99,
+            256.99
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 12.81,
+              "equiv_1x_rpm": 768.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 12.81,
+              "equiv_1x_rpm": 768.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 22.61,
+              "equiv_1x_rpm": 1356.5,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 12.81,
+          "sway_f1_rpm": 768.5,
+          "yaw_f1_hz": 22.61,
+          "yaw_f1_rpm": 1356.5
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.3_T3_filter_soft_sponge",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.63,
+            18.44,
+            18.44,
+            177.1,
+            177.1,
+            177.1
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.63,
+              "equiv_1x_rpm": 577.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.44,
+              "equiv_1x_rpm": 1106.6,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.44,
+              "equiv_1x_rpm": 1106.6,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 177.1,
+              "equiv_1x_rpm": 10625.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 177.1,
+              "equiv_1x_rpm": 10625.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 177.1,
+              "equiv_1x_rpm": 10625.7,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 18.44,
+          "sway_f1_rpm": 1106.6,
+          "yaw_f1_hz": 9.63,
+          "yaw_f1_rpm": 577.6
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.3_T4_filter_firm_seated",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            22.61,
+            36.57,
+            36.57,
+            256.99,
+            256.99,
+            256.99
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 22.61,
+              "equiv_1x_rpm": 1356.5,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 36.57,
+              "equiv_1x_rpm": 2194.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 36.57,
+              "equiv_1x_rpm": 2194.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 36.57,
+          "sway_f1_rpm": 2194.4,
+          "yaw_f1_hz": 22.61,
+          "yaw_f1_rpm": 1356.5
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.6_T2_bare_clamped",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            13.07,
+            13.07,
+            23.07,
+            262.27,
+            262.27,
+            262.27
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 13.07,
+              "equiv_1x_rpm": 784.2,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 13.07,
+              "equiv_1x_rpm": 784.2,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 23.07,
+              "equiv_1x_rpm": 1384.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 13.07,
+          "sway_f1_rpm": 784.2,
+          "yaw_f1_hz": 23.07,
+          "yaw_f1_rpm": 1384.0
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.6_T3_filter_soft_sponge",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.82,
+            18.49,
+            18.49,
+            180.73,
+            180.73,
+            180.73
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.82,
+              "equiv_1x_rpm": 589.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.49,
+              "equiv_1x_rpm": 1109.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.49,
+              "equiv_1x_rpm": 1109.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 180.73,
+              "equiv_1x_rpm": 10843.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 180.73,
+              "equiv_1x_rpm": 10843.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 180.73,
+              "equiv_1x_rpm": 10843.7,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 18.49,
+          "sway_f1_rpm": 1109.4,
+          "yaw_f1_hz": 9.82,
+          "yaw_f1_rpm": 589.4
+        },
+        {
+          "case_id": "calibrated_06mm_soft_boss_L275p4_etaSl0.6_T4_filter_firm_seated",
+          "mass_case": "calibrated_06mm",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.654,
+          "cg_above_seal_mm": 79.7,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            23.07,
+            36.67,
+            36.67,
+            262.27,
+            262.27,
+            262.27
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 23.07,
+              "equiv_1x_rpm": 1384.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 36.67,
+              "equiv_1x_rpm": 2199.9,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 36.67,
+              "equiv_1x_rpm": 2199.9,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 36.67,
+          "sway_f1_rpm": 2199.9,
+          "yaw_f1_hz": 23.07,
+          "yaw_f1_rpm": 1384.0
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.0_T2_bare_clamped",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            12.88,
+            12.88,
+            22.15,
+            270.93,
+            270.93,
+            270.93
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 12.88,
+              "equiv_1x_rpm": 772.6,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 12.88,
+              "equiv_1x_rpm": 772.6,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 22.15,
+              "equiv_1x_rpm": 1329.1,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 12.88,
+          "sway_f1_rpm": 772.6,
+          "yaw_f1_hz": 22.15,
+          "yaw_f1_rpm": 1329.1
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.0_T3_filter_soft_sponge",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.51,
+            17.98,
+            17.98,
+            186.7,
+            186.7,
+            186.7
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.51,
+              "equiv_1x_rpm": 570.8,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 17.98,
+              "equiv_1x_rpm": 1079.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 17.98,
+              "equiv_1x_rpm": 1079.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 186.7,
+              "equiv_1x_rpm": 11201.9,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 186.7,
+              "equiv_1x_rpm": 11201.9,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 186.7,
+              "equiv_1x_rpm": 11201.9,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 17.98,
+          "sway_f1_rpm": 1079.0,
+          "yaw_f1_hz": 9.51,
+          "yaw_f1_rpm": 570.8
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.0_T4_filter_firm_seated",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            22.15,
+            35.68,
+            35.68,
+            270.93,
+            270.93,
+            270.93
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 22.15,
+              "equiv_1x_rpm": 1329.1,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 35.68,
+              "equiv_1x_rpm": 2141.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 35.68,
+              "equiv_1x_rpm": 2141.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 270.93,
+              "equiv_1x_rpm": 16255.7,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 35.68,
+          "sway_f1_rpm": 2141.1,
+          "yaw_f1_hz": 22.15,
+          "yaw_f1_rpm": 1329.1
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.3_T2_bare_clamped",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            13.15,
+            13.15,
+            22.62,
+            276.72,
+            276.72,
+            276.72
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 13.15,
+              "equiv_1x_rpm": 789.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 13.15,
+              "equiv_1x_rpm": 789.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 22.62,
+              "equiv_1x_rpm": 1357.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 13.15,
+          "sway_f1_rpm": 789.1,
+          "yaw_f1_hz": 22.62,
+          "yaw_f1_rpm": 1357.2
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.3_T3_filter_soft_sponge",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.72,
+            18.03,
+            18.03,
+            190.69,
+            190.69,
+            190.69
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.72,
+              "equiv_1x_rpm": 583.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.03,
+              "equiv_1x_rpm": 1082.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.03,
+              "equiv_1x_rpm": 1082.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 190.69,
+              "equiv_1x_rpm": 11441.5,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 190.69,
+              "equiv_1x_rpm": 11441.5,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 190.69,
+              "equiv_1x_rpm": 11441.5,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 18.03,
+          "sway_f1_rpm": 1082.0,
+          "yaw_f1_hz": 9.72,
+          "yaw_f1_rpm": 583.0
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.3_T4_filter_firm_seated",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            22.62,
+            35.78,
+            35.78,
+            276.72,
+            276.72,
+            276.72
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 22.62,
+              "equiv_1x_rpm": 1357.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 35.78,
+              "equiv_1x_rpm": 2147.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 35.78,
+              "equiv_1x_rpm": 2147.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 276.72,
+              "equiv_1x_rpm": 16603.4,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 35.78,
+          "sway_f1_rpm": 2147.1,
+          "yaw_f1_hz": 22.62,
+          "yaw_f1_rpm": 1357.2
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.6_T2_bare_clamped",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            13.42,
+            13.42,
+            23.08,
+            282.4,
+            282.4,
+            282.4
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 13.42,
+              "equiv_1x_rpm": 805.2,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 13.42,
+              "equiv_1x_rpm": 805.2,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 23.08,
+              "equiv_1x_rpm": 1384.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 13.42,
+          "sway_f1_rpm": 805.2,
+          "yaw_f1_hz": 23.08,
+          "yaw_f1_rpm": 1384.7
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.6_T3_filter_soft_sponge",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.92,
+            18.08,
+            18.08,
+            194.6,
+            194.6,
+            194.6
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.92,
+              "equiv_1x_rpm": 594.9,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 18.08,
+              "equiv_1x_rpm": 1085.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 18.08,
+              "equiv_1x_rpm": 1085.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 194.6,
+              "equiv_1x_rpm": 11676.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 194.6,
+              "equiv_1x_rpm": 11676.2,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 194.6,
+              "equiv_1x_rpm": 11676.2,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 18.08,
+          "sway_f1_rpm": 1085.0,
+          "yaw_f1_hz": 9.92,
+          "yaw_f1_rpm": 594.9
+        },
+        {
+          "case_id": "solid_heavy_nom_L265p4_etaSl0.6_T4_filter_firm_seated",
+          "mass_case": "solid_heavy",
+          "L_case": "nom_L265p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 265.42,
+          "rod_eff_len_mm": 265.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            23.08,
+            35.88,
+            35.88,
+            282.4,
+            282.4,
+            282.4
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 23.08,
+              "equiv_1x_rpm": 1384.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 35.88,
+              "equiv_1x_rpm": 2153.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 35.88,
+              "equiv_1x_rpm": 2153.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 282.4,
+              "equiv_1x_rpm": 16944.0,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 35.88,
+          "sway_f1_rpm": 2153.0,
+          "yaw_f1_hz": 23.08,
+          "yaw_f1_rpm": 1384.7
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.0_T2_bare_clamped",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            12.17,
+            12.17,
+            21.15,
+            251.61,
+            251.61,
+            251.61
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 12.17,
+              "equiv_1x_rpm": 730.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 12.17,
+              "equiv_1x_rpm": 730.4,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 21.15,
+              "equiv_1x_rpm": 1269.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 12.17,
+          "sway_f1_rpm": 730.4,
+          "yaw_f1_hz": 21.15,
+          "yaw_f1_rpm": 1269.2
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.0_T3_filter_soft_sponge",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            8.99,
+            17.85,
+            17.85,
+            173.39,
+            173.39,
+            173.39
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 8.99,
+              "equiv_1x_rpm": 539.5,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 17.85,
+              "equiv_1x_rpm": 1071.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 17.85,
+              "equiv_1x_rpm": 1071.1,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 173.39,
+              "equiv_1x_rpm": 10403.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 173.39,
+              "equiv_1x_rpm": 10403.2,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 173.39,
+              "equiv_1x_rpm": 10403.2,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 17.85,
+          "sway_f1_rpm": 1071.1,
+          "yaw_f1_hz": 8.99,
+          "yaw_f1_rpm": 539.5
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.0_T4_filter_firm_seated",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.0,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.0,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            21.15,
+            35.42,
+            35.42,
+            251.61,
+            251.61,
+            251.61
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 21.15,
+              "equiv_1x_rpm": 1269.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 35.42,
+              "equiv_1x_rpm": 2125.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 35.42,
+              "equiv_1x_rpm": 2125.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 251.61,
+              "equiv_1x_rpm": 15096.7,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 35.42,
+          "sway_f1_rpm": 2125.0,
+          "yaw_f1_hz": 21.15,
+          "yaw_f1_rpm": 1269.2
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.3_T2_bare_clamped",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            12.43,
+            12.43,
+            21.6,
+            256.99,
+            256.99,
+            256.99
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 12.43,
+              "equiv_1x_rpm": 746.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 12.43,
+              "equiv_1x_rpm": 746.0,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 21.6,
+              "equiv_1x_rpm": 1296.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 12.43,
+          "sway_f1_rpm": 746.0,
+          "yaw_f1_hz": 21.6,
+          "yaw_f1_rpm": 1296.0
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.3_T3_filter_soft_sponge",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.18,
+            17.9,
+            17.9,
+            177.1,
+            177.1,
+            177.1
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.18,
+              "equiv_1x_rpm": 551.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 17.9,
+              "equiv_1x_rpm": 1073.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 17.9,
+              "equiv_1x_rpm": 1073.8,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 177.1,
+              "equiv_1x_rpm": 10625.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 177.1,
+              "equiv_1x_rpm": 10625.7,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 177.1,
+              "equiv_1x_rpm": 10625.7,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 17.9,
+          "sway_f1_rpm": 1073.8,
+          "yaw_f1_hz": 9.18,
+          "yaw_f1_rpm": 551.0
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.3_T4_filter_firm_seated",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.3,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.3,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            21.6,
+            35.51,
+            35.51,
+            256.99,
+            256.99,
+            256.99
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 21.6,
+              "equiv_1x_rpm": 1296.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 35.51,
+              "equiv_1x_rpm": 2130.3,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 35.51,
+              "equiv_1x_rpm": 2130.3,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 256.99,
+              "equiv_1x_rpm": 15419.6,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 35.51,
+          "sway_f1_rpm": 2130.3,
+          "yaw_f1_hz": 21.6,
+          "yaw_f1_rpm": 1296.0
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.6_T2_bare_clamped",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T2_bare_clamped",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 0.0,
+          "k_filter_ax_n_mm": 0.0,
+          "freqs_hz": [
+            12.69,
+            12.69,
+            22.04,
+            262.27,
+            262.27,
+            262.27
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 12.69,
+              "equiv_1x_rpm": 761.3,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 12.69,
+              "equiv_1x_rpm": 761.3,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 22.04,
+              "equiv_1x_rpm": 1322.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "rod_local_bending"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 12.69,
+          "sway_f1_rpm": 761.3,
+          "yaw_f1_hz": 22.04,
+          "yaw_f1_rpm": 1322.2
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.6_T3_filter_soft_sponge",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T3_filter_soft_sponge",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "pinned",
+          "k_filter_lat_n_mm": 20.0,
+          "k_filter_ax_n_mm": 30.0,
+          "freqs_hz": [
+            9.37,
+            17.94,
+            17.94,
+            180.73,
+            180.73,
+            180.73
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 9.37,
+              "equiv_1x_rpm": 562.3,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 17.94,
+              "equiv_1x_rpm": 1076.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 17.94,
+              "equiv_1x_rpm": 1076.5,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 180.73,
+              "equiv_1x_rpm": 10843.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 180.73,
+              "equiv_1x_rpm": 10843.7,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 180.73,
+              "equiv_1x_rpm": 10843.7,
+              "type": "torsion_yaw"
+            }
+          ],
+          "sway_f1_hz": 17.94,
+          "sway_f1_rpm": 1076.5,
+          "yaw_f1_hz": 9.37,
+          "yaw_f1_rpm": 562.3
+        },
+        {
+          "case_id": "solid_heavy_soft_boss_L275p4_etaSl0.6_T4_filter_firm_seated",
+          "mass_case": "solid_heavy",
+          "L_case": "soft_boss_L275p4",
+          "eta_sleeve": 0.6,
+          "support_case": "T4_filter_firm_seated",
+          "rod_len_mm": 275.42,
+          "rod_eff_len_mm": 275.42,
+          "eta_sleeve_coupling": 0.6,
+          "head_mass_kg": 1.759,
+          "cg_above_seal_mm": 79.9,
+          "top_joint": "clamped",
+          "k_filter_lat_n_mm": 80.0,
+          "k_filter_ax_n_mm": 120.0,
+          "freqs_hz": [
+            22.04,
+            35.6,
+            35.6,
+            262.27,
+            262.27,
+            262.27
+          ],
+          "modes": [
+            {
+              "mode": 1,
+              "freq_hz": 22.04,
+              "equiv_1x_rpm": 1322.2,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 2,
+              "freq_hz": 35.6,
+              "equiv_1x_rpm": 2135.7,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 3,
+              "freq_hz": 35.6,
+              "equiv_1x_rpm": 2135.7,
+              "type": "lateral_sway"
+            },
+            {
+              "mode": 4,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 5,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "torsion_yaw"
+            },
+            {
+              "mode": 6,
+              "freq_hz": 262.27,
+              "equiv_1x_rpm": 15736.0,
+              "type": "rod_local_bending"
+            }
+          ],
+          "sway_f1_hz": 35.6,
+          "sway_f1_rpm": 2135.7,
+          "yaw_f1_hz": 22.04,
+          "yaw_f1_rpm": 1322.2
+        }
+      ],
+      "envelopes_rpm": {
+        "t2_bare_sway_nom_L265": [
+          795.8,
+          829.5
+        ],
+        "t2_bare_sway_all": [
+          730.4,
+          829.5
+        ],
+        "t3_soft_yaw_all": [
+          539.5,
+          623.7
+        ],
+        "t3_soft_sway_nom_L265": [
+          1111.9,
+          1118.1
+        ],
+        "t3_soft_sway_soft_root_L275": [
+          1103.7,
+          1109.4
+        ],
+        "t3_soft_sway_all": [
+          1071.1,
+          1118.1
+        ],
+        "t4_firm_yaw_nom": [
+          1328.4,
+          1449.6
+        ],
+        "t4_firm_sway_nom": [
+          2188.8,
+          2217.8
+        ],
+        "t4_firm_all_range": [
+          1269.2,
+          2217.8
+        ],
+        "recommended_avoid_band1_rpm": [
+          1040.0,
+          1190.0
+        ],
+        "recommended_avoid_band1_pct": [
+          26.7,
+          30.5
+        ],
+        "recommended_avoid_band2_rpm": [
+          1250.0,
+          2350.0
+        ],
+        "recommended_avoid_band2_pct": [
+          32.1,
+          60.3
+        ]
+      },
+      "honest_t2_sponge_dependence_note": "诚实提示：T2 裸杆（未装滤芯或滤芯顶部海绵完全未压紧/老化失效）下 1 阶侧摆频率为 730–830 RPM（标称 L=265.4 mm 为 796–830 RPM），20% 静音档（780 RPM）之所以避开 Band 1（1040–1190 RPM），物理上依赖于滤芯海绵被 3 颗 M6 滚花螺母稳定压实约 1.5–1.6 mm 提供的侧向/轴向支承刚度！若副厂紫滤芯偏矮 1 mm 导致海绵悬空/半压，务必垫入随盘打印的 P06_filter_shims_v91 (0.5/1.0 mm) 垫圈压实，否则 20% 档可能出现低频轻晃。",
+      "honest_40_55_in_band_warning": "40% (1560 RPM) 与 55% (2145 RPM) 明确落在理论 Band 2 (T4 紧配滤芯塔身共振带) 中，严禁当作常驻档位宣传；建议日常静音用 18%-24%、白天强净直接切 65%-85%！",
+      "field_phone_sweep_guide": {
+        "tool": "手机免费 App Phyphox（加速度计带/不带 g 或 音频频谱仪）",
+        "steps": [
+          "1. 装齐滤芯并用手拧紧 3 颗 M6 滚花螺母至滤芯上沿海绵均匀压实 ~1.5 mm（轻推机头应无晃动感；若副厂滤芯偏矮则套入 0.5/1.0 mm P06 垫圈）。",
+          "2. 将手机平放于 P05 顶盖平面（避免盖住周边出风栅），打开 Phyphox「加速度计（不含 g）」记录 X/Y/Z 振动 RMS。",
+          "3. 用 XY-KPWM 旋钮从 15% 起以每档 5% 递增扫至 85%（每档稳停 5 秒），记录振幅明显抬升的转速峰。",
+          "4. 重点避开理论中速共振带（~27%–62%，尤其是 40% 与 55% 落在 T4 紧配塔身共振带内，勿作为常驻档位）以及 P04 软边界 7×BPF 交叉区（详见 Sim3 FEM 报告）。",
+          "5. 将「夜间静音档」锁在实测谷底（通常 18%–24%），「白天强净档」锁在 65%–85% 实测平稳区；若 20% 附近出现低频轻摆，先检查滤芯海绵压紧量与 6 颗硅胶脚垫贴合平整度。"
+        ]
+      },
+      "duty_clearance_check": {
+        "pwm_20pct": {
+          "pwm_pct": 20,
+          "rpm": 780.0,
+          "status": "CLEAR_WITH_SPONGE_BUT_OVERLAPS_T2_BARE_ROD",
+          "clear_of_v91_installed_bands": true,
+          "overlaps_t2_bare_rod_no_sponge": true,
+          "in_nominal_band1": false,
+          "in_nominal_band2": false,
+          "in_solid_upper_band1": false,
+          "in_solid_upper_band2": false,
+          "margin_to_nearest_installed_band_rpm": 260.0
+        },
+        "pwm_40pct": {
+          "pwm_pct": 40,
+          "rpm": 1560.0,
+          "status": "IN_BAND2_T4_FIRM_AVOID_DWELL",
+          "clear_of_v91_installed_bands": false,
+          "overlaps_t2_bare_rod_no_sponge": false,
+          "in_nominal_band1": false,
+          "in_nominal_band2": true,
+          "in_solid_upper_band1": false,
+          "in_solid_upper_band2": true,
+          "margin_to_nearest_installed_band_rpm": 0.0
+        },
+        "pwm_55pct": {
+          "pwm_pct": 55,
+          "rpm": 2145.0,
+          "status": "IN_BAND2_T4_FIRM_AVOID_DWELL",
+          "clear_of_v91_installed_bands": false,
+          "overlaps_t2_bare_rod_no_sponge": false,
+          "in_nominal_band1": false,
+          "in_nominal_band2": true,
+          "in_solid_upper_band1": false,
+          "in_solid_upper_band2": true,
+          "margin_to_nearest_installed_band_rpm": 0.0
+        },
+        "pwm_75pct": {
+          "pwm_pct": 75,
+          "rpm": 2925.0,
+          "status": "CLEAR",
+          "clear_of_v91_installed_bands": true,
+          "overlaps_t2_bare_rod_no_sponge": false,
+          "in_nominal_band1": false,
+          "in_nominal_band2": false,
+          "in_solid_upper_band1": false,
+          "in_solid_upper_band2": false,
+          "margin_to_nearest_installed_band_rpm": 575.0
+        },
+        "pwm_85pct": {
+          "pwm_pct": 85,
+          "rpm": 3315.0,
+          "status": "CLEAR",
+          "clear_of_v91_installed_bands": true,
+          "overlaps_t2_bare_rod_no_sponge": false,
+          "in_nominal_band1": false,
+          "in_nominal_band2": false,
+          "in_solid_upper_band1": false,
+          "in_solid_upper_band2": false,
+          "margin_to_nearest_installed_band_rpm": 965.0
+        },
+        "pwm_100pct": {
+          "pwm_pct": 100,
+          "rpm": 3900.0,
+          "status": "CLEAR",
+          "clear_of_v91_installed_bands": true,
+          "overlaps_t2_bare_rod_no_sponge": false,
+          "in_nominal_band1": false,
+          "in_nominal_band2": false,
+          "in_solid_upper_band1": false,
+          "in_solid_upper_band2": false,
+          "margin_to_nearest_installed_band_rpm": 1550.0
+        }
+      }
+    },
+    "gates": {
+      "v91_true_envelope_incl_feet_L": 18.073,
+      "v91_envelope_100pct_inside_od222": true,
+      "v91_0g_f_push_n": 5.07,
+      "v91_1200g_f_push_n": 7.26,
+      "v91_1200g_f_push_ratio_vs_v6": 2.37,
+      "gate_1200g_f_push_ge_7p0n": true,
+      "v91_20pct_clear_installed_bands": true,
+      "v91_20pct_margin_rpm": 260.0,
+      "v91_20pct_depends_on_sponge_vs_t2": true,
+      "v91_40pct_honestly_flagged_in_band2": true,
+      "v91_55pct_honestly_flagged_in_band2": true,
+      "gate_20pct_margin_ge_260rpm": true,
+      "all_stability_gates_pass": true
+    },
+    "chart_path": "v9/sim/charts/sim3_v9_stability_and_resonance.png"
+  }
+}

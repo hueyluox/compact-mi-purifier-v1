@@ -1,0 +1,839 @@
+{
+  "schema_version": "9.1.0",
+  "params_v9_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+  "p04_v9_stl_sha256": "baa865e9432db40cf52a5b9c9379832e4fc02b0e9d3f3defb4f8c6f9ff23f572",
+  "stl_volume_cm3": 309.68,
+  "honest_boundary_note": "固支工况 (rigid_6claw_with_rabbet) 仅用于与 v6/v7/v8 纵向对标结构本体刚度；真实装机时 P04 坐于 1.2 mm 闭孔 EVA/硅胶软垫与 1.86 mm P02 薄壁圆筒之上，实测整机电机座固有频率应以 realistic_soft_nominal / realistic_soft_conservative 软边界区间为准。",
+  "loads": {
+    "fan_mass_kg": 0.85,
+    "fan_z_cg_mm": 41.5,
+    "fan_Ixx_kgm2": 0.001487,
+    "fan_Izz_kgm2": 0.002298,
+    "pod_assembly_mass_kg": 0.13
+  },
+  "base_mesh": {
+    "lc_min": 4.0,
+    "lc_max": 10.0,
+    "nodes": 64445,
+    "tets": 31303,
+    "occ_vol_cm3": 310.56,
+    "vol_diff_vs_stl_pct": 0.28,
+    "mesh_assemble_s": 12.5,
+    "rigid_6claw_with_rabbet": {
+      "bc_counts": {
+        "cl": 1182,
+        "uz": 1048,
+        "fl": 301,
+        "pr": 3640
+      },
+      "f1_worst_hz": 176.29,
+      "freqs_worst_hz": [
+        176.29,
+        186.95,
+        190.68,
+        236.89
+      ],
+      "max_rel_residual_worst": 9.04e-13,
+      "f1_nominal_hz": 187.99,
+      "freqs_nominal_hz": [
+        187.99,
+        198.78,
+        202.73,
+        252.94
+      ],
+      "f1_stiff_hz": 199.05,
+      "freqs_stiff_hz": [
+        199.05,
+        209.96,
+        214.12,
+        268.12
+      ]
+    },
+    "rigid_6claw_only": {
+      "bc_counts": {
+        "cl": 1182,
+        "uz": 0,
+        "fl": 301,
+        "pr": 3640
+      },
+      "f1_worst_hz": 175.9,
+      "freqs_worst_hz": [
+        175.9,
+        185.54,
+        188.73,
+        231.3
+      ],
+      "max_rel_residual_worst": 3.62e-12,
+      "f1_nominal_hz": 187.58,
+      "freqs_nominal_hz": [
+        187.58,
+        197.27,
+        200.66,
+        246.99
+      ],
+      "f1_stiff_hz": 198.61,
+      "freqs_stiff_hz": [
+        198.61,
+        208.37,
+        211.94,
+        261.84
+      ]
+    },
+    "realistic_soft_nominal_1p6gpa": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "stiffness_model": {
+        "regime": "nominal",
+        "E_petg_mpa": 1600.0,
+        "E_gasket_dyn_mpa": 1.5,
+        "G_gasket_dyn_mpa": 0.55,
+        "p02_cylinder_K_z_n_mm": 20895.2,
+        "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+        "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+        "gasket_K_z_n_mm": 5436.7,
+        "claw_lip_K_z_n_mm": 4500.0,
+        "eff_series_K_z_total_n_mm": 4013.9,
+        "eff_series_K_r_total_n_mm": 729.4,
+        "eff_series_K_t_total_n_mm": 2302.9,
+        "eff_series_K_xy_lateral_n_mm": 1516.2,
+        "p02_coupled_rim_mass_kg": 0.08
+      },
+      "bc_counts": {
+        "ring_nodes": 1048,
+        "claw_m4_nodes": 1182,
+        "flange_nodes": 301,
+        "pod_nodes": 3640
+      },
+      "f1_hz": 115.11,
+      "freqs_hz": [
+        115.11,
+        119.09,
+        161.03,
+        167.73
+      ],
+      "max_rel_residual": 1.5e-11,
+      "mode_diag": [
+        {
+          "mode": 1,
+          "freq_hz": 115.11,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.749
+        },
+        {
+          "mode": 2,
+          "freq_hz": 119.09,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.764
+        },
+        {
+          "mode": 3,
+          "freq_hz": 161.03,
+          "dominant": "torsion_yaw",
+          "motor_ke_share": 0.761
+        },
+        {
+          "mode": 4,
+          "freq_hz": 167.73,
+          "dominant": "axial_bounce",
+          "motor_ke_share": 0.705
+        }
+      ],
+      "elapsed_s": 16.08
+    },
+    "realistic_soft_nominal_1p8gpa": {
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "stiffness_model": {
+        "regime": "nominal",
+        "E_petg_mpa": 1800.0,
+        "E_gasket_dyn_mpa": 1.5,
+        "G_gasket_dyn_mpa": 0.55,
+        "p02_cylinder_K_z_n_mm": 23507.0,
+        "p02_cylinder_K_xy_bend_shear_n_mm": 3961.5,
+        "p02_thin_shell_radial_edge_K_r_n_mm": 1073.4,
+        "gasket_K_z_n_mm": 5436.7,
+        "claw_lip_K_z_n_mm": 5062.5,
+        "eff_series_K_z_total_n_mm": 4291.3,
+        "eff_series_K_r_total_n_mm": 813.5,
+        "eff_series_K_t_total_n_mm": 2557.2,
+        "eff_series_K_xy_lateral_n_mm": 1685.4,
+        "p02_coupled_rim_mass_kg": 0.08
+      },
+      "bc_counts": {
+        "ring_nodes": 1048,
+        "claw_m4_nodes": 1182,
+        "flange_nodes": 301,
+        "pod_nodes": 3640
+      },
+      "f1_hz": 122.57,
+      "freqs_hz": [
+        122.57,
+        126.76,
+        171.73,
+        177.3
+      ],
+      "max_rel_residual": 7.04e-12,
+      "mode_diag": [
+        {
+          "mode": 1,
+          "freq_hz": 122.57,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.764
+        },
+        {
+          "mode": 2,
+          "freq_hz": 126.76,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.779
+        },
+        {
+          "mode": 3,
+          "freq_hz": 171.73,
+          "dominant": "torsion_yaw",
+          "motor_ke_share": 0.771
+        },
+        {
+          "mode": 4,
+          "freq_hz": 177.3,
+          "dominant": "axial_bounce",
+          "motor_ke_share": 0.715
+        }
+      ],
+      "elapsed_s": 11.19
+    },
+    "realistic_soft_conservative_1p6gpa": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "stiffness_model": {
+        "regime": "conservative",
+        "E_petg_mpa": 1600.0,
+        "E_gasket_dyn_mpa": 0.6,
+        "G_gasket_dyn_mpa": 0.22,
+        "p02_cylinder_K_z_n_mm": 20895.2,
+        "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+        "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+        "gasket_K_z_n_mm": 2174.7,
+        "claw_lip_K_z_n_mm": 2100.0,
+        "eff_series_K_z_total_n_mm": 2113.3,
+        "eff_series_K_r_total_n_mm": 560.5,
+        "eff_series_K_t_total_n_mm": 1421.9,
+        "eff_series_K_xy_lateral_n_mm": 991.2,
+        "p02_coupled_rim_mass_kg": 0.095
+      },
+      "bc_counts": {
+        "ring_nodes": 1048,
+        "claw_m4_nodes": 1182,
+        "flange_nodes": 301,
+        "pod_nodes": 3640
+      },
+      "f1_hz": 99.86,
+      "freqs_hz": [
+        99.86,
+        103.19,
+        139.93,
+        152.85
+      ],
+      "max_rel_residual": 7.88e-12,
+      "mode_diag": [
+        {
+          "mode": 1,
+          "freq_hz": 99.86,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.719
+        },
+        {
+          "mode": 2,
+          "freq_hz": 103.19,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.733
+        },
+        {
+          "mode": 3,
+          "freq_hz": 139.93,
+          "dominant": "axial_bounce",
+          "motor_ke_share": 0.668
+        },
+        {
+          "mode": 4,
+          "freq_hz": 152.85,
+          "dominant": "torsion_yaw",
+          "motor_ke_share": 0.732
+        }
+      ],
+      "elapsed_s": 15.71
+    }
+  },
+  "fine_mesh": {
+    "lc_min": 3.2,
+    "lc_max": 7.6,
+    "nodes": 88812,
+    "tets": 43258,
+    "occ_vol_cm3": 310.54,
+    "vol_diff_vs_stl_pct": 0.28,
+    "mesh_assemble_s": 42.1,
+    "rigid_6claw_with_rabbet": {
+      "bc_counts": {
+        "cl": 1367,
+        "uz": 1355,
+        "fl": 340,
+        "pr": 5508
+      },
+      "f1_worst_hz": 173.51,
+      "freqs_worst_hz": [
+        173.51,
+        185.83,
+        187.8,
+        233.68
+      ],
+      "max_rel_residual_worst": 2.17e-12,
+      "f1_nominal_hz": 185.03,
+      "freqs_nominal_hz": [
+        185.03,
+        197.58,
+        199.67,
+        249.51
+      ],
+      "f1_stiff_hz": 195.91,
+      "freqs_stiff_hz": [
+        195.91,
+        208.7,
+        210.89,
+        264.49
+      ]
+    },
+    "rigid_mode_diag_worst": [
+      {
+        "mode": 1,
+        "freq_hz": 173.51,
+        "dominant_type": "circumferential_torsion_rz",
+        "motor_ke_shares_pct": {
+          "motor_tx_pct": 0.0,
+          "motor_ty_pct": 0.1,
+          "motor_tz_pct": 0.0,
+          "motor_rx_pct": 0.0,
+          "motor_ry_pct": 0.0,
+          "motor_rz_pct": 78.7
+        },
+        "motor_total_ke_pct": 78.8
+      },
+      {
+        "mode": 2,
+        "freq_hz": 185.83,
+        "dominant_type": "lateral_rocking_xy",
+        "motor_ke_shares_pct": {
+          "motor_tx_pct": 2.6,
+          "motor_ty_pct": 72.9,
+          "motor_tz_pct": 0.0,
+          "motor_rx_pct": 16.0,
+          "motor_ry_pct": 0.7,
+          "motor_rz_pct": 0.1
+        },
+        "motor_total_ke_pct": 92.3
+      },
+      {
+        "mode": 3,
+        "freq_hz": 187.8,
+        "dominant_type": "lateral_rocking_xy",
+        "motor_ke_shares_pct": {
+          "motor_tx_pct": 72.0,
+          "motor_ty_pct": 2.7,
+          "motor_tz_pct": 0.0,
+          "motor_rx_pct": 0.6,
+          "motor_ry_pct": 17.3,
+          "motor_rz_pct": 0.0
+        },
+        "motor_total_ke_pct": 92.6
+      },
+      {
+        "mode": 4,
+        "freq_hz": 233.68,
+        "dominant_type": "axial_bounce_tz",
+        "motor_ke_shares_pct": {
+          "motor_tx_pct": 0.0,
+          "motor_ty_pct": 0.0,
+          "motor_tz_pct": 76.0,
+          "motor_rx_pct": 0.0,
+          "motor_ry_pct": 0.1,
+          "motor_rz_pct": 0.0
+        },
+        "motor_total_ke_pct": 76.1
+      }
+    ],
+    "rigid_6claw_only": {
+      "bc_counts": {
+        "cl": 1367,
+        "uz": 0,
+        "fl": 340,
+        "pr": 5508
+      },
+      "f1_worst_hz": 173.13,
+      "freqs_worst_hz": [
+        173.13,
+        184.42,
+        185.92,
+        228.44
+      ],
+      "max_rel_residual_worst": 1.5e-12,
+      "f1_nominal_hz": 184.62,
+      "freqs_nominal_hz": [
+        184.62,
+        196.09,
+        197.68,
+        243.93
+      ],
+      "f1_stiff_hz": 195.49,
+      "freqs_stiff_hz": [
+        195.49,
+        207.12,
+        208.79,
+        258.59
+      ]
+    },
+    "realistic_soft_nominal_1p6gpa": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "stiffness_model": {
+        "regime": "nominal",
+        "E_petg_mpa": 1600.0,
+        "E_gasket_dyn_mpa": 1.5,
+        "G_gasket_dyn_mpa": 0.55,
+        "p02_cylinder_K_z_n_mm": 20895.2,
+        "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+        "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+        "gasket_K_z_n_mm": 5436.7,
+        "claw_lip_K_z_n_mm": 4500.0,
+        "eff_series_K_z_total_n_mm": 4013.9,
+        "eff_series_K_r_total_n_mm": 729.4,
+        "eff_series_K_t_total_n_mm": 2302.9,
+        "eff_series_K_xy_lateral_n_mm": 1516.2,
+        "p02_coupled_rim_mass_kg": 0.08
+      },
+      "bc_counts": {
+        "ring_nodes": 1355,
+        "claw_m4_nodes": 1367,
+        "flange_nodes": 340,
+        "pod_nodes": 5508
+      },
+      "f1_hz": 114.48,
+      "freqs_hz": [
+        114.48,
+        119.73,
+        158.97,
+        167.18
+      ],
+      "max_rel_residual": 2.62e-12,
+      "mode_diag": [
+        {
+          "mode": 1,
+          "freq_hz": 114.48,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.751
+        },
+        {
+          "mode": 2,
+          "freq_hz": 119.73,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.77
+        },
+        {
+          "mode": 3,
+          "freq_hz": 158.97,
+          "dominant": "torsion_yaw",
+          "motor_ke_share": 0.76
+        },
+        {
+          "mode": 4,
+          "freq_hz": 167.18,
+          "dominant": "axial_bounce",
+          "motor_ke_share": 0.708
+        }
+      ],
+      "elapsed_s": 8.95
+    },
+    "realistic_soft_nominal_1p8gpa": {
+      "E_gpa": 1.8,
+      "rho_g_cm3": 1.15,
+      "stiffness_model": {
+        "regime": "nominal",
+        "E_petg_mpa": 1800.0,
+        "E_gasket_dyn_mpa": 1.5,
+        "G_gasket_dyn_mpa": 0.55,
+        "p02_cylinder_K_z_n_mm": 23507.0,
+        "p02_cylinder_K_xy_bend_shear_n_mm": 3961.5,
+        "p02_thin_shell_radial_edge_K_r_n_mm": 1073.4,
+        "gasket_K_z_n_mm": 5436.7,
+        "claw_lip_K_z_n_mm": 5062.5,
+        "eff_series_K_z_total_n_mm": 4291.3,
+        "eff_series_K_r_total_n_mm": 813.5,
+        "eff_series_K_t_total_n_mm": 2557.2,
+        "eff_series_K_xy_lateral_n_mm": 1685.4,
+        "p02_coupled_rim_mass_kg": 0.08
+      },
+      "bc_counts": {
+        "ring_nodes": 1355,
+        "claw_m4_nodes": 1367,
+        "flange_nodes": 340,
+        "pod_nodes": 5508
+      },
+      "f1_hz": 121.9,
+      "freqs_hz": [
+        121.9,
+        127.42,
+        169.53,
+        176.75
+      ],
+      "max_rel_residual": 1.78e-12,
+      "mode_diag": [
+        {
+          "mode": 1,
+          "freq_hz": 121.9,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.765
+        },
+        {
+          "mode": 2,
+          "freq_hz": 127.42,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.784
+        },
+        {
+          "mode": 3,
+          "freq_hz": 169.53,
+          "dominant": "torsion_yaw",
+          "motor_ke_share": 0.771
+        },
+        {
+          "mode": 4,
+          "freq_hz": 176.75,
+          "dominant": "axial_bounce",
+          "motor_ke_share": 0.718
+        }
+      ],
+      "elapsed_s": 11.58
+    },
+    "realistic_soft_conservative_1p6gpa": {
+      "E_gpa": 1.6,
+      "rho_g_cm3": 1.27,
+      "stiffness_model": {
+        "regime": "conservative",
+        "E_petg_mpa": 1600.0,
+        "E_gasket_dyn_mpa": 0.6,
+        "G_gasket_dyn_mpa": 0.22,
+        "p02_cylinder_K_z_n_mm": 20895.2,
+        "p02_cylinder_K_xy_bend_shear_n_mm": 3521.3,
+        "p02_thin_shell_radial_edge_K_r_n_mm": 954.1,
+        "gasket_K_z_n_mm": 2174.7,
+        "claw_lip_K_z_n_mm": 2100.0,
+        "eff_series_K_z_total_n_mm": 2113.3,
+        "eff_series_K_r_total_n_mm": 560.5,
+        "eff_series_K_t_total_n_mm": 1421.9,
+        "eff_series_K_xy_lateral_n_mm": 991.2,
+        "p02_coupled_rim_mass_kg": 0.095
+      },
+      "bc_counts": {
+        "ring_nodes": 1355,
+        "claw_m4_nodes": 1367,
+        "flange_nodes": 340,
+        "pod_nodes": 5508
+      },
+      "f1_hz": 99.46,
+      "freqs_hz": [
+        99.46,
+        103.94,
+        139.95,
+        151.15
+      ],
+      "max_rel_residual": 7.85e-12,
+      "mode_diag": [
+        {
+          "mode": 1,
+          "freq_hz": 99.46,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.721
+        },
+        {
+          "mode": 2,
+          "freq_hz": 103.94,
+          "dominant": "lateral_rock",
+          "motor_ke_share": 0.739
+        },
+        {
+          "mode": 3,
+          "freq_hz": 139.95,
+          "dominant": "axial_bounce",
+          "motor_ke_share": 0.672
+        },
+        {
+          "mode": 4,
+          "freq_hz": 151.15,
+          "dominant": "torsion_yaw",
+          "motor_ke_share": 0.733
+        }
+      ],
+      "elapsed_s": 15.27
+    }
+  },
+  "bpf_7blade_crossing_analysis": {
+    "blades_n": 7,
+    "rpm_rated": 3900.0,
+    "bpf_formula": "BPF [Hz] = 7 * RPM / 60",
+    "duty_bpf_hz": {
+      "pwm_20pct": {
+        "rpm": 780.0,
+        "bpf_7x_hz": 91.0
+      },
+      "pwm_40pct": {
+        "rpm": 1560.0,
+        "bpf_7x_hz": 182.0
+      },
+      "pwm_55pct": {
+        "rpm": 2145.0,
+        "bpf_7x_hz": 250.25
+      },
+      "pwm_75pct": {
+        "rpm": 2925.0,
+        "bpf_7x_hz": 341.25
+      },
+      "pwm_85pct": {
+        "rpm": 3315.0,
+        "bpf_7x_hz": 386.75
+      },
+      "pwm_100pct": {
+        "rpm": 3900.0,
+        "bpf_7x_hz": 455.0
+      }
+    },
+    "crossings_rigid_worst_1p6gpa": [
+      {
+        "mode": 1,
+        "freq_hz": 173.51,
+        "bpf_7x_cross_rpm": 1487.2,
+        "bpf_7x_cross_pwm_pct": 38.1,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5205.3
+      },
+      {
+        "mode": 2,
+        "freq_hz": 185.83,
+        "bpf_7x_cross_rpm": 1592.8,
+        "bpf_7x_cross_pwm_pct": 40.8,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5574.9
+      },
+      {
+        "mode": 3,
+        "freq_hz": 187.8,
+        "bpf_7x_cross_rpm": 1609.7,
+        "bpf_7x_cross_pwm_pct": 41.3,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5634.0
+      },
+      {
+        "mode": 4,
+        "freq_hz": 233.68,
+        "bpf_7x_cross_rpm": 2003.0,
+        "bpf_7x_cross_pwm_pct": 51.4,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 7010.4
+      }
+    ],
+    "crossings_rigid_nominal_1p8gpa": [
+      {
+        "mode": 1,
+        "freq_hz": 185.03,
+        "bpf_7x_cross_rpm": 1586.0,
+        "bpf_7x_cross_pwm_pct": 40.7,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5550.9
+      },
+      {
+        "mode": 2,
+        "freq_hz": 197.58,
+        "bpf_7x_cross_rpm": 1693.5,
+        "bpf_7x_cross_pwm_pct": 43.4,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5927.4
+      },
+      {
+        "mode": 3,
+        "freq_hz": 199.67,
+        "bpf_7x_cross_rpm": 1711.5,
+        "bpf_7x_cross_pwm_pct": 43.9,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5990.1
+      },
+      {
+        "mode": 4,
+        "freq_hz": 249.51,
+        "bpf_7x_cross_rpm": 2138.7,
+        "bpf_7x_cross_pwm_pct": 54.8,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 7485.3
+      }
+    ],
+    "crossings_realistic_soft_nominal_1p6gpa": [
+      {
+        "mode": 1,
+        "freq_hz": 114.48,
+        "bpf_7x_cross_rpm": 981.3,
+        "bpf_7x_cross_pwm_pct": 25.2,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 3434.4
+      },
+      {
+        "mode": 2,
+        "freq_hz": 119.73,
+        "bpf_7x_cross_rpm": 1026.3,
+        "bpf_7x_cross_pwm_pct": 26.3,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 3591.9
+      },
+      {
+        "mode": 3,
+        "freq_hz": 158.97,
+        "bpf_7x_cross_rpm": 1362.6,
+        "bpf_7x_cross_pwm_pct": 34.9,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 4769.1
+      },
+      {
+        "mode": 4,
+        "freq_hz": 167.18,
+        "bpf_7x_cross_rpm": 1433.0,
+        "bpf_7x_cross_pwm_pct": 36.7,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5015.4
+      }
+    ],
+    "crossings_realistic_soft_nominal_1p8gpa": [
+      {
+        "mode": 1,
+        "freq_hz": 121.9,
+        "bpf_7x_cross_rpm": 1044.9,
+        "bpf_7x_cross_pwm_pct": 26.8,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 3657.0
+      },
+      {
+        "mode": 2,
+        "freq_hz": 127.42,
+        "bpf_7x_cross_rpm": 1092.2,
+        "bpf_7x_cross_pwm_pct": 28.0,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 3822.6
+      },
+      {
+        "mode": 3,
+        "freq_hz": 169.53,
+        "bpf_7x_cross_rpm": 1453.1,
+        "bpf_7x_cross_pwm_pct": 37.3,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5085.9
+      },
+      {
+        "mode": 4,
+        "freq_hz": 176.75,
+        "bpf_7x_cross_rpm": 1515.0,
+        "bpf_7x_cross_pwm_pct": 38.8,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 5302.5
+      }
+    ],
+    "crossings_realistic_soft_conservative_1p6gpa": [
+      {
+        "mode": 1,
+        "freq_hz": 99.46,
+        "bpf_7x_cross_rpm": 852.5,
+        "bpf_7x_cross_pwm_pct": 21.9,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 2983.8
+      },
+      {
+        "mode": 2,
+        "freq_hz": 103.94,
+        "bpf_7x_cross_rpm": 890.9,
+        "bpf_7x_cross_pwm_pct": 22.8,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 3118.2
+      },
+      {
+        "mode": 3,
+        "freq_hz": 139.95,
+        "bpf_7x_cross_rpm": 1199.6,
+        "bpf_7x_cross_pwm_pct": 30.8,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 4198.5
+      },
+      {
+        "mode": 4,
+        "freq_hz": 151.15,
+        "bpf_7x_cross_rpm": 1295.6,
+        "bpf_7x_cross_pwm_pct": 33.2,
+        "within_operating_range_0_to_85pct": true,
+        "within_unlocked_100pct": true,
+        "shaft_2x_cross_rpm": 4534.5
+      }
+    ],
+    "avoidance_recommendations": {
+      "f1_bpf_cross_range_realistic_soft_rpm": [
+        852.5,
+        1044.9
+      ],
+      "f1_bpf_cross_range_realistic_soft_pwm_pct": [
+        21.9,
+        26.8
+      ],
+      "f1_bpf_cross_rigid_worst_to_nom_rpm": [
+        1487.2,
+        1586.0
+      ],
+      "f1_bpf_cross_rigid_worst_to_nom_pwm_pct": [
+        38.1,
+        40.7
+      ],
+      "daily_20pct_bpf_hz": 91.0,
+      "daily_20pct_clear_below_soft_conservative_f1": true,
+      "daily_20pct_margin_to_soft_nom_f1_hz": 23.48,
+      "advice_summary": "7 叶 BPF (7×RPM/60) 与 P04 真实软边界 f1（99.5–121.9 Hz）交叉于 852–1045 RPM（21.9%–26.8% PWM），与固支基线 f1（173.5–185.0 Hz）交叉于 1487–1586 RPM（38.1%–40.7% PWM）。① 20% 夜间静音档（780 RPM, BPF=91.0 Hz）低于最保守软边界 f1（99.5 Hz），留有安全裕度；② 中速段 ~25%–42% 恰好叠加 7×BPF 交叉区与塔身共振带，建议快速滑过不常驻；③ 白天强净档 70%–85%（BPF=319–387 Hz）远高于一/二阶模态，且实机 0° 径向 11 叶与 7 叶互质（gcd=1）可大幅削弱 BPF 气动激振。"
+    }
+  },
+  "gates": {
+    "occ_vs_stl_vol_diff_pct": 0.28,
+    "gate_vol_match_lt_5pct": true,
+    "f1_rigid_worst_base_hz": 176.29,
+    "f1_rigid_worst_fine_hz": 173.51,
+    "f1_rigid_nominal_fine_hz": 185.03,
+    "f1_rigid_6claw_only_fine_hz": 173.13,
+    "f1_realistic_soft_nominal_1p6gpa_fine_hz": 114.48,
+    "f1_realistic_soft_nominal_1p8gpa_fine_hz": 121.9,
+    "f1_realistic_soft_conservative_1p6gpa_fine_hz": 99.46,
+    "soft_vs_rigid_drop_pct_1p6gpa": -34.02,
+    "mesh_diff_rigid_pct": 1.6,
+    "mesh_diff_soft_pct": 0.55,
+    "gate_mesh_independence_lt_3pct": true,
+    "gate_f1_rigid_worst_ge_155hz": true,
+    "gate_f1_realistic_soft_above_20pct_bpf_91hz": true,
+    "all_fem_gates_pass": true
+  },
+  "elapsed_s": 269.4,
+  "chart_path": "v9/sim/charts/sim3_v9_p04_modal_quadrilogy.png"
+}

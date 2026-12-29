@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "part_name": "P05_v6_kpwm",
+  "params_sha256": "21482b4e79cd6c317c592901e51fd295033edaeec7cfa990adbf60ac5fa652ce",
+  "live_p04_slim_stl": "stl/P04_slim_A1/P04_hub_grille_slim.stl",
+  "live_p04_slim_sha256": "6c7cb4249772d7bf9f3b5af829454e0214e2dc975267947973b3e6515579e29b",
+  "output_stl": "v8/v6_hotfix_p05_kpwm/P05_v6_kpwm.stl",
+  "output_stl_sha256": "28dfe2b9430ea3594d9da6b58d89597b2997a3d2bb50ba0540963e8b329a3faa",
+  "output_blend": "v8/v6_hotfix_p05_kpwm/p05_v6_kpwm_assembly.blend",
+  "bbox_size_mm": [
+    106.0,
+    106.0,
+    33.0
+  ],
+  "triangles": 4548,
+  "print_matrix_flat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -0.0,
+    1.9e-05,
+    0.0,
+    0.0,
+    -1.0,
+    214.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "topology": {
+    "verts": 2274,
+    "faces": 4548,
+    "non_manifold_edges": 0,
+    "non_manifold_verts": 0,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "is_watertight": true,
+    "volume_mm3": 35221.45,
+    "self_intersections": 0
+  },
+  "binary_stl_check": {
+    "stl_triangles": 4548,
+    "stl_non_manifold_edges": 0,
+    "stl_boundary_edges": 0,
+    "stl_orientation_mismatch_edges": 0,
+    "stl_duplicate_tris": 0,
+    "stl_degenerate_tris": 0,
+    "stl_watertight": true
+  },
+  "overhang": {
+    "bed_contact_faces": 420,
+    "max_sloped_overhang_general_deg": 43.99,
+    "max_sloped_overhang_vane_deg": 0.0,
+    "bridge_islands_count": 0,
+    "bridge_islands_max_span_mm": 0.0,
+    "bridge_islands_sample": [],
+    "violation_count": 0,
+    "violations_top5": [],
+    "pass": true
+  },
+  "floating_islands_2d": {
+    "slices_checked": 66,
+    "floating_island_count": 0,
+    "floating_islands_top5": [],
+    "pass": true
+  },
+  "mass_estimate_06mm": {
+    "solid_volume_cm3": 35.22,
+    "sliced_06mm_plastic_cm3": 28.59,
+    "sliced_06mm_mass_g": 33.6
+  },
+  "cutout_measured_mm": {
+    "main_wid": 39.8,
+    "main_len": 72.6,
+    "clip_notch_w": 14.0,
+    "clip_total_len": 76.0,
+    "top_plate_t": 1.9,
+    "pass": true
+  },
+  "bvh_collisions_mm3": {
+    "p05_locked_0deg_vs_live_p04_slim": 0.0,
+    "p05_twist_0_to_20deg_vs_live_p04_slim": 0.0,
+    "p05_twist_0_to_20deg_vs_dc5525_cable": 0.0,
+    "xy_kpwm_27mm_and_clips_vs_p05": 0.0,
+    "xy_kpwm_27mm_and_clips_vs_live_p04_slim": 0.0,
+    "xy_kpwm_15mm_wire_bend_71p5x39_vs_p05": 0.0,
+    "xy_kpwm_15mm_wire_bend_71p5x39_vs_live_p04_slim": 0.0,
+    "pass": true
+  },
+  "overall_pass": true
+}

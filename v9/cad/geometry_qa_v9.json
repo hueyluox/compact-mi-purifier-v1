@@ -1,0 +1,1675 @@
+{
+  "schema_version": "9.1.0",
+  "winning_topology": "Route_B_Apex_Top_Monocoque_v91_Flawless",
+  "params_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+  "blender_version": "5.3.1",
+  "boolean_solver": "MANIFOLD",
+  "overall_pass": true,
+  "all_parts_pass": true,
+  "assembly_datums_mm": {
+    "nozzle_d_exit_od": 127.5,
+    "nozzle_d_exit_id": 123.78,
+    "z_nozzle_top": 10.5,
+    "z_seal": -23.0,
+    "z_guard_top": -18.6,
+    "z_p02_joint": 75.5,
+    "z_p02_rabbet_top": 82.5,
+    "p02_total_h": 105.5,
+    "filter_compressed_h": 291.42,
+    "z_filter_top": -23.0,
+    "z_filter_bot": -314.42,
+    "z_p01_bot": -324.42,
+    "z_p01_boss_top": -286.42,
+    "p01_total_h": 38.0,
+    "boss_h_above_seat": 28.0,
+    "foot_recess_depth": 1.0,
+    "z_foot_bot": -328.42,
+    "z_sleeve_bot": -288.42,
+    "z_sleeve_top": -23.0,
+    "sleeve_len_mm": 265.42,
+    "rod_len_mm": 300.0,
+    "z_rod_bot": -309.6,
+    "z_rod_top": -9.6,
+    "z_load_plate_top": -18.0,
+    "z_knurled_nut_top": -10.4,
+    "rod_bot_clearance_above_p01_bot": 14.82,
+    "z_motor_face": 76.5,
+    "z_motor_seat": 86.7,
+    "z_cone_bot": 94.0,
+    "z_cone_top": 110.0,
+    "z_funnel_in_bot": 96.562,
+    "z_funnel_in_top": 110.0,
+    "z_grille_ring_bot": 125.0,
+    "z_grille_top": 130.0,
+    "p04_total_h": 54.5,
+    "z_p05_bot": 111.5,
+    "z_p05_top": 138.5,
+    "p05_total_h": 27.0,
+    "kpwm_cutout_len_eff": 72.6,
+    "kpwm_cutout_wid_eff": 39.8,
+    "kpwm_top_plate_t": 1.9,
+    "kpwm_corner_r": 0.8,
+    "kpwm_clip_notch_w_eff": 14.0,
+    "kpwm_clip_notch_total_len_eff": 76.0,
+    "kpwm_clip_notch_corner_r": 0.8,
+    "kpwm_body_depth_mm": 27.0,
+    "z_kpwm_knob_top": 151.5,
+    "head_height_mm": 161.5,
+    "total_height_to_p05": 466.92,
+    "total_height_to_kpwm_knob": 479.92,
+    "head_envelope_vol_L": 6.251,
+    "whole_envelope_vol_L": 18.073,
+    "antirot_m4_angle_deg": 171.5,
+    "antirot_m4_bolt_r": 117.0,
+    "dc5525_angle_deg": 180.0,
+    "twist_rot_deg": 20.0,
+    "twist_tab_angle_deg": 55.0,
+    "p04_pod_bore_r": 49.6,
+    "p04_pod_outer_r": 53.0,
+    "p05_sink_r": 49.2,
+    "p04_bayonet_slot_z_bot": 119.5,
+    "p04_bayonet_slot_z_top": 125.0,
+    "p04_bayonet_slot_r_out": 51.0,
+    "p05_slot_back_wall_nominal_mm": 2.0,
+    "z_conduit_top": 127.6,
+    "z_conduit_knee": 124.1,
+    "z_conduit_peak": 120.735,
+    "conduit_total_h_mm": 6.865,
+    "grille_ring_gap_mm": 5.067,
+    "tipping_lever_arm_mm": 86.603
+  },
+  "parts": {
+    "P01_spider_hub_v9": {
+      "qty": 1,
+      "bbox_size_mm": [
+        222.8,
+        222.0,
+        38.0
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        8.599998,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        324.420013,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 5403,
+        "faces": 10854,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 103034.54,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 10854,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 2001,
+        "max_sloped_overhang_deg": 44.99,
+        "bridge_islands_count": 35,
+        "bridge_islands_max_span_mm": 10.3,
+        "bridge_islands_sample": [
+          {
+            "z_print_mm": 1.0,
+            "area_mm2": 237.58,
+            "bridge_span_mm": 4.8,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 20.6,
+            "pass": true
+          },
+          {
+            "z_print_mm": 21.17,
+            "area_mm2": 25.75,
+            "bridge_span_mm": 10.3,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.6,
+            "pass": true
+          },
+          {
+            "z_print_mm": 21.17,
+            "area_mm2": 40.9,
+            "bridge_span_mm": 4.0,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.92,
+            "pass": true
+          },
+          {
+            "z_print_mm": 21.17,
+            "area_mm2": 25.75,
+            "bridge_span_mm": 2.5,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.6,
+            "pass": true
+          },
+          {
+            "z_print_mm": 21.17,
+            "area_mm2": 47.45,
+            "bridge_span_mm": 4.65,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 11.26,
+            "pass": true
+          },
+          {
+            "z_print_mm": 21.17,
+            "area_mm2": 25.75,
+            "bridge_span_mm": 2.5,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.6,
+            "pass": true
+          },
+          {
+            "z_print_mm": 21.17,
+            "area_mm2": 47.45,
+            "bridge_span_mm": 4.65,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 11.26,
+            "pass": true
+          },
+          {
+            "z_print_mm": 21.57,
+            "area_mm2": 12.06,
+            "bridge_span_mm": 6.7,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 6.94,
+            "pass": true
+          }
+        ],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 76,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 103.03,
+        "solid_100pct_mass_g": 121.1,
+        "sliced_06mm_plastic_cm3": 56.93,
+        "sliced_06mm_mass_g": 66.9,
+        "fill_factor": 0.553,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 12% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "99e766bd12308e5234c8a378a9eed664dafbdba832d8185e9d79105f86d20406",
+      "part_pass": true
+    },
+    "P02_drum_v9": {
+      "qty": 1,
+      "bbox_size_mm": [
+        232.897,
+        222.0,
+        105.5
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        5.448471,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        23.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 23154,
+        "faces": 46676,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 270241.01,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 46676,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 2918,
+        "max_sloped_overhang_deg": 55.52,
+        "bridge_islands_count": 7,
+        "bridge_islands_max_span_mm": 4.39,
+        "bridge_islands_sample": [
+          {
+            "z_print_mm": 95.3,
+            "area_mm2": 25.86,
+            "bridge_span_mm": 4.39,
+            "cantilever_mm": 0.8,
+            "max_dim_mm": 7.81,
+            "pass": true
+          },
+          {
+            "z_print_mm": 95.3,
+            "area_mm2": 7.34,
+            "bridge_span_mm": 2.81,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 7.87,
+            "pass": true
+          },
+          {
+            "z_print_mm": 96.1,
+            "area_mm2": 4.28,
+            "bridge_span_mm": 0.91,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 6.22,
+            "pass": true
+          },
+          {
+            "z_print_mm": 95.7,
+            "area_mm2": 6.38,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.12,
+            "max_dim_mm": 4.63,
+            "pass": true
+          },
+          {
+            "z_print_mm": 95.7,
+            "area_mm2": 6.38,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.12,
+            "max_dim_mm": 4.63,
+            "pass": true
+          },
+          {
+            "z_print_mm": 29.5,
+            "area_mm2": 1.18,
+            "bridge_span_mm": 2.74,
+            "cantilever_mm": 0.11,
+            "max_dim_mm": 9.65,
+            "pass": true
+          },
+          {
+            "z_print_mm": 29.5,
+            "area_mm2": 1.19,
+            "bridge_span_mm": 2.74,
+            "cantilever_mm": 0.11,
+            "max_dim_mm": 9.63,
+            "pass": true
+          }
+        ],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 211,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 270.24,
+        "solid_100pct_mass_g": 317.5,
+        "sliced_06mm_plastic_cm3": 246.16,
+        "sliced_06mm_mass_g": 289.2,
+        "fill_factor": 0.911,
+        "profile": "0.6mm nozzle, 3w (1.86mm), 12% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "086b1a68b6d42092e42f7b4f5c80a03a1eb27b91ec03143052738daf1e5aab8e",
+      "part_pass": true
+    },
+    "P04_monocoque_v9": {
+      "qty": 1,
+      "bbox_size_mm": [
+        232.897,
+        222.0,
+        54.5
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        5.448471,
+        0.0,
+        -1.0,
+        -0.0,
+        8e-06,
+        0.0,
+        0.0,
+        -1.0,
+        130.000015,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 12725,
+        "faces": 26230,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 309679.79,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 26230,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 4447,
+        "max_sloped_overhang_deg": 79.69,
+        "bridge_islands_count": 44,
+        "bridge_islands_max_span_mm": 6.6,
+        "bridge_islands_sample": [
+          {
+            "z_print_mm": 0.52,
+            "area_mm2": 1.5,
+            "bridge_span_mm": 0.88,
+            "cantilever_mm": 0.8,
+            "max_dim_mm": 3.18,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.27,
+            "area_mm2": 64.5,
+            "bridge_span_mm": 1.0,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 64.5,
+            "pass": true
+          },
+          {
+            "z_print_mm": 50.9,
+            "area_mm2": 9.02,
+            "bridge_span_mm": 2.16,
+            "cantilever_mm": 0.12,
+            "max_dim_mm": 4.85,
+            "pass": true
+          },
+          {
+            "z_print_mm": 50.9,
+            "area_mm2": 9.02,
+            "bridge_span_mm": 4.45,
+            "cantilever_mm": 0.05,
+            "max_dim_mm": 4.85,
+            "pass": true
+          },
+          {
+            "z_print_mm": 43.7,
+            "area_mm2": 15.93,
+            "bridge_span_mm": 2.95,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 6.15,
+            "pass": true
+          },
+          {
+            "z_print_mm": 43.7,
+            "area_mm2": 15.93,
+            "bridge_span_mm": 2.95,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 6.15,
+            "pass": true
+          },
+          {
+            "z_print_mm": 43.7,
+            "area_mm2": 15.93,
+            "bridge_span_mm": 2.95,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 6.15,
+            "pass": true
+          },
+          {
+            "z_print_mm": 43.7,
+            "area_mm2": 15.93,
+            "bridge_span_mm": 2.95,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 6.15,
+            "pass": true
+          }
+        ],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 109,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 309.68,
+        "solid_100pct_mass_g": 363.9,
+        "sliced_06mm_plastic_cm3": 295.33,
+        "sliced_06mm_mass_g": 347.0,
+        "fill_factor": 0.954,
+        "profile": "0.6mm nozzle, 4w (2.48mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "baa865e9432db40cf52a5b9c9379832e4fc02b0e9d3f3defb4f8c6f9ff23f572",
+      "part_pass": true
+    },
+    "P05_pod_lid_kpwm_v9": {
+      "qty": 1,
+      "bbox_size_mm": [
+        106.0,
+        106.0,
+        27.0
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        1.1e-05,
+        0.0,
+        0.0,
+        -1.0,
+        138.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 2050,
+        "faces": 4100,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 24370.72,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 4100,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 417,
+        "max_sloped_overhang_deg": 43.99,
+        "bridge_islands_count": 0,
+        "bridge_islands_max_span_mm": 0.0,
+        "bridge_islands_sample": [],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 54,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 24.37,
+        "solid_100pct_mass_g": 28.6,
+        "sliced_06mm_plastic_cm3": 22.01,
+        "sliced_06mm_mass_g": 25.9,
+        "fill_factor": 0.903,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "160c9fd6ae58e052ffcd212617aa6bcad2c3a4e7765698db9ea43ee6e25df46f",
+      "part_pass": true
+    },
+    "P06_flat_std_v9": {
+      "qty": 2,
+      "bbox_size_mm": [
+        195.176,
+        195.176,
+        10.3
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        0.707107,
+        -0.707107,
+        0.0,
+        -93.840134,
+        0.707107,
+        0.707107,
+        0.0,
+        -93.840149,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 366,
+        "faces": 736,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 15452.55,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 736,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 2,
+        "max_sloped_overhang_deg": 44.01,
+        "bridge_islands_count": 2,
+        "bridge_islands_max_span_mm": 1.4,
+        "bridge_islands_sample": [
+          {
+            "z_print_mm": 9.07,
+            "area_mm2": 14.0,
+            "bridge_span_mm": 1.4,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.09,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.07,
+            "area_mm2": 14.0,
+            "bridge_span_mm": 1.4,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.09,
+            "pass": true
+          }
+        ],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 20,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 15.45,
+        "solid_100pct_mass_g": 18.2,
+        "sliced_06mm_plastic_cm3": 12.83,
+        "sliced_06mm_mass_g": 15.1,
+        "fill_factor": 0.83,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "0eedd5e8ab6843b73de211a1e13e87307b97c279dfac5192b47e3d016810dee7",
+      "part_pass": true
+    },
+    "P06_flat_wire_v9": {
+      "qty": 1,
+      "bbox_size_mm": [
+        195.458,
+        195.458,
+        18.2
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        0.707107,
+        -0.707107,
+        0.0,
+        -93.840134,
+        0.707107,
+        0.707107,
+        0.0,
+        -93.840149,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 456,
+        "faces": 912,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 32887.28,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 912,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 18,
+        "max_sloped_overhang_deg": 44.4,
+        "bridge_islands_count": 4,
+        "bridge_islands_max_span_mm": 1.2,
+        "bridge_islands_sample": [
+          {
+            "z_print_mm": 0.7,
+            "area_mm2": 284.91,
+            "bridge_span_mm": 1.2,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 237.42,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.32,
+            "area_mm2": 12.0,
+            "bridge_span_mm": 1.2,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.07,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.32,
+            "area_mm2": 12.0,
+            "bridge_span_mm": 1.2,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.07,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.47,
+            "area_mm2": 294.51,
+            "bridge_span_mm": 1.2,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 245.42,
+            "pass": true
+          }
+        ],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 36,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 32.89,
+        "solid_100pct_mass_g": 38.6,
+        "sliced_06mm_plastic_cm3": 22.35,
+        "sliced_06mm_mass_g": 26.3,
+        "fill_factor": 0.679,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "6413120a1cfa92390ff550d64e3cf3ce2aeb8a55efdf23117411c30b84f2d9e6",
+      "part_pass": true
+    },
+    "P06_filter_shims_v91": {
+      "qty": 1,
+      "bbox_size_mm": [
+        48.0,
+        31.0,
+        1.0
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 972,
+        "faces": 1944,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 529.94,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 1944,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 486,
+        "max_sloped_overhang_deg": 0.0,
+        "bridge_islands_count": 0,
+        "bridge_islands_max_span_mm": 0.0,
+        "bridge_islands_sample": [],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 2,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 0.53,
+        "solid_100pct_mass_g": 0.6,
+        "sliced_06mm_plastic_cm3": 0.51,
+        "sliced_06mm_mass_g": 0.6,
+        "fill_factor": 0.955,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "ef63a1bc37211e9b8925ece9e6fca055f1a3074ec58764733392c89c6bf6edbe",
+      "part_pass": true
+    },
+    "P00_bayonet_ring_p02_v91": {
+      "qty": 0,
+      "bbox_size_mm": [
+        222.0,
+        222.0,
+        13.5
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -69.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 2678,
+        "faces": 5356,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 31536.95,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 5356,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 296,
+        "max_sloped_overhang_deg": 44.78,
+        "bridge_islands_count": 0,
+        "bridge_islands_max_span_mm": 0.0,
+        "bridge_islands_sample": [],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 27,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 31.54,
+        "solid_100pct_mass_g": 37.1,
+        "sliced_06mm_plastic_cm3": 23.38,
+        "sliced_06mm_mass_g": 27.5,
+        "fill_factor": 0.741,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "7f846673ac6aa7317cea03397eb67e6a41653612461f63517168bcf353a6a941",
+      "part_pass": true
+    },
+    "P00_bayonet_ring_p04_v91": {
+      "qty": 0,
+      "bbox_size_mm": [
+        222.0,
+        222.0,
+        12.0
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        8e-06,
+        0.0,
+        0.0,
+        -1.0,
+        87.500008,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 1578,
+        "faces": 3156,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 38661.21,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 3156,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 296,
+        "max_sloped_overhang_deg": 42.99,
+        "bridge_islands_count": 0,
+        "bridge_islands_max_span_mm": 0.0,
+        "bridge_islands_sample": [],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 24,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 38.66,
+        "solid_100pct_mass_g": 45.4,
+        "sliced_06mm_plastic_cm3": 23.72,
+        "sliced_06mm_mass_g": 27.9,
+        "fill_factor": 0.613,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "cce95f6945e7951e32b0a878a351242de4e70cfe1e01f1a32a825f55078c8622",
+      "part_pass": true
+    },
+    "P00_bayonet_ring_test_v91": {
+      "qty": 0,
+      "bbox_size_mm": [
+        452.0,
+        222.0,
+        13.5
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 4256,
+        "faces": 8512,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 70198.16,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 8512,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 592,
+        "max_sloped_overhang_deg": 77.12,
+        "bridge_islands_count": 0,
+        "bridge_islands_max_span_mm": 0.0,
+        "bridge_islands_sample": [],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 27,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 70.2,
+        "solid_100pct_mass_g": 82.5,
+        "sliced_06mm_plastic_cm3": 47.53,
+        "sliced_06mm_mass_g": 55.8,
+        "fill_factor": 0.677,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "0b29545c7e8e3e64d1a945849d8971946f666dc0833979c09890c28b5d7461c7",
+      "part_pass": true
+    },
+    "P00_kpwm_3thick_test_v91": {
+      "qty": 0,
+      "bbox_size_mm": [
+        153.0,
+        88.0,
+        2.2
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 526,
+        "faces": 1060,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 8816.99,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 1060,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 268,
+        "max_sloped_overhang_deg": 0.0,
+        "bridge_islands_count": 0,
+        "bridge_islands_max_span_mm": 0.0,
+        "bridge_islands_sample": [],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 4,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 8.82,
+        "solid_100pct_mass_g": 10.4,
+        "sliced_06mm_plastic_cm3": 8.42,
+        "sliced_06mm_mass_g": 9.9,
+        "fill_factor": 0.955,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "3e588a52b4f310be4d27b764e1935360decff28273f06f505ca8a528dfd5d49d",
+      "part_pass": true
+    },
+    "P00_fit_test_v9": {
+      "qty": 0,
+      "bbox_size_mm": [
+        100.0,
+        72.0,
+        14.0
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 1063,
+        "faces": 2150,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 40192.19,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 2150,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 100,
+        "max_sloped_overhang_deg": 44.0,
+        "bridge_islands_count": 27,
+        "bridge_islands_max_span_mm": 6.8,
+        "bridge_islands_sample": [
+          {
+            "z_print_mm": 8.25,
+            "area_mm2": 49.96,
+            "bridge_span_mm": 6.8,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 10.04,
+            "pass": true
+          },
+          {
+            "z_print_mm": 8.25,
+            "area_mm2": 7.76,
+            "bridge_span_mm": 2.74,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 7.97,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.05,
+            "area_mm2": 1.07,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 3.11,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.05,
+            "area_mm2": 1.07,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 3.11,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.05,
+            "area_mm2": 1.07,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 3.11,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.05,
+            "area_mm2": 1.07,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 3.11,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.05,
+            "area_mm2": 1.07,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 3.11,
+            "pass": true
+          },
+          {
+            "z_print_mm": 9.05,
+            "area_mm2": 1.07,
+            "bridge_span_mm": 1.56,
+            "cantilever_mm": 0.0,
+            "max_dim_mm": 3.11,
+            "pass": true
+          }
+        ],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 28,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 40.19,
+        "solid_100pct_mass_g": 47.2,
+        "sliced_06mm_plastic_cm3": 21.46,
+        "sliced_06mm_mass_g": 25.2,
+        "fill_factor": 0.534,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "44c1f0e66206900ac044032e096cedfb681ea9328eb652c5de516a81407d431c",
+      "part_pass": true
+    },
+    "P05_pod_lid_knob_v9": {
+      "qty": 0,
+      "bbox_size_mm": [
+        106.0,
+        106.0,
+        27.0
+      ],
+      "bbox_pass": true,
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        1.1e-05,
+        0.0,
+        0.0,
+        -1.0,
+        138.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topology": {
+        "verts": 1908,
+        "faces": 3816,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 32250.52,
+        "self_intersections": 0
+      },
+      "binary_stl_check": {
+        "stl_triangles": 3816,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_pass": true,
+      "overhang": {
+        "bed_contact_faces": 349,
+        "max_sloped_overhang_deg": 43.99,
+        "bridge_islands_count": 0,
+        "bridge_islands_max_span_mm": 0.0,
+        "bridge_islands_sample": [],
+        "violation_count": 0,
+        "violations_top5": [],
+        "pass": true
+      },
+      "floating_islands_2d": {
+        "slices_checked": 54,
+        "floating_island_count": 0,
+        "floating_islands_top5": [],
+        "pass": true
+      },
+      "mass_estimate_06mm": {
+        "solid_volume_cm3": 32.25,
+        "solid_100pct_mass_g": 37.9,
+        "sliced_06mm_plastic_cm3": 28.05,
+        "sliced_06mm_mass_g": 33.0,
+        "fill_factor": 0.87,
+        "profile": "0.6mm nozzle, 2w (1.24mm), 15% gyroid, PETG 1.25*flow 0.94=1.175 g/cm3"
+      },
+      "stl_sha256": "3c1e468ee269bc59f040585ed3b6576c9ae8f6ce771546b2f9fb192ab1fe6c2b",
+      "part_pass": true
+    }
+  },
+  "assembly_pairwise_bvh": {
+    "objects_in_assembly": 14,
+    "pairs_broadphase_checked": 36,
+    "collision_count": 0,
+    "collisions": [],
+    "pass": true
+  },
+  "v9_hard_gates": {
+    "gate1_motor_holes_filmless_and_ph2": {
+      "p04_4_motor_holes_unobstructed_rays": true,
+      "p04_4_motor_ray_hits": {
+        "45deg": 0,
+        "135deg": 0,
+        "225deg": 0,
+        "315deg": 0
+      },
+      "p04_171p5_m4_zero_film": true,
+      "p02_171p5_m4_zero_film": true,
+      "p01_3_m6_bores_zero_film": true,
+      "ph2_100mm_motor_collision_mm3": 0.0,
+      "ph2_150mm_motor_collision_mm3": 0.0,
+      "ph2_171p5_m4_collision_mm3": 0.0,
+      "pass": true
+    },
+    "gate2_boot_pocket_and_neck_walls": {
+      "boot_pocket_width_mm": 16.0,
+      "boot_pocket_height_to_peak_mm": 33.5,
+      "boot_outer_min_airtight_wall_mm": 2.689,
+      "p04_funnel_neck_min_radial_wall_mm": 3.4,
+      "p04_180deg_rabbet_airtight_wall_mm": 7.55,
+      "p05_slot_back_walls_mm": {
+        "bayonet_0deg": 2.0,
+        "bayonet_340deg": 1.994,
+        "bayonet_110deg": 1.991,
+        "bayonet_90deg": 2.003,
+        "bayonet_235deg": 1.987,
+        "bayonet_215deg": 1.991,
+        "tab_55deg": 1.987
+      },
+      "p05_slot_back_wall_min_mm": 1.987,
+      "p04_bed_elephant_foot_chamfer_meas_mm": 0.452,
+      "pass": true
+    },
+    "gate3_finger_safety_and_flow_area": {
+      "intake_guard_max_gap_mm": 4.5,
+      "intake_guard_to_impeller_lip_mm": 26.6,
+      "top_grille_max_gap_mm": 5.1,
+      "min_annular_area_mm2": 28172.0,
+      "min_annular_area_at_z_mm": 122,
+      "stator_vane_tip_w_mm": 0.337,
+      "stator_vane_full_w_mm": 1.86,
+      "stator_vane_0deg_radial_err_mm": 0.0,
+      "antitorsion_truss_rib_w_measured_mm": 1.24,
+      "pass": true
+    },
+    "gate4_tolerances_and_side_window": {
+      "m4_hex_pocket_af_measured_mm": 7.3,
+      "p06_flat_std_guide_id_measured_mm": 6.437,
+      "p06_flat_std_mouth_w_measured_mm": 4.6,
+      "p06_flat_wire_c_bore_d_measured_mm": 5.288,
+      "p06_flat_wire_c_mouth_w_measured_mm": 4.45,
+      "p06_flat_wire_antiwarp_groove_depth_mm": 0.7,
+      "p01_boss_filter_radial_clearance_mm": 0.837,
+      "p01_max_xy_span_mm": 222.8,
+      "p01_foot_max_outer_r_mm": 111.0,
+      "p01_counterweight_stops_r_mm": {
+        "60deg": 67.1,
+        "180deg": 67.1,
+        "300deg": 67.1
+      },
+      "p01_counterweight_inscribed_d_mm": 134.2,
+      "side_window_min_airtight_back_wall_mm": 3.989,
+      "rear_180deg_knurled_nut_full_sweep_collision_mm3": 0.0,
+      "pass": true
+    },
+    "gate5_bayonet_kpwm_and_cable": {
+      "p02_eva_gasket_groove_width_mm": 3.2,
+      "p02_eva_gasket_groove_depth_min_max_mm": [
+        0.6,
+        0.6
+      ],
+      "p04_vs_p02_bayonet_dropin_15deg_mm3": 0.0,
+      "p04_vs_p02_bayonet_twist_flat_15_to_0deg_mm3": 0.0,
+      "p04_vs_p02_bayonet_twist_helical_eva_065_mm3": 0.0,
+      "p04_twist_vs_prerouted_cable_audit_mm3": {
+        "15deg": 143.494,
+        "10deg": 193.291,
+        "5deg": 398.708,
+        "0deg": 0.0
+      },
+      "mandatory_assembly_order_verified": true,
+      "p05_twist_0_to_20deg_vs_p04_mm3": 0.0,
+      "p05_twist_0_to_20deg_vs_cable_mm3": 0.0,
+      "xy_kpwm_27mm_and_clips_vs_p05_p04_collision_mm3": 0.0,
+      "xy_kpwm_15mm_wire_bend_env_vs_p05_p04_mm3": 0.0,
+      "kpwm_cutout_measured_mm": {
+        "main_wid": 39.8,
+        "main_len": 72.6,
+        "clip_notch_w": 14.0,
+        "clip_total_len": 76.0,
+        "top_plate_t": 1.9
+      },
+      "dc5525_180deg_internal_conduit_5ray_od5mm_hits": 0,
+      "dc5525_180deg_conduit_top_solid_skin_min_mm": 2.4,
+      "dc5525_180deg_conduit_clear_w_min_mm": 7.5,
+      "dc5525_180deg_conduit_clear_h_min_mm": 6.865,
+      "pass": true
+    },
+    "gate6_v91_test_kits_and_shims": {
+      "kpwm_3thick_measured_mm": [
+        1.6,
+        1.9,
+        2.2
+      ],
+      "kpwm_3thick_target_mm": [
+        1.6,
+        1.9,
+        2.2
+      ],
+      "bayonet_rings_mated_0deg_collision_mm3": 0.0,
+      "filter_shims_heights_measured_mm": [
+        0.5,
+        1.0
+      ],
+      "pass": true
+    },
+    "all_hard_gates_pass": true
+  },
+  "mass_cg_and_stability": {
+    "quadrilogy_ledger": {
+      "solid_volume_cm3": {
+        "v6": 2614.74,
+        "v7": 2263.03,
+        "v8": 1269.51,
+        "v9": 771.64,
+        "v9_vs_v8_pct": 39.22,
+        "v9_vs_v7_pct": 65.9,
+        "v9_vs_v6_pct": 70.49,
+        "gate_le_800_pass": true
+      },
+      "v9_solid_parts_cm3": {
+        "P01_spider_hub_v9": 103.03,
+        "P02_drum_v9": 270.24,
+        "P04_monocoque_v9": 309.68,
+        "P05_pod_lid_kpwm_v9": 24.37,
+        "P06_flat_std_v9_x2": 30.9,
+        "P06_flat_wire_v9_x1": 32.89,
+        "P06_filter_shims_v91": 0.53
+      },
+      "mass_06mm_est_g": {
+        "v6_real": 1862.9,
+        "v7_cal": 1701.0,
+        "v8_cal": 1151.9,
+        "v9_est": 786.1,
+        "v9_vs_v8_pct": 31.76,
+        "v9_vs_v7_pct": 53.79,
+        "v9_vs_v6_pct": 57.8,
+        "gate_le_800_pass": true
+      },
+      "v9_mass_est_parts_g": {
+        "P01_spider_hub_v9": 66.9,
+        "P02_drum_v9": 289.2,
+        "P04_monocoque_v9": 347.0,
+        "P05_pod_lid_kpwm_v9": 25.9,
+        "P06_flat_std_v9_x2": 30.2,
+        "P06_flat_wire_v9_x1": 26.3,
+        "P06_filter_shims_v91": 0.6
+      },
+      "head_envelope_L": {
+        "v6": 12.42,
+        "v7": 9.31,
+        "v8": 6.72,
+        "v9": 6.251,
+        "v9_vs_v8_pct": 6.98,
+        "v9_vs_v6_pct": 49.67
+      },
+      "whole_envelope_L": {
+        "v6": 27.06,
+        "v7": 23.96,
+        "v8": 18.95,
+        "v9": 18.073,
+        "v9_vs_v8_pct": 4.63,
+        "v9_vs_v6_pct": 33.21
+      }
+    },
+    "v9_parts_breakdown": [
+      {
+        "name": "P01_spider_hub_v9",
+        "mass_g": 66.9,
+        "x_cg_mm": -1.52,
+        "z_asm_mm": -316.87,
+        "z_above_desk_mm": 11.55
+      },
+      {
+        "name": "P02_drum_v9",
+        "mass_g": 289.2,
+        "x_cg_mm": -3.44,
+        "z_asm_mm": 14.63,
+        "z_above_desk_mm": 343.05
+      },
+      {
+        "name": "P04_monocoque_v9",
+        "mass_g": 347.0,
+        "x_cg_mm": -3.97,
+        "z_asm_mm": 102.64,
+        "z_above_desk_mm": 431.06
+      },
+      {
+        "name": "P05_pod_lid_kpwm_v9",
+        "mass_g": 25.9,
+        "x_cg_mm": 1.09,
+        "z_asm_mm": 130.64,
+        "z_above_desk_mm": 459.06
+      },
+      {
+        "name": "ASM_P06_flat_std_60deg",
+        "mass_g": 15.1,
+        "x_cg_mm": 53.94,
+        "z_asm_mm": -155.71,
+        "z_above_desk_mm": 172.71
+      },
+      {
+        "name": "ASM_P06_flat_std_300deg",
+        "mass_g": 15.1,
+        "x_cg_mm": 53.94,
+        "z_asm_mm": -155.71,
+        "z_above_desk_mm": 172.71
+      },
+      {
+        "name": "ASM_P06_flat_wire_180deg",
+        "mass_g": 26.3,
+        "x_cg_mm": -111.06,
+        "z_asm_mm": -161.88,
+        "z_above_desk_mm": 166.54
+      }
+    ],
+    "v9_hardware_breakdown": [
+      {
+        "name": "FLH175P-DC24V-A2 fan",
+        "mass_g": 850.0,
+        "x_cg_mm": 0.0,
+        "z_asm_mm": 51.5,
+        "z_above_desk_mm": 379.92
+      },
+      {
+        "name": "Mi_Purple_HEPA_filter",
+        "mass_g": 850.0,
+        "x_cg_mm": 0.0,
+        "z_asm_mm": -168.71,
+        "z_above_desk_mm": 159.71
+      },
+      {
+        "name": "3x_M6x300_rods_and_nuts",
+        "mass_g": 215.0,
+        "x_cg_mm": 0.0,
+        "z_asm_mm": -159.6,
+        "z_above_desk_mm": 168.82
+      },
+      {
+        "name": "5x_M4x16_and_1x_M4_nyloc",
+        "mass_g": 13.0,
+        "x_cg_mm": -3.0,
+        "z_asm_mm": 75.5,
+        "z_above_desk_mm": 403.92
+      },
+      {
+        "name": "XY-KPWM_and_DC5525_cable",
+        "mass_g": 95.0,
+        "x_cg_mm": -12.0,
+        "z_asm_mm": 128.5,
+        "z_above_desk_mm": 456.92
+      },
+      {
+        "name": "6x_silicone_feet_20x5",
+        "mass_g": 18.0,
+        "x_cg_mm": 0.0,
+        "z_asm_mm": -325.92,
+        "z_above_desk_mm": 2.5
+      }
+    ],
+    "v9_stability_cases": {
+      "cw_0g": {
+        "total_mass_kg": 2.826,
+        "petg_mass_kg": 0.786,
+        "x_cg_eccentricity_mm": -1.74,
+        "z_cg_above_desk_mm": 288.2,
+        "nominal_tipping_lever_arm_mm": 86.6,
+        "worst_eff_tipping_lever_arm_mm": 84.86,
+        "min_tipping_moment_nm": 2.352,
+        "top_push_tip_force_n": 5.04,
+        "static_tip_angle_deg": 16.4
+      },
+      "cw_500g": {
+        "total_mass_kg": 3.326,
+        "petg_mass_kg": 0.786,
+        "x_cg_eccentricity_mm": -1.48,
+        "z_cg_above_desk_mm": 246.0,
+        "nominal_tipping_lever_arm_mm": 86.6,
+        "worst_eff_tipping_lever_arm_mm": 85.12,
+        "min_tipping_moment_nm": 2.777,
+        "top_push_tip_force_n": 5.95,
+        "static_tip_angle_deg": 19.09
+      },
+      "cw_1000g": {
+        "total_mass_kg": 3.826,
+        "petg_mass_kg": 0.786,
+        "x_cg_eccentricity_mm": -1.28,
+        "z_cg_above_desk_mm": 214.7,
+        "nominal_tipping_lever_arm_mm": 86.6,
+        "worst_eff_tipping_lever_arm_mm": 85.32,
+        "min_tipping_moment_nm": 3.202,
+        "top_push_tip_force_n": 6.86,
+        "static_tip_angle_deg": 21.67
+      },
+      "cw_1200g": {
+        "total_mass_kg": 4.027,
+        "petg_mass_kg": 0.786,
+        "x_cg_eccentricity_mm": -1.22,
+        "z_cg_above_desk_mm": 204.4,
+        "nominal_tipping_lever_arm_mm": 86.6,
+        "worst_eff_tipping_lever_arm_mm": 85.38,
+        "min_tipping_moment_nm": 3.371,
+        "top_push_tip_force_n": 7.22,
+        "static_tip_angle_deg": 22.67
+      }
+    },
+    "stability_cw1200g_pass": true
+  }
+}

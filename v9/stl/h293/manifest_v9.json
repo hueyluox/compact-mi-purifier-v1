@@ -1,0 +1,900 @@
+{
+  "project": "compact-mi-purifier-v9-apex-monocoque",
+  "schema_version": "9.1.0",
+  "winning_topology": "Route_B_Apex_Top_Monocoque_v91_Flawless",
+  "params_path": "v9/config/params_v9.json",
+  "params_sha256": "d68a74a3505100f4d5b18e36347ceb92ee3c1f2458f31e3a59c3ee34dcd0e96b",
+  "filter_h_mm": 293.0,
+  "blender_version": "5.3.1",
+  "boolean_solver": "MANIFOLD",
+  "kpwm_cutout_params_mm": {
+    "len": 72.6,
+    "wid": 39.8,
+    "corner_r": 0.8,
+    "clip_notch_w": 14.0,
+    "clip_notch_total_len": 76.0,
+    "top_plate_t": 1.9,
+    "body_depth": 27.0,
+    "fit_add": 0.0
+  },
+  "assembly_datums_mm": {
+    "nozzle_d_exit_od": 127.5,
+    "nozzle_d_exit_id": 123.78,
+    "z_nozzle_top": 10.5,
+    "z_seal": -23.0,
+    "z_guard_top": -18.6,
+    "z_p02_joint": 75.5,
+    "z_p02_rabbet_top": 82.5,
+    "p02_total_h": 105.5,
+    "filter_compressed_h": 291.42,
+    "z_filter_top": -23.0,
+    "z_filter_bot": -314.42,
+    "z_p01_bot": -324.42,
+    "z_p01_boss_top": -286.42,
+    "p01_total_h": 38.0,
+    "boss_h_above_seat": 28.0,
+    "foot_recess_depth": 1.0,
+    "z_foot_bot": -328.42,
+    "z_sleeve_bot": -288.42,
+    "z_sleeve_top": -23.0,
+    "sleeve_len_mm": 265.42,
+    "rod_len_mm": 300.0,
+    "z_rod_bot": -309.6,
+    "z_rod_top": -9.6,
+    "z_load_plate_top": -18.0,
+    "z_knurled_nut_top": -10.4,
+    "rod_bot_clearance_above_p01_bot": 14.82,
+    "z_motor_face": 76.5,
+    "z_motor_seat": 86.7,
+    "z_cone_bot": 94.0,
+    "z_cone_top": 110.0,
+    "z_funnel_in_bot": 96.562,
+    "z_funnel_in_top": 110.0,
+    "z_grille_ring_bot": 125.0,
+    "z_grille_top": 130.0,
+    "p04_total_h": 54.5,
+    "z_p05_bot": 111.5,
+    "z_p05_top": 138.5,
+    "p05_total_h": 27.0,
+    "kpwm_cutout_len_eff": 72.6,
+    "kpwm_cutout_wid_eff": 39.8,
+    "kpwm_top_plate_t": 1.9,
+    "kpwm_corner_r": 0.8,
+    "kpwm_clip_notch_w_eff": 14.0,
+    "kpwm_clip_notch_total_len_eff": 76.0,
+    "kpwm_clip_notch_corner_r": 0.8,
+    "kpwm_body_depth_mm": 27.0,
+    "z_kpwm_knob_top": 151.5,
+    "head_height_mm": 161.5,
+    "total_height_to_p05": 466.92,
+    "total_height_to_kpwm_knob": 479.92,
+    "head_envelope_vol_L": 6.251,
+    "whole_envelope_vol_L": 18.073,
+    "antirot_m4_angle_deg": 171.5,
+    "antirot_m4_bolt_r": 117.0,
+    "dc5525_angle_deg": 180.0,
+    "twist_rot_deg": 20.0,
+    "twist_tab_angle_deg": 55.0,
+    "p04_pod_bore_r": 49.6,
+    "p04_pod_outer_r": 53.0,
+    "p05_sink_r": 49.2,
+    "p04_bayonet_slot_z_bot": 119.5,
+    "p04_bayonet_slot_z_top": 125.0,
+    "p04_bayonet_slot_r_out": 51.0,
+    "p05_slot_back_wall_nominal_mm": 2.0,
+    "z_conduit_top": 127.6,
+    "z_conduit_knee": 124.1,
+    "z_conduit_peak": 120.735,
+    "conduit_total_h_mm": 6.865,
+    "grille_ring_gap_mm": 5.067,
+    "tipping_lever_arm_mm": 86.603
+  },
+  "parts": {
+    "P01_spider_hub_v9": {
+      "qty": 1,
+      "optional_helper": false,
+      "material": "PETG",
+      "orientation": "底面贴床 Z=0（Plate 1 深棕：零蜘蛛脚 Ø222 纯净投影！外环底 r_foot=100 直接设 6× Ø20.6×1.0 脚垫定位窝 + 中央 Ø137 敞开嵌套 P05 及 3 处 Ø134.2 配重盘定位止挡；3× r=107.5 矮柱台，0 支撑）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        8.599998,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        324.420013,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P01_spider_hub_v9.stl",
+      "triangles": 10854,
+      "bbox_min_mm": [
+        -111.4,
+        -111.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        111.4,
+        111.0,
+        38.0
+      ],
+      "bbox_size_mm": [
+        222.8,
+        222.0,
+        38.0
+      ],
+      "stl_sha256": "99e766bd12308e5234c8a378a9eed664dafbdba832d8185e9d79105f86d20406",
+      "binary_stl_check": {
+        "stl_triangles": 10854,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 5403,
+        "faces": 10854,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 103034.54,
+        "self_intersections": 0
+      }
+    },
+    "P02_drum_v9": {
+      "qty": 1,
+      "optional_helper": false,
+      "material": "PETG",
+      "orientation": "密封面贴床 Z=0（Plate 2 深米 3 墙 1.86 mm 零 gap fill：Ø222×105.5 mm 零外耳静音光筒 + 43° 瓷碗 + 10 环 8 辐防手指护栅 + z=75.5 闭孔 EVA 3.2×0.6 mm 软垫槽 + 6 组 0.65 mm 压实旋卡 L 槽 + 1× 171.5° 防退 M4，0 支撑）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        5.448471,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        23.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P02_drum_v9.stl",
+      "triangles": 46676,
+      "bbox_min_mm": [
+        -116.448,
+        -111.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        116.448,
+        111.0,
+        105.5
+      ],
+      "bbox_size_mm": [
+        232.897,
+        222.0,
+        105.5
+      ],
+      "stl_sha256": "086b1a68b6d42092e42f7b4f5c80a03a1eb27b91ec03143052738daf1e5aab8e",
+      "binary_stl_check": {
+        "stl_triangles": 46676,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 23154,
+        "faces": 46676,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 270241.01,
+        "self_intersections": 0
+      }
+    },
+    "P04_monocoque_v9": {
+      "qty": 1,
+      "optional_helper": false,
+      "material": "PETG",
+      "orientation": "倒放顶面贴床 Z=0（Plate 3 深米 4 墙 2.48 mm + 上下 5 壳：Ø222×54.5 mm 零悬臂单壳 + 贴床缸口 0.5×44° 防象脚 + 11 片 0° 纯径向 44° 刀口静子 + 180° 空心暗线管主梁 0 外露顶线 + Ø106 顶仓槽后壁 2.00 ≥ 1.60 mm + 4 座无膜牛腿，0 支撑）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        5.448471,
+        0.0,
+        -1.0,
+        -0.0,
+        8e-06,
+        0.0,
+        0.0,
+        -1.0,
+        130.000015,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P04_monocoque_v9.stl",
+      "triangles": 26230,
+      "bbox_min_mm": [
+        -116.448,
+        -111.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        116.448,
+        111.0,
+        54.5
+      ],
+      "bbox_size_mm": [
+        232.897,
+        222.0,
+        54.5
+      ],
+      "stl_sha256": "baa865e9432db40cf52a5b9c9379832e4fc02b0e9d3f3defb4f8c6f9ff23f572",
+      "binary_stl_check": {
+        "stl_triangles": 26230,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 12725,
+        "faces": 26230,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 309679.79,
+        "self_intersections": 0
+      }
+    },
+    "P05_pod_lid_kpwm_v9": {
+      "qty": 1,
+      "optional_helper": false,
+      "material": "PETG",
+      "orientation": "顶面贴床 Z=0（Plate 1 嵌套于 P01 中央 Ø137 孔内：Ø106×27.0 mm 齐平一体化参数化 XY-KPWM 方案 A 开孔 + 悬臂锁舌 + 153°..187° 豁口，0 支撑）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        1.1e-05,
+        0.0,
+        0.0,
+        -1.0,
+        138.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P05_pod_lid_kpwm_v9.stl",
+      "triangles": 4100,
+      "bbox_min_mm": [
+        -53.0,
+        -53.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        53.0,
+        53.0,
+        27.0
+      ],
+      "bbox_size_mm": [
+        106.0,
+        106.0,
+        27.0
+      ],
+      "stl_sha256": "160c9fd6ae58e052ffcd212617aa6bcad2c3a4e7765698db9ea43ee6e25df46f",
+      "binary_stl_check": {
+        "stl_triangles": 4100,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 2050,
+        "faces": 4100,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 24370.72,
+        "self_intersections": 0
+      }
+    },
+    "P06_flat_std_v9": {
+      "qty": 2,
+      "optional_helper": false,
+      "material": "PETG",
+      "orientation": "45° 对角平躺背贴床 Z=0（Plate 4 深棕 + 5 mm brim 防翘：L=265.42 mm 整根 0 接缝，4.60 mm 卡口朝正上 +Z 零悬垂，AABB ≤ 196 mm）",
+      "print_matrix_flat": [
+        0.707107,
+        -0.707107,
+        0.0,
+        -93.840134,
+        0.707107,
+        0.707107,
+        0.0,
+        -93.840149,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P06_flat_std_v9.stl",
+      "triangles": 736,
+      "bbox_min_mm": [
+        -97.588,
+        -97.588,
+        0.0
+      ],
+      "bbox_max_mm": [
+        97.588,
+        97.588,
+        10.3
+      ],
+      "bbox_size_mm": [
+        195.176,
+        195.176,
+        10.3
+      ],
+      "stl_sha256": "0eedd5e8ab6843b73de211a1e13e87307b97c279dfac5192b47e3d016810dee7",
+      "binary_stl_check": {
+        "stl_triangles": 736,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 366,
+        "faces": 736,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 15452.55,
+        "self_intersections": 0
+      }
+    },
+    "P06_flat_wire_v9": {
+      "qty": 1,
+      "optional_helper": false,
+      "material": "PETG",
+      "orientation": "45° 对角平躺上下叠放 Z=0（Plate 4 深棕 + 5 mm brim 防翘：底部新增 2.6×0.7 mm 对称抗翘平衡槽，下闭合水滴 M6 + 上朝正上 DC5525 C 槽，AABB ≤ 196 mm）",
+      "print_matrix_flat": [
+        0.707107,
+        -0.707107,
+        0.0,
+        -93.840134,
+        0.707107,
+        0.707107,
+        0.0,
+        -93.840149,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P06_flat_wire_v9.stl",
+      "triangles": 912,
+      "bbox_min_mm": [
+        -97.729,
+        -97.729,
+        0.0
+      ],
+      "bbox_max_mm": [
+        97.729,
+        97.729,
+        18.2
+      ],
+      "bbox_size_mm": [
+        195.458,
+        195.458,
+        18.2
+      ],
+      "stl_sha256": "6413120a1cfa92390ff550d64e3cf3ce2aeb8a55efdf23117411c30b84f2d9e6",
+      "binary_stl_check": {
+        "stl_triangles": 912,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 456,
+        "faces": 912,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 32887.28,
+        "self_intersections": 0
+      }
+    },
+    "P06_filter_shims_v91": {
+      "qty": 1,
+      "optional_helper": false,
+      "material": "PETG",
+      "orientation": "平贴 Z=0（Plate 4 深棕同盘：0.50 mm ×3 + 1.00 mm ×3 M6 丝杆滤芯微调垫圈，解决副厂滤芯 ±1 mm 高度差防旁漏）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P06_filter_shims_v91.stl",
+      "triangles": 1944,
+      "bbox_min_mm": [
+        -24.0,
+        -15.5,
+        0.0
+      ],
+      "bbox_max_mm": [
+        24.0,
+        15.5,
+        1.0
+      ],
+      "bbox_size_mm": [
+        48.0,
+        31.0,
+        1.0
+      ],
+      "stl_sha256": "ef63a1bc37211e9b8925ece9e6fca055f1a3074ec58764733392c89c6bf6edbe",
+      "binary_stl_check": {
+        "stl_triangles": 1944,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 972,
+        "faces": 1944,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 529.94,
+        "self_intersections": 0
+      }
+    },
+    "P00_bayonet_ring_p02_v91": {
+      "qty": 0,
+      "optional_helper": true,
+      "material": "PETG",
+      "orientation": "开印前必打试件盘 1（正放 Z=0：全直径 Ø222 P02 旋卡实测环 z=69.0..82.5，含 3.2×0.6 软垫槽与 6 爪 0.65 mm 螺旋 L 槽，中央空 Ø206 嵌套 KPWM 三厚卡板）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -69.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P00_bayonet_ring_p02_v91.stl",
+      "triangles": 5356,
+      "bbox_min_mm": [
+        -111.0,
+        -111.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        111.0,
+        111.0,
+        13.5
+      ],
+      "bbox_size_mm": [
+        222.0,
+        222.0,
+        13.5
+      ],
+      "stl_sha256": "7f846673ac6aa7317cea03397eb67e6a41653612461f63517168bcf353a6a941",
+      "binary_stl_check": {
+        "stl_triangles": 5356,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 2678,
+        "faces": 5356,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 31536.95,
+        "self_intersections": 0
+      }
+    },
+    "P00_bayonet_ring_p04_v91": {
+      "qty": 0,
+      "optional_helper": true,
+      "material": "PETG",
+      "orientation": "开印前必打试件盘 2（倒放 Z=0：全直径 Ø222 P04 旋卡实测环 z=75.5..87.5，含 4.2 mm 压垫裙边与 6 爪，中央空 Ø209 嵌套 P00 试块）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        8e-06,
+        0.0,
+        0.0,
+        -1.0,
+        87.500008,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P00_bayonet_ring_p04_v91.stl",
+      "triangles": 3156,
+      "bbox_min_mm": [
+        -111.0,
+        -111.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        111.0,
+        111.0,
+        12.0
+      ],
+      "bbox_size_mm": [
+        222.0,
+        222.0,
+        12.0
+      ],
+      "stl_sha256": "cce95f6945e7951e32b0a878a351242de4e70cfe1e01f1a32a825f55078c8622",
+      "binary_stl_check": {
+        "stl_triangles": 3156,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 1578,
+        "faces": 3156,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 38661.21,
+        "self_intersections": 0
+      }
+    },
+    "P00_bayonet_ring_test_v91": {
+      "qty": 0,
+      "optional_helper": true,
+      "material": "PETG",
+      "orientation": "全直径 Ø222 旋卡验证环对合并参考件（内含正放 P02 环 + 倒放 P04 环，直打 A1 请按独立两环分排入试件 2 盘）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P00_bayonet_ring_test_v91.stl",
+      "triangles": 8512,
+      "bbox_min_mm": [
+        -226.0,
+        -111.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        226.0,
+        111.0,
+        13.5
+      ],
+      "bbox_size_mm": [
+        452.0,
+        222.0,
+        13.5
+      ],
+      "stl_sha256": "0b29545c7e8e3e64d1a945849d8971946f666dc0833979c09890c28b5d7461c7",
+      "binary_stl_check": {
+        "stl_triangles": 8512,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 4256,
+        "faces": 8512,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 70198.16,
+        "self_intersections": 0
+      }
+    },
+    "P00_kpwm_3thick_test_v91": {
+      "qty": 0,
+      "optional_helper": true,
+      "material": "PETG",
+      "orientation": "开印前必打三厚度 XY-KPWM 卡扣实测卡板（1.60 / 1.90 / 2.20 mm 三档阶梯 + 方案 A 精确工字开孔 + 上缘 1/2/3 缺口标记，嵌套入 P02 旋卡环内同盘直打）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P00_kpwm_3thick_test_v91.stl",
+      "triangles": 1060,
+      "bbox_min_mm": [
+        -76.5,
+        -44.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        76.5,
+        44.0,
+        2.2
+      ],
+      "bbox_size_mm": [
+        153.0,
+        88.0,
+        2.2
+      ],
+      "stl_sha256": "3e588a52b4f310be4d27b764e1935360decff28273f06f505ca8a528dfd5d49d",
+      "binary_stl_check": {
+        "stl_triangles": 1060,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 526,
+        "faces": 1060,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 8816.99,
+        "self_intersections": 0
+      }
+    },
+    "P00_fit_test_v9": {
+      "qty": 0,
+      "optional_helper": true,
+      "material": "PETG",
+      "orientation": "开印前必打 v9.1 精简公差试块（M4 六角兜 + 卧打水滴 M6 + 朝上 C 槽 + P02/P04 单爪 0.65 mm 旋卡对扣 + P05 1.40 mm 旋扣，嵌套入 P04 旋卡环内同盘直打）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P00_fit_test_v9.stl",
+      "triangles": 2150,
+      "bbox_min_mm": [
+        -50.0,
+        -36.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        50.0,
+        36.0,
+        14.0
+      ],
+      "bbox_size_mm": [
+        100.0,
+        72.0,
+        14.0
+      ],
+      "stl_sha256": "44c1f0e66206900ac044032e096cedfb681ea9328eb652c5de516a81407d431c",
+      "binary_stl_check": {
+        "stl_triangles": 2150,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 1063,
+        "faces": 2150,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 40192.19,
+        "self_intersections": 0
+      }
+    },
+    "P05_pod_lid_knob_v9": {
+      "qty": 0,
+      "optional_helper": true,
+      "material": "PETG",
+      "orientation": "可选纯旋钮兼容版顶盖（Ø7.2 M7 电位器孔，与 P04_monocoque_v9 旋扣 100% 通用）",
+      "print_matrix_flat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        1.1e-05,
+        0.0,
+        0.0,
+        -1.0,
+        138.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "filepath": "v9/stl/h293/P05_pod_lid_knob_v9.stl",
+      "triangles": 3816,
+      "bbox_min_mm": [
+        -53.0,
+        -53.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        53.0,
+        53.0,
+        27.0
+      ],
+      "bbox_size_mm": [
+        106.0,
+        106.0,
+        27.0
+      ],
+      "stl_sha256": "3c1e468ee269bc59f040585ed3b6576c9ae8f6ce771546b2f9fb192ab1fe6c2b",
+      "binary_stl_check": {
+        "stl_triangles": 3816,
+        "stl_non_manifold_edges": 0,
+        "stl_boundary_edges": 0,
+        "stl_orientation_mismatch_edges": 0,
+        "stl_duplicate_tris": 0,
+        "stl_degenerate_tris": 0,
+        "stl_watertight": true
+      },
+      "topology_quick": {
+        "verts": 1908,
+        "faces": 3816,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "is_watertight": true,
+        "volume_mm3": 32250.52,
+        "self_intersections": 0
+      }
+    }
+  }
+}

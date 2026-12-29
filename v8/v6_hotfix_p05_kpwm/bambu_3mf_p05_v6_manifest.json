@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "part_name": "P05_v6_kpwm",
+  "params_sha256": "21482b4e79cd6c317c592901e51fd295033edaeec7cfa990adbf60ac5fa652ce",
+  "stl_sha256": "28dfe2b9430ea3594d9da6b58d89597b2997a3d2bb50ba0540963e8b329a3faa",
+  "output_3mf_final_print": "../diy-air-purifier-final-print/现役v6_XY-KPWM专用低矮顶盖_0.6mm_拓竹PETGBasic_直打.3mf",
+  "output_3mf_local_copy": "v8/v6_hotfix_p05_kpwm/现役v6_XY-KPWM专用低矮顶盖_0.6mm_拓竹PETGBasic_直打.3mf",
+  "size_bytes": 84197,
+  "sha256": "89d3d6e76b542845e053b073a8c4e98daa11a792eaf76672fb18d4e53536358f",
+  "extruder": 2,
+  "color_name": "深棕色 (#4E3629)",
+  "bbox_mm": [
+    106.0,
+    106.0,
+    33.0
+  ],
+  "solid_cm3": 35.22,
+  "official_bambu_slice": {
+    "weight_g": 38.53,
+    "prediction_sec": 3993,
+    "prediction_hm": "1h 06m",
+    "layer_count": 151,
+    "layer_height_counts": {
+      "0.20": 80,
+      "0.24": 70,
+      "0.30": 1
+    },
+    "top_plate_190_exact_layer": true,
+    "support_segs": 0,
+    "mid_print_toolchanges": 0,
+    "exec_temp_cmds": [
+      "M104 S0",
+      "M104 S140",
+      "M104 S170",
+      "M104 S245",
+      "M104 S250",
+      "M109 S140",
+      "M109 S170",
+      "M109 S195",
+      "M109 S245",
+      "M109 S25 H140",
+      "M109 S250",
+      "M109 S270 H300",
+      "M140 S0",
+      "M140 S75",
+      "M140 S80",
+      "M190 S80"
+    ],
+    "filaments": [
+      {
+        "id": "2",
+        "tray_info_idx": "GFG00",
+        "type": "PETG",
+        "color": "#4E3629",
+        "used_m": "12.82",
+        "used_g": "38.53",
+        "group_id": "0",
+        "nozzle_diameter": "0.60",
+        "volume_type": "Standard",
+        "used_for_object": "true",
+        "used_for_support": "false",
+        "directly_used": "true",
+        "total_load_time": "25.00",
+        "total_unload_time": "0.00"
+      }
+    ],
+    "objects": [
+      "P05_v6_kpwm"
+    ],
+    "bambu_studio_version": "02.09.02.65",
+    "round_trip_verified": true
+  },
+  "sliced_weight_g": 38.53,
+  "sliced_time_sec": 3993,
+  "sliced_time_hm": "1h 06m",
+  "sliced_layers": 151,
+  "kpwm_cutout_option_a_mm": {
+    "main_len": 72.6,
+    "main_wid": 39.8,
+    "clip_notch_w": 14.0,
+    "clip_total_len": 76.0,
+    "top_plate_t": 1.9
+  },
+  "verification_summary": "经官方 Bambu Studio 02.09.02.65 CLI 真切导出并完成二次回读重切验收（rc=0，1.90 mm 顶板精确落于整层，245°C/0支撑/0换料）。"
+}
